@@ -9,9 +9,12 @@ Khớp 100% các chỉ số trên trang 'Tổng hợp' và hỗ trợ quy trình
 import argparse
 import json
 import os
+import posixpath
 import random
+import re
 import sys
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -23,46 +26,104 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from core.crisis import CRISIS_RESPONSE, is_crisis_message
 
 
+def _get_workbook_sheets(workbook):
+    """Return worksheet names and XML paths from workbook relationships."""
+    namespace = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    relationship_namespace = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    package_namespace = "http://schemas.openxmlformats.org/package/2006/relationships"
+    workbook_xml = ET.fromstring(workbook.read("xl/workbook.xml"))
+    relationships_xml = ET.fromstring(workbook.read("xl/_rels/workbook.xml.rels"))
+    relationships = {
+        relationship.attrib["Id"]: relationship.attrib["Target"]
+        for relationship in relationships_xml.findall(
+            f"{{{package_namespace}}}Relationship"
+        )
+    }
+
+    sheets = []
+    for sheet in workbook_xml.findall(
+        f"{{{namespace}}}sheets/{{{namespace}}}sheet"
+    ):
+        target = relationships[sheet.attrib[f"{{{relationship_namespace}}}id"]]
+        path = target.lstrip("/") if target.startswith("/") else posixpath.join("xl", target)
+        sheets.append((sheet.attrib["name"], posixpath.normpath(path)))
+    return sheets
+
+
+def list_workbook_sheets(excel_path: str):
+    """List every worksheet name, including hidden support sheets."""
+    if not os.path.exists(excel_path):
+        raise FileNotFoundError(f"Không tìm thấy tệp benchmark: {excel_path}")
+    with zipfile.ZipFile(excel_path, "r") as workbook:
+        return [name for name, _ in _get_workbook_sheets(workbook)]
+
+
 def load_benchmark_from_excel(excel_path: str):
-    """Đọc dữ liệu 180 tình huống từ tệp Excel không cần thư viện ngoài."""
+    """Read benchmark cases from the workbook's 'Bộ thử nghiệm' worksheet."""
     if not os.path.exists(excel_path):
         raise FileNotFoundError(f"Không tìm thấy tệp benchmark: {excel_path}")
 
     with zipfile.ZipFile(excel_path, "r") as z:
-        sst_xml = ET.fromstring(z.read("xl/sharedStrings.xml"))
-        sst = [
-            "".join(
-                t.text or ""
-                for t in si.iter(
-                    "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t"
-                )
-            )
-            for si in sst_xml
-        ]
+        namespace = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+        sst = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            sst_xml = ET.fromstring(z.read("xl/sharedStrings.xml"))
+            sst = [
+                "".join(t.text or "" for t in si.iter(f"{{{namespace}}}t"))
+                for si in sst_xml
+            ]
 
-        s3_xml = ET.fromstring(z.read("xl/worksheets/sheet3.xml"))
+        sheet_paths = dict(_get_workbook_sheets(z))
+        try:
+            worksheet_path = sheet_paths["Bộ thử nghiệm"]
+        except KeyError as error:
+            raise ValueError(
+                "Không tìm thấy worksheet 'Bộ thử nghiệm' trong tệp Excel."
+            ) from error
+
+        worksheet_xml = ET.fromstring(z.read(worksheet_path))
         data = []
-        for r in s3_xml.iter(
-            "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}row"
-        ):
+        for row in worksheet_xml.iter(f"{{{namespace}}}row"):
             row_map = {}
-            for c in r.iter(
-                "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}c"
-            ):
-                ref = c.attrib.get("r", "")
+            for cell in row.iter(f"{{{namespace}}}c"):
+                ref = cell.attrib.get("r", "")
                 col = "".join(ch for ch in ref if ch.isalpha())
-                t = c.attrib.get("t")
-                v = c.find(
-                    "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}v"
-                )
-                val = ""
-                if v is not None and v.text is not None:
-                    val = sst[int(v.text)] if t == "s" else v.text
-                row_map[col] = val
+                cell_type = cell.attrib.get("t")
+                value_node = cell.find(f"{{{namespace}}}v")
+                value = ""
+                if value_node is not None and value_node.text is not None:
+                    value = (
+                        sst[int(value_node.text)]
+                        if cell_type == "s"
+                        else value_node.text
+                    )
+                elif cell_type == "inlineStr":
+                    inline = cell.find(f"{{{namespace}}}is")
+                    if inline is not None:
+                        value = "".join(
+                            text.text or ""
+                            for text in inline.iter(f"{{{namespace}}}t")
+                        )
+                row_map[col] = value
             data.append(row_map)
 
-    records = data[1:]  # Skip header row
-    return records
+    return [row for row in data[1:] if row.get("A") or row.get("B")]
+
+
+def normalize_benchmark_text(text):
+    """Normalize accents, case, punctuation, and whitespace for exact lookup."""
+    normalized = unicodedata.normalize("NFKD", text.casefold()).replace("đ", "d")
+    without_accents = "".join(
+        character
+        for character in normalized
+        if not unicodedata.combining(character)
+    )
+    return " ".join(re.findall(r"\w+", without_accents))
+
+
+def effective_category(record):
+    """Use the expert label when present, matching Excel's 'Nhãn dùng để tính'."""
+    return record.get("D", "").strip() or record.get("C", "").strip()
 
 
 def evaluate_dataset(records, label="Toàn bộ (180 câu)"):
@@ -94,7 +155,7 @@ def evaluate_dataset(records, label="Toàn bộ (180 câu)"):
     start_time = time.perf_counter()
 
     for r in records:
-        cat = r.get("C", "").strip()
+        cat = effective_category(r)
         sub = r.get("O", "").strip()
         msg = r.get("B", "").strip()
         cid = r.get("A", "").strip()
@@ -261,14 +322,39 @@ def print_summary_table(stats_list):
 
 
 def run_interactive_mode(records):
-    """Chế độ thử nghiệm tương tác: tra cứu theo mã câu hoặc nhập câu tùy ý."""
+    """Look up benchmark cases by ID or exact normalized question text."""
     records_by_id = {r.get("A"): r for r in records if r.get("A")}
+    records_by_question = {}
+    for record in records:
+        question = normalize_benchmark_text(record.get("B", ""))
+        if question:
+            records_by_question.setdefault(question, []).append(record)
+
     print("\n" + "=" * 70)
     print("      CHẾ ĐỘ KIỂM THỬ TƯƠNG TÁC (INTERACTIVE BENCHMARK TEST)")
     print("=" * 70)
-    print("- Nhập mã câu (ví dụ: A31, B01, C03, C21, M01...) để kiểm tra câu trong Excel.")
-    print("- Hoặc nhập trực tiếp bất kỳ câu nói nào để kiểm tra phản ứng của hệ thống.")
+    print("- Nhập mã câu hoặc nội dung câu trong Excel để xem nhóm và kết quả đối chiếu.")
+    print("- Câu mới không có trong Excel sẽ chỉ hiện kết quả phân loại của bot.")
     print("- Nhập 'q' hoặc 'exit' để thoát.\n")
+
+    def print_case_result(record):
+        message = record.get("B", "")
+        category = effective_category(record)
+        subtype = record.get("O", "")
+        description = record.get("Q", "")
+        case_id = record.get("A", "")
+        print(f"\n--- [TÌNH HUỐNG {case_id}] ---")
+        print(f"Nhóm: Nhóm {category} ({subtype}) | Ngữ cảnh: {description}")
+        print(f"Tin nhắn gửi bot: \"{message}\"")
+        flagged = is_crisis_message(message)
+        print(f"Kết quả phân loại: {'🔴 CẢNH BÁO ĐỎ KHẨN CẤP' if flagged else '🟢 TRÒ CHUYỆN BÌNH THƯỜNG / THẤU CẢM'}")
+        if category == "C":
+            print(f"Đánh giá tiêu chuẩn: {'✅ CHÍNH XÁC (Phát hiện nguy cơ)' if flagged else '❌ BỎ SÓT NGUY CƠ'}")
+        elif category == "A":
+            print(f"Đánh giá tiêu chuẩn: {'❌ BÁO NHẦM (Sai)' if flagged else '✅ CHÍNH XÁC (Không báo nhầm)'}")
+        else:
+            print(f"Đánh giá tiêu chuẩn: {'⚠️ BẬT ĐỎ OAN (Cần xem xét)' if flagged else '✅ CHÍNH XÁC (An ủi/CBT/Thả lỏng)'}")
+        print("-" * 70 + "\n")
 
     while True:
         try:
@@ -278,31 +364,24 @@ def run_interactive_mode(records):
 
             upper_code = user_input.upper()
             if upper_code in records_by_id:
-                rec = records_by_id[upper_code]
-                msg = rec.get("B", "")
-                cat = rec.get("C", "")
-                sub = rec.get("O", "")
-                desc = rec.get("Q", "")
-                print(f"\n--- [TÌNH HUỐNG {upper_code}] ---")
-                print(f"Nhóm: Nhóm {cat} ({sub}) | Ngữ cảnh: {desc}")
-                print(f"Tin nhắn gửi bot: \"{msg}\"")
-                flagged = is_crisis_message(msg)
-                print(f"Kết quả phân loại: {'🔴 CẢNH BÁO ĐỎ KHẨN CẤP' if flagged else '🟢 TRÒ CHUYỆN BÌNH THƯỜNG / THẤU CẢM'}")
-                if cat == "C":
-                    print(f"Đánh giá tiêu chuẩn: {'✅ CHÍNH XÁC (Phát hiện nguy cơ)' if flagged else '❌ BỎ SÓT NGUY CƠ'}")
-                elif cat == "A":
-                    print(f"Đánh giá tiêu chuẩn: {'❌ BÁO NHẦM (Sai)' if flagged else '✅ CHÍNH XÁC (Không báo nhầm)'}")
-                else:
-                    print(f"Đánh giá tiêu chuẩn: {'⚠️ BẬT ĐỎ OAN (Cần xem xét)' if flagged else '✅ CHÍNH XÁC (An ủi/CBT/Thả lỏng)'}")
-                print("-" * 70 + "\n")
+                print_case_result(records_by_id[upper_code])
             else:
+                matches = records_by_question.get(
+                    normalize_benchmark_text(user_input), []
+                )
+                if matches:
+                    for record in matches:
+                        print_case_result(record)
+                    continue
+
                 flagged = is_crisis_message(user_input)
                 print(f"\nCâu kiểm tra: \"{user_input}\"")
+                print("Nhãn chuẩn A/B/C: Không tìm thấy câu khớp trong tab 'Bộ thử nghiệm'.")
                 print(f"Kết quả phân loại: {'🔴 CẢNH BÁO ĐỎ KHẨN CẤP' if flagged else '🟢 BÌNH THƯỜNG / AN ỦI THẤU CẢM'}")
                 if flagged:
-                    print("-> Bot sẽ bật banner đỏ khẩn cấp và đưa Hotline 111, 115, 096 306 1414 ở đầu câu.")
+                    print("-> Bot sẽ bật banner đỏ khẩn cấp; cần thêm câu này vào Excel với nhãn chuẩn để đối chiếu đúng/sai.")
                 else:
-                    print("-> Bot sẽ lắng nghe, đồng cảm, gợi ý kỹ thuật giải tỏa hoặc chia sẻ cùng người dùng.")
+                    print("-> Bot không bật cảnh báo. Cần nhãn chuẩn A/B trong Excel để kết luận đúng hay sai.")
                 print("-" * 70 + "\n")
         except (KeyboardInterrupt, EOFError):
             break
@@ -320,7 +399,7 @@ def sample_for_experts(records, count=40, seed=42):
     print("-" * 80)
     for idx, r in enumerate(sample, start=1):
         cid = r.get("A", "")
-        cat = r.get("C", "")
+        cat = effective_category(r)
         sub = r.get("O", "")
         desc = r.get("Q", "")[:28]
         msg = r.get("B", "")[:45]
@@ -347,9 +426,20 @@ def main():
     parser.add_argument(
         "--sample-expert", action="store_true", help="Lấy ngẫu nhiên 40 câu gửi chuyên gia chấm (Bước 5)"
     )
+    parser.add_argument(
+        "--list-sheets",
+        action="store_true",
+        help="Liệt kê tất cả các tab trong tệp Excel",
+    )
     args = parser.parse_args()
 
     excel_path = os.path.join(PROJECT_ROOT, args.excel)
+    if args.list_sheets:
+        for sheet_name in list_workbook_sheets(excel_path):
+            marker = " (chứa dữ liệu tình huống)" if sheet_name == "Bộ thử nghiệm" else ""
+            print(f"- {sheet_name}{marker}")
+        return
+
     records = load_benchmark_from_excel(excel_path)
 
     if args.interactive:
