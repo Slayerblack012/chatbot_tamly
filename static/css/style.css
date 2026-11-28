@@ -3566,6 +3566,19 @@ html.a11y-high-contrast {
   color: var(--text-dark);
 }
 
+.facility-info-list a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.facility-info-list a:hover {
+  color: var(--primary-hover);
+  text-decoration-thickness: 2px;
+}
+
 .facility-info-item {
   display: flex;
   align-items: flex-start;
@@ -4506,4 +4519,106 @@ select:focus-visible {
     max-width: none;
     padding: 11px 13px;
   }
+}
+
+/* Final dark-mode contrast pass: keep text readable on every card and control */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] p,
+[data-theme="dark"] li,
+[data-theme="dark"] label,
+[data-theme="dark"] small,
+[data-theme="dark"] .edu-header p,
+[data-theme="dark"] .dist-desc,
+[data-theme="dark"] .studio-description,
+[data-theme="dark"] .sleep-desc,
+[data-theme="dark"] .quiz-question-title,
+[data-theme="dark"] .facility-description,
+[data-theme="dark"] .screening-disclaimer,
+[data-theme="dark"] .screening-source-note,
+[data-theme="dark"] .content-references,
+[data-theme="dark"] .privacy-notice,
+[data-theme="dark"] .modal-body {
+  color: var(--text-dark);
+}
+
+[data-theme="dark"] .brand-subtitle,
+[data-theme="dark"] .chat-header-info p,
+[data-theme="dark"] .mode-item-info p,
+[data-theme="dark"] .stress-label,
+[data-theme="dark"] .sidebar-action-group-title,
+[data-theme="dark"] .sidebar-action-description,
+[data-theme="dark"] .modal-subtitle,
+[data-theme="dark"] .breathe-controls-row .control-label,
+[data-theme="dark"] .grounding-steps small,
+[data-theme="dark"] .nav-label {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .dist-example,
+[data-theme="dark"] .dist-reframe,
+[data-theme="dark"] .sleep-tip,
+[data-theme="dark"] .breathe-controls-row,
+[data-theme="dark"] .grounding-steps li,
+[data-theme="dark"] .screening-disclaimer,
+[data-theme="dark"] .screening-source-note,
+[data-theme="dark"] .content-references,
+[data-theme="dark"] .privacy-notice,
+[data-theme="dark"] .screening-sources,
+[data-theme="dark"] .phq9-crisis-result {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+  color: var(--text-dark);
+}
+
+[data-theme="dark"] .dist-reframe,
+[data-theme="dark"] .privacy-notice {
+  background: var(--primary-light);
+  color: var(--text-dark);
+}
+
+[data-theme="dark"] .chip-btn,
+[data-theme="dark"] .quiz-option-btn,
+[data-theme="dark"] .sound-item,
+[data-theme="dark"] .read-message-btn,
+[data-theme="dark"] .a11y-select,
+[data-theme="dark"] .sidebar-action-btn,
+[data-theme="dark"] .mode-item,
+[data-theme="dark"] .mood-btn,
+[data-theme="dark"] .stress-slider-wrapper,
+[data-theme="dark"] .accessibility-options {
+  background: var(--card-bg);
+  color: var(--text-dark);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .chip-btn:hover,
+[data-theme="dark"] .quiz-option-btn:hover,
+[data-theme="dark"] .sound-item:hover,
+[data-theme="dark"] .read-message-btn:hover,
+[data-theme="dark"] .sidebar-action-btn:hover,
+[data-theme="dark"] .mode-item:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+[data-theme="dark"] .chat-input,
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: var(--bg-page);
+  color: var(--text-dark);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .chat-input::placeholder,
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
 }

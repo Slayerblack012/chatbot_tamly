@@ -2046,12 +2046,12 @@ document.addEventListener("DOMContentLoaded", () => {
               </div>
               <div class="facility-info-item">
                 <span class="item-icon">📞</span>
-                <span><strong>${escapeHTML(f.phone_label || "Điện thoại")}:</strong> ${f.phone ? `<a href="tel:${escapeHTML(f.phone.replace(/[^0-9]/g, ''))}" style="color:var(--primary); font-weight:700;">${escapeHTML(f.phone)}</a>` : "Chưa được xác minh; không hiển thị số cũ."}</span>
+                <span><strong>${escapeHTML(f.phone_label || "Điện thoại")}:</strong> ${f.phone ? `<a href="tel:${escapeHTML(f.phone.replace(/[^0-9]/g, ''))}">${escapeHTML(f.phone)}</a>` : "Chưa được xác minh; không hiển thị số cũ."}</span>
               </div>
               ${f.hotline ? `
                 <div class="facility-info-item">
                   <span class="item-icon">📞</span>
-                  <span><strong>Hotline:</strong> <a href="tel:${escapeHTML(f.hotline.replace(/[^0-9]/g, ''))}" style="color:var(--primary); font-weight:700;">${escapeHTML(f.hotline)}</a></span>
+                  <span><strong>Hotline:</strong> <a href="tel:${escapeHTML(f.hotline.replace(/[^0-9]/g, ''))}">${escapeHTML(f.hotline)}</a></span>
                 </div>
               ` : ""}
               ${f.email ? `
