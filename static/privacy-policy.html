@@ -21,7 +21,7 @@
   <main class="legal-shell" id="main-content">
     <p class="legal-kicker"><span>01</span> HỒ SƠ HỆ THỐNG / QUYỀN RIÊNG TƯ</p>
     <h1>Quyền riêng tư <span>& dữ liệu</span></h1>
-    <p class="legal-lead">Thông tin về dữ liệu ứng dụng xử lý, nơi nhận và phạm vi xóa.</p>
+    <p class="legal-lead">Thông tin về dữ liệu được sử dụng, nơi được chuyển đến và phạm vi xóa.</p>
     <div class="legal-alert" role="note">
       <span class="legal-alert-icon" aria-hidden="true">!</span>
       <p><strong>Bản thông tin hiện tại; cần được rà soát pháp lý trước khi triển khai cho người dùng.</strong></p>
@@ -30,23 +30,22 @@
     <section class="legal-section">
       <div class="legal-section-head"><span>01</span><h2>Dữ liệu được xử lý và nơi nhận</h2></div>
       <ul>
-        <li>Lịch sử trò chuyện được lưu trên trình duyệt của thiết bị đang dùng cho đến khi bạn xóa hoặc xóa dữ liệu trình duyệt. Cách lưu hiện tại không phải mã hóa bảo mật.</li>
-        <li>Mã nguồn gửi nội dung trò chuyện và tóm tắt từ trình duyệt qua máy chủ ứng dụng đến Google Gemini API. Nếu bật yêu cầu đọc thành tiếng, văn bản cần đọc được gửi đến Google Translate TTS. Máy chủ ứng dụng không lưu lịch sử trò chuyện, nhật ký cảm xúc hay kết quả sàng lọc và không ghi nội dung chat vào log ứng dụng.</li>
-        <li>Lịch sử chat được giữ trong localStorage trên thiết bị đến khi người dùng xóa; cách lưu hiện tại chỉ làm rối dữ liệu, không phải mã hóa bảo mật. Máy chủ giữ IP và dấu thời gian trong bộ nhớ để giới hạn 45 yêu cầu mỗi 60 giây; mục cũ được dọn ở lần xử lý yêu cầu tiếp theo. Thời hạn log của nền tảng lưu trữ chưa được xác minh.</li>
-        <li>Điều khoản Gemini API hiện hành phân biệt dịch vụ miễn phí và trả phí. Với dịch vụ miễn phí, Google có thể dùng prompt/phản hồi để cải thiện sản phẩm và cho phép người đánh giá xử lý nội dung. Với dịch vụ trả phí, Google không dùng prompt/phản hồi để cải thiện sản phẩm, nhưng ghi log trong thời hạn giới hạn nhằm phát hiện lạm dụng và đáp ứng yêu cầu pháp lý; dữ liệu có thể được xử lý hoặc lưu tạm tại quốc gia có cơ sở của Google. Ứng dụng chưa xác minh được billing tier, cấu hình caching/retention hay thời hạn cụ thể của dự án triển khai; không thể cam kết thời hạn lưu cụ thể. Xem <a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener">điều khoản Gemini API</a> và <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">chính sách quyền riêng tư Google</a>.</li>
-        <li><strong>Chưa thể phát hành với cấu hình hiện tại:</strong> Điều khoản Gemini API hiện hành giới hạn API client không được hướng tới hoặc có khả năng được người dưới 18 tuổi sử dụng. An Nhiên hướng tới học sinh 12–18 tuổi; cần chọn dịch vụ phù hợp với người dùng vị thành niên và kiểm tra biện pháp bảo vệ trẻ em trước khi bật chat AI cho người dùng.</li>
-        <li>Máy chủ dùng IP trong bộ nhớ để giới hạn tần suất, còn nhà cung cấp nền tảng hosting có thể tạo log vận hành. Repo không xác định được cấu hình hay thời hạn lưu log của nền tảng triển khai; cần đơn vị vận hành xác minh.</li>
+        <li>Lịch sử trò chuyện được lưu trên thiết bị đang dùng cho đến khi bạn xóa. Cách lưu hiện tại chỉ làm rối dữ liệu và chưa được bảo vệ bằng biện pháp mã hóa chuyên dụng.</li>
+        <li>Khi bạn gửi tin nhắn hoặc yêu cầu tóm tắt, nội dung cần thiết được chuyển qua hệ thống của ứng dụng đến một đơn vị xử lý bên ngoài để tạo phản hồi. Nếu dùng tính năng đọc thành tiếng, văn bản cần đọc được chuyển đến một đơn vị xử lý giọng nói bên ngoài. Hệ thống ứng dụng không lưu lịch sử trò chuyện, thông tin cảm xúc hay kết quả sàng lọc và không ghi nội dung trò chuyện vào nhật ký ứng dụng.</li>
+        <li>Hệ thống ứng dụng giữ địa chỉ mạng và thời điểm truy cập trong bộ nhớ để giới hạn 45 yêu cầu mỗi 60 giây; mục cũ được dọn ở lần xử lý yêu cầu kế tiếp. Đơn vị lưu trữ hệ thống có thể tạo nhật ký vận hành, nhưng cấu hình và thời hạn lưu hiện chưa được xác minh.</li>
+        <li>Điều khoản và gói dịch vụ của các đơn vị xử lý có thể khác nhau. Một số gói có thể dùng nội dung gửi đến để cải thiện dịch vụ hoặc cho phép nhân sự xem xét; một số gói khác không dùng nội dung cho mục đích đó nhưng vẫn có thể giữ nhật ký giới hạn vì an toàn hoặc nghĩa vụ pháp lý. Cấu hình áp dụng cho ứng dụng này chưa được xác minh nên không thể cam kết thời hạn lưu cụ thể. Dữ liệu có thể được xử lý hoặc lưu tạm tại quốc gia nơi đơn vị cung cấp dịch vụ hoạt động.</li>
+        <li><strong>Cần rà soát trước khi phát hành:</strong> Điều khoản của dịch vụ xử lý hiện tại giới hạn việc sử dụng trong ứng dụng hướng đến hoặc có khả năng được người dưới 18 tuổi sử dụng. An Nhiên hướng đến học sinh từ 12–18 tuổi; cần xác nhận dịch vụ phù hợp với nhóm tuổi này và rà soát biện pháp bảo vệ trẻ vị thành niên.</li>
       </ul>
     </section>
 
     <section class="legal-section">
       <div class="legal-section-head"><span>02</span><h2>Ai có thể truy cập</h2></div>
-      <p>Người có quyền truy cập thiết bị hoặc trình duyệt có thể xem lịch sử chưa xóa. Google nhận nội dung cần thiết cho Gemini API hoặc Google Translate TTS. Nhân sự được cấp quyền vận hành có thể truy cập thông tin kỹ thuật cần thiết để duy trì dịch vụ. Repo không cho biết chính xác ai trong nhóm vận hành có quyền hay cấu hình log của hosting.</p>
+      <p>Người có quyền sử dụng thiết bị có thể xem lịch sử chưa xóa. Các đơn vị xử lý bên ngoài nhận phần nội dung cần thiết để tạo phản hồi hoặc giọng đọc. Người được cấp quyền vận hành có thể truy cập thông tin kỹ thuật cần thiết để duy trì dịch vụ; phạm vi quyền truy cập và thời hạn lưu nhật ký của đơn vị lưu trữ cần được xác minh.</p>
     </section>
 
     <section class="legal-section">
       <div class="legal-section-head"><span>03</span><h2>Xóa dữ liệu</h2></div>
-      <p>Nút “Xóa toàn bộ lịch sử” xóa các khóa lịch sử khỏi localStorage trên thiết bị hiện tại; API xác nhận ứng dụng không lưu hồ sơ sức khỏe ở máy chủ. Thao tác không xóa bản sao lưu của trình duyệt, dữ liệu Google đã nhận hoặc log của nền tảng hosting. Việc xóa những bản sao đó phụ thuộc vào chính sách/quy trình của nhà cung cấp tương ứng.</p>
+      <p>Nút “Xóa toàn bộ lịch sử” xóa lịch sử trò chuyện khỏi thiết bị hiện tại. Hệ thống ứng dụng không lưu hồ sơ sức khỏe theo cấu hình hiện tại. Thao tác này không xóa bản sao lưu trên thiết bị, nội dung các đơn vị bên ngoài đã nhận hoặc nhật ký vận hành của đơn vị lưu trữ. Việc xóa các bản sao đó phụ thuộc vào chính sách và quy trình của từng đơn vị.</p>
     </section>
 
     <section class="legal-section">
@@ -58,7 +57,7 @@
       <span>AN NHIÊN · TÀI LIỆU THAM KHẢO</span>
       <a href="/static/index.html">Quay lại ứng dụng</a>
     </footer>
-    <p class="legal-disclaimer">Thông tin này phản ánh cấu hình hiện tại của mã nguồn, không phải cam kết tuân thủ pháp lý. Cần rà soát bởi chuyên gia bảo vệ dữ liệu và pháp lý tại Việt Nam trước khi phát hành.</p>
+    <p class="legal-disclaimer">Thông tin này phản ánh cách ứng dụng đang hoạt động; chưa phải cam kết tuân thủ pháp lý. Cần được chuyên gia bảo vệ dữ liệu và pháp lý tại Việt Nam rà soát trước khi phát hành.</p>
   </main>
 </body>
 </html>

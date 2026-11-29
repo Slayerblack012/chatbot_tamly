@@ -23,12 +23,12 @@
   
   <link rel="stylesheet" href="/static/css/style.css?v=2.8.7">
   <link rel="stylesheet" href="/static/css/refined-ui.css?v=2.0.6">
-  <link rel="stylesheet" href="/static/css/macos-ui.css?v=3.0.4">
+  <link rel="stylesheet" href="/static/css/macos-ui.css?v=3.1.6">
   
   <!-- Local Self-hosted Markdown & XSS Sanitizer (Hoạt động 100% Offline) -->
   <script defer src="/static/js/vendor/marked.min.js?v=2.6.0"></script>
   <script defer src="/static/js/vendor/purify.min.js?v=2.6.0"></script>
-  <script defer src="/static/js/app.js?v=3.0.1"></script>
+  <script defer src="/static/js/app.js?v=3.0.6"></script>
 </head>
 <body>
   <a class="skip-link" href="#tab-chat">Bỏ qua và đến trò chuyện</a>
@@ -63,7 +63,7 @@
 
       <div class="nav-actions">
         <!-- Dynamic Status Header (N4: Khởi đầu bằng trạng thái trung tính Đang Kết Nối...) & Dark Mode Toggle -->
-        <div class="status-indicator maintenance" id="status-indicator" role="status" aria-live="polite" title="Trạng thái kết nối máy chủ AI">
+        <div class="status-indicator maintenance" id="status-indicator" role="status" aria-live="polite" title="Trạng thái kết nối dịch vụ trò chuyện">
           <span class="status-dot" id="status-dot"></span>
           <span class="status-text" id="status-text">Đang Kết Nối...</span>
         </div>
@@ -80,7 +80,7 @@
 
     <!-- ==================== CRISIS INTERVENTION BANNER ==================== -->
     <div id="crisis-alert-banner" class="crisis-banner" style="display: none;" role="alert" aria-live="assertive">
-      <div class="crisis-icon">🆘</div>
+      <div class="crisis-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v9"/><circle cx="12" cy="17.5" r=".8"/></svg></div>
       <div class="crisis-content">
         <h4 class="crisis-title">Bạn Đang Cần Người Ở Cạnh Hỗ Trợ Khẩn Cấp?</h4>
         <p class="crisis-text">
@@ -101,6 +101,7 @@
         
         <!-- Mobile Sidebar Toggle -->
         <button class="mobile-sidebar-toggle" id="btn-toggle-sidebar" aria-controls="chat-sidebar" aria-expanded="false">
+          <svg class="mobile-sidebar-toggle-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
           <span>Cảm xúc và tùy chọn trò chuyện</span>
         </button>
 
@@ -177,23 +178,23 @@
                 <option value="x-large">Rất lớn</option>
               </select>
               <button type="button" class="sidebar-action-btn sidebar-accessibility-toggle" id="btn-high-contrast" aria-pressed="false">
-                <span class="sidebar-action-icon" aria-hidden="true">◐</span>
+                <span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg></span>
                 <span class="sidebar-action-label">Tăng tương phản</span>
               </button>
             </section>
 
             <section class="sidebar-action-group" aria-labelledby="conversation-tools-title">
               <h4 class="sidebar-action-group-title" id="conversation-tools-title">Công cụ trò chuyện</h4>
-              <button type="button" class="sidebar-action-btn" id="btn-summarize">Đúc kết cuộc trò chuyện</button>
-              <button type="button" class="sidebar-action-btn" id="btn-export-chat">Lịch sử trò chuyện</button>
-              <button type="button" class="sidebar-action-btn sidebar-action-btn--new" id="btn-clear-chat">＋ Cuộc trò chuyện mới</button>
+              <button type="button" class="sidebar-action-btn" id="btn-summarize"><span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 4.5h8l3 3v12h-11z"/><path d="M14.5 4.5v3h3M9 11h6M9 14h6M9 17h4"/></svg></span><span>Đúc kết cuộc trò chuyện</span></button>
+              <button type="button" class="sidebar-action-btn" id="btn-export-chat"><span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2M5.8 5.8 4 4"/></svg></span><span>Lịch sử trò chuyện</span></button>
+              <button type="button" class="sidebar-action-btn sidebar-action-btn--new" id="btn-clear-chat"><span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14v11H10l-5 3z"/><path d="M12 8.5v5M9.5 11h5"/></svg></span><span>Cuộc trò chuyện mới</span></button>
             </section>
 
             <section class="sidebar-action-group" aria-labelledby="privacy-tools-title">
               <h4 class="sidebar-action-group-title" id="privacy-tools-title">Quyền riêng tư</h4>
-              <button type="button" class="sidebar-action-btn" id="btn-privacy-info">Quyền riêng tư và dữ liệu</button>
+              <button type="button" class="sidebar-action-btn" id="btn-privacy-info"><span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-2.8 7.4-7 9-4.2-1.6-7-4.7-7-9V6z"/><path d="m9.2 11.8 1.8 1.8 3.8-4"/></svg></span><span>Quyền riêng tư và dữ liệu</span></button>
               <button type="button" class="sidebar-action-btn sidebar-action-btn--danger" id="btn-hard-delete-history">
-                <span class="sidebar-action-label">Xóa toàn bộ lịch sử</span>
+                <span class="sidebar-action-heading"><span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9 7V4.5h6V7m-8 0 .8 13h8.4L17 7M10 10.5v6m4-6v6"/></svg></span><span class="sidebar-action-label">Xóa toàn bộ lịch sử</span></span>
                 <span class="sidebar-action-description">Chỉ xóa dữ liệu trên thiết bị này</span>
               </button>
             </section>
@@ -238,6 +239,8 @@
             <button class="chip-btn" data-prompt="Đêm nào mình cũng nghĩ ngợi miên man và khó ngủ. Bạn có thể lắng nghe và gợi ý vài cách nhẹ nhàng để mình thử tối nay không?">Khó ngủ, suy nghĩ miên man</button>
             <button class="chip-btn" data-prompt="Mình vừa trải qua chuyện buồn tình cảm và thấy cô đơn, trống rỗng. Hãy chia sẻ thật lòng cùng mình...">Tổn thương tình cảm</button>
             <button class="chip-btn" data-prompt="An Nhiên ơi, hãy chia sẻ cho mình nguyên lý để làm chủ tâm trí và xây dựng nội lực vững vàng trước mọi áp lực...">Tĩnh tâm và làm chủ</button>
+            <button type="button" class="chip-btn quick-chip-refresh" id="btn-refresh-prompts" aria-label="Hiện các gợi ý trò chuyện khác"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M4 12l2 5.5A7 7 0 0 0 18.4 15"/></svg><span>Gợi ý khác</span></button>
+            <span class="sr-only" id="quick-prompts-status" aria-live="polite"></span>
           </div>
 
           <!-- Input Bar with Send/Stop Button (B2) -->
@@ -245,7 +248,7 @@
             <label class="sr-only" for="chat-input">Nội dung tin nhắn gửi cho An Nhiên</label>
             <button type="button" class="chat-mic-btn" id="chat-mic-btn" aria-label="Nhập bằng giọng nói" title="Nhập bằng giọng nói" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></button>
             <textarea id="chat-input" class="chat-input" rows="1" placeholder="Chia sẻ cùng An Nhiên..." autocomplete="off" enterkeyhint="send" aria-describedby="chat-input-hint"></textarea>
-            <span id="chat-input-hint" class="sr-only">Có thể viết nhiều dòng. Trên máy tính, Enter xuống dòng và Ctrl+Enter gửi. Trên điện thoại, Enter gửi và Shift+Enter xuống dòng.</span>
+            <span id="chat-input-hint" class="sr-only">Nhấn Enter để gửi tin nhắn. Nhấn Shift+Enter để xuống dòng.</span>
             <button type="submit" class="btn-send" id="btn-send" aria-label="Gửi tin nhắn">
               <span id="btn-send-label">Gửi</span>
             </button>

@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
       toastHideTimeout = setTimeout(() => {
         appToast.hidden = true;
       }, 220);
-    }, 3200);
+    }, Math.min(12000, Math.max(4200, String(message).length * 55)));
   }
 
   function openModal({ icon, title, subtitle, bodyHtml, primaryBtnText, onPrimaryClick }) {
@@ -159,6 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
       currentModalAction = onPrimaryClick || null;
     }
     if (appModal) {
+      appModal.classList.toggle("is-crisis", title === "Hỗ trợ khẩn cấp");
       appModal.style.display = "flex";
       document.body.style.overflow = "hidden";
       requestAnimationFrame(() => modalPrimaryBtn?.focus());
@@ -184,6 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
       currentModalAction = onConfirm || null;
     }
     if (appModal) {
+      appModal.classList.remove("is-crisis");
       appModal.style.display = "flex";
       document.body.style.overflow = "hidden";
       requestAnimationFrame(() => modalPrimaryBtn?.focus());
@@ -193,6 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeModal() {
     if (appModal) {
       appModal.style.display = "none";
+      appModal.classList.remove("is-crisis");
       document.body.style.overflow = "";
       currentModalAction = null;
       const returnFocus = modalReturnFocus;
@@ -247,10 +250,6 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
     }
 
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && chatInput) {
-      chatForm.requestSubmit();
-      e.preventDefault();
-    }
   });
 
   // =========================================================================
@@ -701,8 +700,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   chatInput?.addEventListener("input", resizeChatInput);
   chatInput?.addEventListener("keydown", (event) => {
-    const useMobileSendKey = window.matchMedia("(max-width: 680px)").matches;
-    if (event.key === "Enter" && useMobileSendKey && !event.shiftKey && !event.isComposing) {
+    const isComposing = event.isComposing || event.keyCode === 229;
+    if (event.key === "Enter" && !event.shiftKey && !isComposing) {
       event.preventDefault();
       chatForm?.requestSubmit();
     }
@@ -958,7 +957,7 @@ document.addEventListener("DOMContentLoaded", () => {
               </p>
             </div>
             <div style="background:var(--bg-page); border:1px solid var(--border-color); padding:12px 14px; border-radius:var(--radius-md); font-size:0.85rem;">
-              <strong>Quyền riêng tư:</strong> Lịch sử được lưu trên thiết bị. Khi gửi tin nhắn hoặc yêu cầu tóm tắt, nội dung được chuyển qua máy chủ đến nhà cung cấp AI. Xem trang Quyền riêng tư để biết chi tiết và giới hạn xóa dữ liệu.
+              <strong>Quyền riêng tư:</strong> Lịch sử được lưu trên thiết bị. Khi gửi tin nhắn hoặc yêu cầu tóm tắt, nội dung cần thiết được chuyển qua máy chủ ứng dụng đến dịch vụ xử lý bên ngoài. Xem trang Quyền riêng tư để biết dữ liệu được dùng và giới hạn xóa.
             </div>
           </div>
         `,
@@ -1166,7 +1165,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
     copyBtn.className = "read-message-btn copy-message-btn";
-    copyBtn.textContent = "Sao chép";
+    copyBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span>Sao chép</span>';
     copyBtn.setAttribute("aria-label", "Sao chép câu trả lời vào bộ nhớ tạm");
     copyBtn.addEventListener("click", async () => {
       try {
@@ -1189,7 +1188,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const readBtn = document.createElement("button");
     readBtn.type = "button";
     readBtn.className = "read-message-btn";
-    readBtn.textContent = "Đọc thành tiếng";
+    readBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11"/></svg><span>Đọc thành tiếng</span>';
     readBtn.setAttribute("aria-label", "Đọc câu trả lời bằng giọng nói");
     readBtn.addEventListener("click", () => speakText(plainText));
 
@@ -1406,6 +1405,50 @@ document.addEventListener("DOMContentLoaded", () => {
     chip.addEventListener("click", () => sendMessage(chip.getAttribute("data-prompt")));
   });
 
+  const quickPrompts = [...document.querySelectorAll(".quick-chips .chip-btn[data-prompt]")];
+  const initialQuickPrompts = quickPrompts.map(button => ({
+    label: button.textContent.trim(),
+    prompt: button.getAttribute("data-prompt")
+  }));
+  const alternateQuickPromptSets = [
+    [
+      { label: "Gọi tên cảm xúc", prompt: "Mình chưa rõ mình đang cảm thấy gì. Bạn có thể cùng mình từ từ gọi tên cảm xúc lúc này không?" },
+      { label: "Một chuyện đang bận tâm", prompt: "Có một chuyện gần đây cứ quanh quẩn trong đầu mình. Bạn có thể lắng nghe và giúp mình gỡ từng chút không?" },
+      { label: "Khó tập trung", prompt: "Dạo này mình khó tập trung. Bạn có thể cùng mình tìm hiểu điều gì đang làm mình phân tâm và chọn một bước nhỏ để bắt đầu không?" },
+      { label: "Khó nói với người thân", prompt: "Mình đang có điều khó nói với một người thân. Bạn có thể giúp mình sắp xếp suy nghĩ trước khi trò chuyện không?" },
+      { label: "Cần nghỉ ngơi", prompt: "Mình thấy mệt và muốn nghỉ một chút nhưng chưa biết bắt đầu thế nào. Gợi ý cho mình một cách nhẹ nhàng nhé." },
+      { label: "Một điều tích cực hôm nay", prompt: "Hôm nay có một điều nhỏ làm mình thấy dễ chịu. Bạn có thể cùng mình nhìn lại điều đó không?" }
+    ],
+    [
+      { label: "Bình tĩnh lại", prompt: "Mình đang thấy căng thẳng. Hướng dẫn mình một cách ngắn gọn để bình tĩnh lại trong vài phút nhé." },
+      { label: "Đang phân vân", prompt: "Mình đang phân vân giữa vài lựa chọn. Bạn có thể giúp mình nhìn rõ điều quan trọng với mình không?" },
+      { label: "Đặt ranh giới", prompt: "Mình muốn đặt ranh giới với ai đó nhưng ngại làm họ buồn. Cùng mình nghĩ cách nói rõ ràng và tôn trọng nhé." },
+      { label: "Sắp xếp suy nghĩ", prompt: "Trong đầu mình có nhiều việc cùng lúc. Bạn có thể giúp mình phân loại điều cần làm trước và điều có thể để sau không?" },
+      { label: "Chuẩn bị đi ngủ", prompt: "Mình muốn thư giãn trước khi ngủ. Gợi ý một thói quen đơn giản để mình thử tối nay nhé." },
+      { label: "Chưa biết bắt đầu từ đâu", prompt: "Mình có một vấn đề nhưng chưa biết bắt đầu kể từ đâu. Bạn có thể hỏi mình từng câu một không?" }
+    ],
+    initialQuickPrompts
+  ];
+  let quickPromptSetIndex = -1;
+  const refreshPromptsButton = document.getElementById("btn-refresh-prompts");
+  const quickPromptsStatus = document.getElementById("quick-prompts-status");
+
+  refreshPromptsButton?.addEventListener("click", () => {
+    quickPromptSetIndex = (quickPromptSetIndex + 1) % alternateQuickPromptSets.length;
+    const nextPrompts = alternateQuickPromptSets[quickPromptSetIndex];
+    quickPrompts.forEach((button, index) => {
+      const item = nextPrompts[index];
+      if (!item) return;
+      button.textContent = item.label;
+      button.setAttribute("data-prompt", item.prompt);
+      button.classList.remove("prompt-chip-enter");
+      requestAnimationFrame(() => button.classList.add("prompt-chip-enter"));
+    });
+    const quickChipScroller = document.querySelector(".quick-chips");
+    if (quickChipScroller) quickChipScroller.scrollTo({ left: 0, behavior: "smooth" });
+    if (quickPromptsStatus) quickPromptsStatus.textContent = "Đã đổi các gợi ý trò chuyện.";
+  });
+
   document.querySelectorAll(".mode-item").forEach(item => {
     item.addEventListener("click", () => {
       document.querySelectorAll(".mode-item").forEach(i => {
@@ -1575,12 +1618,12 @@ document.addEventListener("DOMContentLoaded", () => {
         subtitle: "Thông tin hiện tại · cần rà soát pháp lý",
         bodyHtml: `
           <div class="privacy-notice">
-            <p><strong>Dữ liệu đi đâu?</strong> Mã nguồn gửi nội dung trò chuyện và tóm tắt từ trình duyệt qua máy chủ ứng dụng đến Google Gemini API. Nếu dùng đọc thành tiếng, văn bản được gửi đến Google Translate TTS. Ứng dụng không công khai nội dung này và không ghi nội dung trò chuyện vào log máy chủ.</p>
-            <p><strong>Lưu ở đâu, trong bao lâu?</strong> Lịch sử chat được giữ trong localStorage trên thiết bị đến khi bạn xóa; cách mã hóa hiện tại chỉ làm rối dữ liệu, không phải mã hóa bảo mật. Máy chủ giữ IP và dấu thời gian trong bộ nhớ để giới hạn 45 yêu cầu/60 giây; mục cũ được dọn ở lần xử lý yêu cầu kế tiếp. Thời hạn log của nền tảng lưu trữ chưa được xác minh. Điều khoản Gemini API hiện phân biệt dịch vụ miễn phí và trả phí: gói miễn phí có thể dùng prompt/phản hồi để cải thiện sản phẩm và cho phép người đánh giá xem; dịch vụ trả phí không dùng chúng để cải thiện sản phẩm nhưng có thể ghi log giới hạn cho an toàn/pháp lý. Cấu hình billing và retention của dự án này chưa được xác minh, nên không thể cam kết thời hạn cụ thể. Google nêu dữ liệu có thể được xử lý/lưu tạm ở quốc gia có cơ sở của họ.</p>
-            <p><strong>Ai có thể truy cập?</strong> Người có quyền dùng thiết bị xem được lịch sử chưa xóa. Google nhận nội dung cần thiết để tạo phản hồi hoặc giọng đọc. Người vận hành máy chủ có thể truy cập thông tin kỹ thuật theo quyền hệ thống; phạm vi log của nền tảng triển khai chưa được xác minh.</p>
-            <p><strong>Xóa:</strong> “Xóa toàn bộ lịch sử” xóa các khóa lịch sử localStorage trên thiết bị và xác nhận máy chủ ứng dụng không lưu hồ sơ sức khỏe. Việc này không xóa bản sao lưu trình duyệt, dữ liệu Google đã nhận hoặc log của nền tảng lưu trữ.</p>
-            <p><strong>Lưu ý quan trọng:</strong> Điều khoản Gemini API hiện hành không cho phép dùng API trong ứng dụng hướng tới hoặc có khả năng được người dưới 18 tuổi sử dụng. Dự án này hướng tới học sinh 12–18 tuổi; cần thay nhà cung cấp phù hợp và rà soát biện pháp bảo vệ trẻ vị thành niên trước khi phát hành. Xem <a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener">điều khoản Gemini API</a> và <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">chính sách quyền riêng tư Google</a>.</p>
-            <p><a href="/static/privacy-policy.html?v=1.1" target="_blank" rel="noopener">Đọc chính sách quyền riêng tư</a> · <a href="/static/terms-of-use.html" target="_blank" rel="noopener">Điều khoản sử dụng</a></p>
+            <p><strong>Dữ liệu đi đâu?</strong> Khi bạn gửi tin nhắn hoặc yêu cầu tóm tắt, nội dung cần thiết được chuyển từ thiết bị qua máy chủ ứng dụng đến một đơn vị xử lý bên ngoài để tạo phản hồi. Nếu dùng tính năng đọc thành tiếng, văn bản cần đọc được gửi đến một đơn vị xử lý giọng nói bên ngoài. Ứng dụng không công khai nội dung trò chuyện và không ghi nội dung này vào nhật ký của ứng dụng.</p>
+            <p><strong>Lưu ở đâu, trong bao lâu?</strong> Lịch sử trò chuyện được lưu trong trình duyệt trên thiết bị cho đến khi bạn xóa. Cách lưu hiện tại chỉ làm rối dữ liệu, không phải biện pháp mã hóa bảo mật. Máy chủ ứng dụng giữ địa chỉ mạng và thời điểm truy cập trong bộ nhớ để giới hạn 45 yêu cầu mỗi 60 giây; mục cũ được dọn ở lần xử lý yêu cầu kế tiếp. Đơn vị lưu trữ máy chủ có thể tạo nhật ký vận hành, nhưng thời hạn lưu chưa được xác minh. Tùy điều khoản và gói dịch vụ, nội dung gửi đi có thể được dùng để cải thiện dịch vụ hoặc được nhân sự của đơn vị xử lý xem xét; một số gói không dùng nội dung để cải thiện dịch vụ nhưng vẫn có thể giữ nhật ký giới hạn vì an toàn hoặc nghĩa vụ pháp lý. Cấu hình áp dụng cho ứng dụng này chưa được xác minh nên không thể cam kết thời hạn lưu cụ thể. Dữ liệu có thể được xử lý hoặc lưu tạm tại quốc gia nơi đơn vị cung cấp dịch vụ hoạt động.</p>
+            <p><strong>Ai có thể truy cập?</strong> Người có quyền sử dụng thiết bị có thể xem lịch sử chưa xóa. Các đơn vị xử lý bên ngoài nhận phần nội dung cần thiết để tạo phản hồi hoặc giọng đọc. Người được cấp quyền vận hành máy chủ có thể truy cập thông tin kỹ thuật cần thiết; phạm vi và thời hạn lưu nhật ký của đơn vị lưu trữ chưa được xác minh.</p>
+            <p><strong>Xóa:</strong> “Xóa toàn bộ lịch sử” xóa lịch sử trò chuyện khỏi trình duyệt trên thiết bị hiện tại. Máy chủ ứng dụng không lưu hồ sơ sức khỏe theo cấu hình hiện tại. Thao tác này không xóa bản sao lưu của trình duyệt, dữ liệu các đơn vị bên ngoài đã nhận hoặc nhật ký vận hành của đơn vị lưu trữ.</p>
+            <p><strong>Lưu ý quan trọng:</strong> Điều khoản của dịch vụ xử lý hiện tại giới hạn việc sử dụng trong các ứng dụng hướng đến hoặc có khả năng được người dưới 18 tuổi sử dụng. An Nhiên hướng đến học sinh từ 12–18 tuổi; cần xác nhận dịch vụ phù hợp với nhóm tuổi này và rà soát biện pháp bảo vệ trẻ vị thành niên trước khi phát hành.</p>
+            <p><a href="/static/privacy-policy.html?v=1.2" target="_blank" rel="noopener">Đọc chính sách quyền riêng tư</a> · <a href="/static/terms-of-use.html?v=1.1" target="_blank" rel="noopener">Điều khoản sử dụng</a></p>
           </div>
         `,
         primaryBtnText: "Đã hiểu"
