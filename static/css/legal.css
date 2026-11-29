@@ -4,27 +4,27 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --legal-bg: #F4F7F5;
+  --legal-bg: #F5F5F7;
   --legal-surface: #FFFFFF;
-  --legal-text: #1D2A24;
-  --legal-muted: #607068;
-  --legal-accent: #137A63;
-  --legal-accent-hover: #0F6653;
-  --legal-accent-soft: #E8F4EF;
-  --legal-border: #DDE6E1;
-  --legal-shadow: 0 8px 24px rgba(20, 52, 39, 0.07);
+  --legal-text: #1D1D1F;
+  --legal-muted: #68686E;
+  --legal-accent: #047857;
+  --legal-accent-hover: #046C50;
+  --legal-accent-soft: rgba(16, 185, 129, 0.1);
+  --legal-border: rgba(0, 0, 0, 0.08);
+  --legal-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --legal-bg: #101914;
-  --legal-surface: #1B2620;
-  --legal-text: #EDF4EF;
-  --legal-muted: #B0BDB5;
-  --legal-accent: #5CC7A4;
-  --legal-accent-hover: #78D8B8;
-  --legal-accent-soft: #203D33;
-  --legal-border: #35473C;
+  --legal-bg: #000000;
+  --legal-surface: #1C1C1E;
+  --legal-text: #F5F5F7;
+  --legal-muted: #A1A1A6;
+  --legal-accent: #34C759;
+  --legal-accent-hover: #30D158;
+  --legal-accent-soft: rgba(16, 185, 129, 0.18);
+  --legal-border: rgba(255, 255, 255, 0.12);
   --legal-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
@@ -37,7 +37,7 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 50% -20%, rgba(19, 122, 99, 0.09), transparent 58%),
+    radial-gradient(ellipse at 50% -20%, rgba(5, 150, 105, 0.06), transparent 58%),
     var(--legal-bg);
   color: var(--legal-text);
   font-size: 15px;
@@ -46,7 +46,7 @@ body {
 
 html[data-theme="dark"] body {
   background:
-    radial-gradient(ellipse at 50% -20%, rgba(92, 199, 164, 0.1), transparent 58%),
+    radial-gradient(ellipse at 50% -20%, rgba(52, 199, 89, 0.08), transparent 58%),
     var(--legal-bg);
 }
 
@@ -132,6 +132,42 @@ a:hover {
   background: var(--legal-accent);
   box-shadow: 0 0 12px color-mix(in srgb, var(--legal-accent) 65%, transparent);
 }
+
+/* Match the original An Nhiên palette on standalone legal routes. */
+:root {
+  --legal-bg: #F5F5F7;
+  --legal-surface: #FFFFFF;
+  --legal-text: #1D1D1F;
+  --legal-muted: #68686E;
+  --legal-accent: #059669;
+  --legal-accent-hover: #047857;
+  --legal-accent-soft: rgba(16, 185, 129, 0.1);
+  --legal-border: rgba(0, 0, 0, 0.08);
+  --legal-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+html[data-theme="dark"] {
+  --legal-bg: #000000;
+  --legal-surface: #1C1C1E;
+  --legal-text: #F5F5F7;
+  --legal-muted: #A1A1A6;
+  --legal-accent: #059669;
+  --legal-accent-hover: #34C759;
+  --legal-accent-soft: rgba(16, 185, 129, 0.18);
+  --legal-border: rgba(255, 255, 255, 0.12);
+}
+
+.legal-topbar {
+  background: var(--legal-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 3px 12px -12px rgba(35, 53, 43, 0.5);
+}
+
+.legal-shell { max-width: 900px; }
+.legal-section { border-radius: 12px 5px 12px 5px; box-shadow: var(--legal-shadow); }
+.legal-section:nth-of-type(even) { border-radius: 5px 12px 5px 12px; }
+.legal-alert { border-radius: 3px 10px 10px 3px; }
 
 .legal-shell {
   width: min(100% - 32px, 860px);
@@ -437,4 +473,22 @@ html[data-theme="dark"] body {
   .legal-section {
     padding: 18px 0;
   }
+}
+
+/* Share the same centered content edge and mobile gutter across legal pages. */
+:root {
+  --legal-content-width: 760px;
+  --legal-gutter: clamp(14px, 3vw, 32px);
+}
+
+.legal-topbar {
+  padding-inline: max(var(--legal-gutter), calc((100vw - var(--legal-content-width)) / 2));
+}
+
+.legal-shell {
+  width: min(var(--legal-content-width), calc(100% - var(--legal-gutter) - var(--legal-gutter)));
+}
+
+@media (max-width: 520px) {
+  .legal-topbar { padding-inline: var(--legal-gutter); }
 }

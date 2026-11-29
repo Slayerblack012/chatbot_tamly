@@ -2,13 +2,14 @@
   const storageKey = "an_nhien_theme_mode";
   const storageSalt = "AnNhien_Secured_v2_9988_Salt";
   const requestedTheme = new URLSearchParams(window.location.search).get("theme");
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
   function getSavedTheme() {
     try {
       const saved = localStorage.getItem(storageKey);
-      if (!saved) return "light";
+      if (!saved) return systemTheme;
       if (saved === "dark" || saved === "light") return saved;
-      if (!saved.startsWith("AN_ENC:")) return "light";
+      if (!saved.startsWith("AN_ENC:")) return systemTheme;
 
       const encoded = window.atob(saved.slice(7));
       let decoded = "";
@@ -19,7 +20,7 @@
       }
       return JSON.parse(decoded) === "dark" ? "dark" : "light";
     } catch {
-      return "light";
+      return systemTheme;
     }
   }
 

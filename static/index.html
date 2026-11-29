@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="An Nhiên">
-  <meta name="theme-color" content="#F5F5F7" id="theme-color-meta">
+  <meta name="theme-color" content="#eff1ee" id="theme-color-meta">
   <title>An Nhiên Tâm Lý | Người Bạn Đồng Hành Cảm Xúc</title>
   <meta name="description" content="An Nhiên Tâm Lý - Lắng nghe, thấu cảm và cùng bạn tháo gỡ mọi nút thắt cảm xúc.">
   
@@ -22,12 +22,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="/static/css/style.css?v=2.8.7">
-  <link rel="stylesheet" href="/static/css/refined-ui.css?v=1.0.3">
+  <link rel="stylesheet" href="/static/css/refined-ui.css?v=2.0.6">
+  <link rel="stylesheet" href="/static/css/macos-ui.css?v=3.0.4">
   
   <!-- Local Self-hosted Markdown & XSS Sanitizer (Hoạt động 100% Offline) -->
   <script defer src="/static/js/vendor/marked.min.js?v=2.6.0"></script>
   <script defer src="/static/js/vendor/purify.min.js?v=2.6.0"></script>
-  <script defer src="/static/js/app.js?v=2.7.6"></script>
+  <script defer src="/static/js/app.js?v=3.0.1"></script>
 </head>
 <body>
   <a class="skip-link" href="#tab-chat">Bỏ qua và đến trò chuyện</a>
@@ -53,11 +54,11 @@
 
       <!-- Desktop Navigation Tabs -->
       <nav class="nav-tabs" aria-label="Điều hướng chính">
-        <button type="button" class="nav-tab-btn active" data-tab="tab-chat" aria-controls="tab-chat" aria-current="page">💬 Trò Chuyện</button>
-        <button type="button" class="nav-tab-btn" data-tab="tab-edu" aria-controls="tab-edu">📚 Cảm Xúc</button>
-        <button type="button" class="nav-tab-btn" data-tab="tab-quiz" aria-controls="tab-quiz">📝 Tự Đánh Giá</button>
-        <button type="button" class="nav-tab-btn" data-tab="tab-studio" aria-controls="tab-studio">🧘 Tĩnh Tâm</button>
-        <button type="button" class="nav-tab-btn" data-tab="tab-facilities" aria-controls="tab-facilities">🏥 Cơ Sở Khám</button>
+        <button type="button" class="nav-tab-btn active" data-tab="tab-chat" aria-controls="tab-chat" aria-current="page"><svg class="nav-tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>Trò Chuyện</button>
+        <button type="button" class="nav-tab-btn" data-tab="tab-edu" aria-controls="tab-edu"><svg class="nav-tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h7"/></svg>Cảm Xúc</button>
+        <button type="button" class="nav-tab-btn" data-tab="tab-quiz" aria-controls="tab-quiz"><svg class="nav-tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M9 3h6v4H9z"/><path d="m8 13 2 2 5-5M8 18h8"/></svg>Tự Đánh Giá</button>
+        <button type="button" class="nav-tab-btn" data-tab="tab-studio" aria-controls="tab-studio"><svg class="nav-tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3c2 3 6 4 6 9a6 6 0 0 1-12 0c0-2 1-4 3-6 0 3 1 4 3 5 1-3 1-5 0-8Z"/><path d="M9 15a3 3 0 0 0 6 0"/></svg>Tĩnh Tâm</button>
+        <button type="button" class="nav-tab-btn" data-tab="tab-facilities" aria-controls="tab-facilities"><svg class="nav-tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Cơ Sở Khám</button>
       </nav>
 
       <div class="nav-actions">
@@ -68,7 +69,7 @@
         </div>
         <!-- B1: Dark Mode Toggle with Celestial Icon -->
         <button type="button" class="btn-theme-toggle" id="btn-theme-toggle" title="Chuyển đổi Chế độ Tối / Sáng" aria-label="Chuyển đổi giao diện">
-          <span class="theme-toggle-icon" id="theme-toggle-icon">🌙</span>
+          <span class="theme-toggle-icon" id="theme-toggle-icon"><svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg><svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span>
         </button>
       </div>
     </div>
@@ -83,15 +84,15 @@
       <div class="crisis-content">
         <h4 class="crisis-title">Bạn Đang Cần Người Ở Cạnh Hỗ Trợ Khẩn Cấp?</h4>
         <p class="crisis-text">
-          An Nhiên luôn lắng nghe bạn, nhưng trong những khoảnh khắc tuyệt vọng, bạn xứng đáng nhận được sự trợ giúp trực tiếp ngay tức thì từ các chuyên viên cứu hộ tâm lý và y tế:
+          Ứng dụng không xử lý cấp cứu. Nếu bạn hoặc ai đó đang gặp nguy hiểm, hãy tìm hỗ trợ trực tiếp qua các kênh dưới đây:
         </p>
         <div class="crisis-hotlines">
-          <a href="tel:111" class="hotline-chip">📞 111 (Tổng đài Bảo vệ Trẻ em - Miễn phí)</a>
-          <a href="tel:115" class="hotline-chip">🚑 115 (Cấp cứu Y tế Khẩn cấp)</a>
-          <a href="tel:0963061414" class="hotline-chip secondary">🌿 096 306 1414 (Đường dây Ngày Mai)</a>
+          <a href="tel:111" class="hotline-chip">111 · Tổng đài Bảo vệ Trẻ em · Miễn phí</a>
+          <a href="tel:115" class="hotline-chip">115 · Cấp cứu y tế</a>
+          <a href="tel:0963061414" class="hotline-chip secondary">096 306 1414 · Ngày Mai · 13:00–20:30, Thứ Tư–Chủ Nhật</a>
         </div>
       </div>
-      <button class="btn-dismiss-crisis" id="btn-dismiss-crisis" title="Đóng thông báo">✕</button>
+      <button class="btn-dismiss-crisis" id="btn-dismiss-crisis" type="button" title="Đóng thông báo" aria-label="Đóng thông báo hỗ trợ khẩn cấp">✕</button>
     </div>
 
     <!-- ==================== TAB 1: COUNSELING CHAT ==================== -->
@@ -100,7 +101,7 @@
         
         <!-- Mobile Sidebar Toggle -->
         <button class="mobile-sidebar-toggle" id="btn-toggle-sidebar" aria-controls="chat-sidebar" aria-expanded="false">
-          🌿 <span>Cảm Xúc & Tùy Chọn Trò Chuyện</span>
+          <span>Cảm xúc và tùy chọn trò chuyện</span>
         </button>
 
         <!-- Backdrop for mobile drawer (B3) -->
@@ -110,30 +111,30 @@
         <aside class="chat-sidebar" id="chat-sidebar">
           
           <div class="sidebar-header-mobile">
-            <h3>🌿 Cảm Xúc Của Bạn</h3>
+            <h3>Cảm xúc của bạn</h3>
             <button class="btn-close-drawer" id="btn-close-sidebar">✕</button>
           </div>
 
           <!-- Mode Selector -->
           <div>
-            <div class="sidebar-section-title">🎭 Cách Trò Chuyện</div>
+            <div class="sidebar-section-title">Cách trò chuyện</div>
             <div class="mode-selector-list">
               <button type="button" class="mode-item active" data-mode="empathy" aria-pressed="true">
-                <span class="mode-item-icon">🕊️</span>
+                <span class="mode-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 10h8M8 13h5"/></svg></span>
                 <div class="mode-item-info">
                   <h4>Lắng nghe & Đồng cảm</h4>
                   <p>Xoa dịu, thấu hiểu trọn vẹn</p>
                 </div>
               </button>
               <button type="button" class="mode-item" data-mode="cbt" aria-pressed="false">
-                <span class="mode-item-icon">🧩</span>
+                <span class="mode-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h7v5a2 2 0 1 1 0 4v7H4v-7h3a2 2 0 1 0 0-4H4V4Z"/><path d="M13 4h7v7h-3a2 2 0 1 0 0 4h3v5h-7v-3"/></svg></span>
                 <div class="mode-item-info">
                   <h4>Phân tích & Tháo gỡ nút thắt</h4>
                   <p>Đi thẳng vào gốc rễ vấn đề</p>
                 </div>
               </button>
               <button type="button" class="mode-item" data-mode="mindfulness" aria-pressed="false">
-                <span class="mode-item-icon">🧘</span>
+                <span class="mode-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M7 20c1-4 2-6 5-6s4 2 5 6M5 11c2 1 4 1 7 1s5 0 7-1"/></svg></span>
                 <div class="mode-item-info">
                   <h4>Tĩnh tâm & Thả lỏng</h4>
                   <p>Quay về với sự bình an</p>
@@ -144,7 +145,7 @@
 
           <!-- Mood Selector -->
           <div>
-            <div class="sidebar-section-title">🌿 Cảm Xúc Lúc Này</div>
+            <div class="sidebar-section-title">Cảm xúc lúc này</div>
             <div class="mood-grid">
               <button class="mood-btn active" data-mood="🌸 Bình yên" title="Bình yên" aria-label="Cảm xúc: Bình yên" aria-pressed="true">🌸</button>
               <button class="mood-btn" data-mood="😊 Vui vẻ" title="Vui vẻ" aria-label="Cảm xúc: Vui vẻ" aria-pressed="false">😊</button>
@@ -168,7 +169,7 @@
           <!-- Session Actions -->
           <div class="sidebar-actions-box">
             <section class="accessibility-options" aria-labelledby="accessibility-title">
-              <h4 class="sidebar-section-title" id="accessibility-title">♿ Trợ năng</h4>
+              <h4 class="sidebar-section-title" id="accessibility-title">Trợ năng</h4>
               <label for="text-size-select">Cỡ chữ</label>
               <select id="text-size-select" class="a11y-select" aria-label="Cỡ chữ giao diện">
                 <option value="normal">Bình thường</option>
@@ -183,14 +184,14 @@
 
             <section class="sidebar-action-group" aria-labelledby="conversation-tools-title">
               <h4 class="sidebar-action-group-title" id="conversation-tools-title">Công cụ trò chuyện</h4>
-              <button type="button" class="sidebar-action-btn" id="btn-summarize">📝 Đúc kết cuộc trò chuyện</button>
-              <button type="button" class="sidebar-action-btn" id="btn-export-chat">📜 Lịch sử trò chuyện</button>
+              <button type="button" class="sidebar-action-btn" id="btn-summarize">Đúc kết cuộc trò chuyện</button>
+              <button type="button" class="sidebar-action-btn" id="btn-export-chat">Lịch sử trò chuyện</button>
               <button type="button" class="sidebar-action-btn sidebar-action-btn--new" id="btn-clear-chat">＋ Cuộc trò chuyện mới</button>
             </section>
 
             <section class="sidebar-action-group" aria-labelledby="privacy-tools-title">
               <h4 class="sidebar-action-group-title" id="privacy-tools-title">Quyền riêng tư</h4>
-              <button type="button" class="sidebar-action-btn" id="btn-privacy-info">🔒 Quyền riêng tư & dữ liệu</button>
+              <button type="button" class="sidebar-action-btn" id="btn-privacy-info">Quyền riêng tư và dữ liệu</button>
               <button type="button" class="sidebar-action-btn sidebar-action-btn--danger" id="btn-hard-delete-history">
                 <span class="sidebar-action-label">Xóa toàn bộ lịch sử</span>
                 <span class="sidebar-action-description">Chỉ xóa dữ liệu trên thiết bị này</span>
@@ -205,12 +206,12 @@
           
           <div class="chat-header">
             <div class="chat-header-info">
-              <h3 id="chat-greeting-title">Chào bạn 🌿</h3>
+            <h3 id="chat-greeting-title">Chào bạn</h3>
               <p>Chia sẻ chân thành; xem rõ cách dữ liệu được xử lý trong Quyền riêng tư</p>
             </div>
             <!-- Guide Button on Chat -->
             <button class="btn-feature-guide" id="btn-guide-chat" title="Xem hướng dẫn sử dụng">
-              💡 Hướng Dẫn
+              Hướng dẫn
             </button>
           </div>
 
@@ -218,7 +219,7 @@
           <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Tin nhắn trò chuyện">
             <!-- Typing & Network Loading Indicator -->
             <div class="msg-wrapper assistant loading-wrapper" id="typing-indicator" style="display: none;">
-              <div class="msg-avatar">🕊️</div>
+              <div class="msg-avatar" aria-hidden="true">A</div>
               <div class="msg-bubble loading-bubble">
                 <span class="pulse-dot"></span>
                 <span class="pulse-dot"></span>
@@ -231,21 +232,22 @@
 
           <!-- Quick Topic Chips -->
           <div class="quick-chips">
-            <button class="chip-btn" data-prompt="Mình đang ở Đồng Nai và muốn tìm địa chỉ khám tâm lý phù hợp. Hãy tư vấn giúp mình các bệnh viện và phòng khám phù hợp nhé...">🏥 Khám tâm lý Đồng Nai</button>
-            <button class="chip-btn" data-prompt="Dạo này mình thường xuyên cảm thấy bồn chồn lo âu và ngực ngột ngạt, hãy phân tích kỹ giúp mình lý do và cho mình lời khuyên đúng đắn, dứt khoát nhất...">🍃 Lo âu, ngột ngạt</button>
-            <button class="chip-btn" data-prompt="Mình cảm thấy kiệt sức vì áp lực học tập và công việc, mất hết động lực. Hãy cho mình lời khuyên cụ thể và thẳng thắn...">💼 Áp lực học tập & thi cử</button>
-            <button class="chip-btn" data-prompt="Đêm nào mình cũng nghĩ ngợi miên man không thể ngủ được, nguyên nhân sâu xa từ tâm lý là gì và đâu là giải pháp dứt khoát?">🛌 Khó ngủ, suy nghĩ miên man</button>
-            <button class="chip-btn" data-prompt="Mình vừa trải qua chuyện buồn tình cảm và thấy cô đơn, trống rỗng. Hãy chia sẻ thật lòng cùng mình...">💔 Tổn thương tình cảm</button>
-            <button class="chip-btn" data-prompt="An Nhiên ơi, hãy chia sẻ cho mình nguyên lý để làm chủ tâm trí và xây dựng nội lực vững vàng trước mọi áp lực...">🧘 Cách tĩnh tâm và làm chủ</button>
+            <button class="chip-btn" data-prompt="Mình đang ở Đồng Nai và muốn tìm địa chỉ khám tâm lý phù hợp. Hãy tư vấn giúp mình các bệnh viện và phòng khám phù hợp nhé...">Khám tâm lý Đồng Nai</button>
+            <button class="chip-btn" data-prompt="Dạo này mình thường xuyên cảm thấy bồn chồn và lo âu. Bạn có thể cùng mình tìm hiểu điều gì đang diễn ra và nghĩ ra một bước nhỏ có ích không?">Lo âu, ngột ngạt</button>
+            <button class="chip-btn" data-prompt="Mình cảm thấy kiệt sức vì áp lực học tập và công việc, mất hết động lực. Hãy cho mình lời khuyên cụ thể và thẳng thắn...">Áp lực học tập và thi cử</button>
+            <button class="chip-btn" data-prompt="Đêm nào mình cũng nghĩ ngợi miên man và khó ngủ. Bạn có thể lắng nghe và gợi ý vài cách nhẹ nhàng để mình thử tối nay không?">Khó ngủ, suy nghĩ miên man</button>
+            <button class="chip-btn" data-prompt="Mình vừa trải qua chuyện buồn tình cảm và thấy cô đơn, trống rỗng. Hãy chia sẻ thật lòng cùng mình...">Tổn thương tình cảm</button>
+            <button class="chip-btn" data-prompt="An Nhiên ơi, hãy chia sẻ cho mình nguyên lý để làm chủ tâm trí và xây dựng nội lực vững vàng trước mọi áp lực...">Tĩnh tâm và làm chủ</button>
           </div>
 
           <!-- Input Bar with Send/Stop Button (B2) -->
           <form class="chat-input-wrapper" id="chat-form">
             <label class="sr-only" for="chat-input">Nội dung tin nhắn gửi cho An Nhiên</label>
-            <button type="button" class="chat-mic-btn" id="chat-mic-btn" aria-label="Nhập bằng giọng nói" title="Nhập bằng giọng nói" hidden>🎙️</button>
-            <input type="text" id="chat-input" class="chat-input" placeholder="Hãy chia sẻ điều bạn đang bận lòng cùng An Nhiên Tâm Lý..." autocomplete="off" enterkeyhint="send">
+            <button type="button" class="chat-mic-btn" id="chat-mic-btn" aria-label="Nhập bằng giọng nói" title="Nhập bằng giọng nói" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></button>
+            <textarea id="chat-input" class="chat-input" rows="1" placeholder="Chia sẻ cùng An Nhiên..." autocomplete="off" enterkeyhint="send" aria-describedby="chat-input-hint"></textarea>
+            <span id="chat-input-hint" class="sr-only">Có thể viết nhiều dòng. Trên máy tính, Enter xuống dòng và Ctrl+Enter gửi. Trên điện thoại, Enter gửi và Shift+Enter xuống dòng.</span>
             <button type="submit" class="btn-send" id="btn-send" aria-label="Gửi tin nhắn">
-              <span id="btn-send-label">Gửi</span> <span id="btn-send-icon">🕊️</span>
+              <span id="btn-send-label">Gửi</span>
             </button>
           </form>
 
@@ -258,9 +260,9 @@
     <section class="tab-pane" id="tab-edu">
       <div class="edu-header">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
-          <h2>📚 Hiểu Về Cảm Xúc & Tâm Lý</h2>
+          <h2>Hiểu về cảm xúc và tâm lý</h2>
           <button class="btn-feature-guide" id="btn-guide-edu" title="Tìm hiểu về Liệu pháp CBT">
-            💡 Tìm Hiểu Liệu Pháp CBT
+            Tìm hiểu liệu pháp CBT
           </button>
         </div>
         <p>Nhận diện các bẫy suy nghĩ nhận thức để thấu hiểu chính mình và làm chủ cảm xúc mỗi ngày.</p>
@@ -268,8 +270,8 @@
 
       <!-- 8 CBT Cognitive Distortions Section -->
       <div class="edu-section-heading">
-        <h3 style="font-family:var(--font-heading); font-size:1.3rem;">🧠 8 Bẫy Suy Nghĩ Thường Gặp (CBT Distortions)</h3>
-        <span style="font-size:0.8rem; color:var(--primary); font-weight:600;">✨ Nhấn vào thẻ để xem phân tích chi tiết</span>
+        <h3 style="font-family:var(--font-heading); font-size:1.3rem;">8 bẫy suy nghĩ thường gặp</h3>
+        <span style="font-size:0.8rem; color:var(--primary); font-weight:600;">Nhấn vào thẻ để xem phân tích chi tiết</span>
       </div>
       <div class="distortion-grid" id="distortion-grid">
         <!-- B5: Skeleton Loading State -->
@@ -294,7 +296,7 @@
       </div>
 
       <!-- Articles Section -->
-      <h3 style="font-family:var(--font-heading); margin-bottom:16px; font-size:1.3rem;">📖 Góc Nhìn Tâm Lý Ứng Dụng</h3>
+      <h3 style="font-family:var(--font-heading); margin-bottom:16px; font-size:1.3rem;">Góc nhìn tâm lý ứng dụng</h3>
       <div id="articles-container" style="display:flex; flex-direction:column; gap:20px;">
         <div class="skeleton-card" style="background:var(--card-bg); padding:24px; border-radius:var(--radius-lg); border:1px solid var(--border-color);">
           <div class="skeleton-shimmer skeleton-badge" style="width:120px;"></div>
@@ -310,9 +312,9 @@
       <div class="quiz-container">
         
         <!-- Quiz Type Switcher (GAD-7 vs PHQ-9) -->
-        <div class="quiz-type-selector">
-          <button class="quiz-type-btn active" data-quiz-type="gad7">📊 Thang Đo Lo Âu (GAD-7)</button>
-          <button class="quiz-type-btn" data-quiz-type="phq9">🌧️ Thang Đo Trầm Cảm (PHQ-9)</button>
+        <div class="quiz-type-selector" role="group" aria-label="Chọn bảng tự đánh giá">
+          <button type="button" class="quiz-type-btn active" data-quiz-type="gad7" aria-pressed="true">Thang đo lo âu · GAD-7</button>
+          <button type="button" class="quiz-type-btn" data-quiz-type="phq9" aria-pressed="false">Thang đo trầm cảm · PHQ-9</button>
         </div>
         <p class="screening-disclaimer">
           Đây là công cụ <strong>SÀNG LỌC, KHÔNG PHẢI chẩn đoán y khoa</strong>. Kết quả không thay thế trao đổi với chuyên gia y tế.
@@ -320,7 +322,7 @@
 
         <div id="quiz-intro-view">
           <div style="text-align:center; margin-bottom:24px;">
-            <div style="font-size:3rem; margin-bottom:10px;" id="quiz-intro-icon">📝</div>
+            <div class="quiz-intro-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M18 18h12M18 25h12M18 32h7"/><path d="m17 7 2-3h10l2 3"/></svg></div>
             <h2 style="font-family:var(--font-heading); color:var(--indigo-dark); font-size:1.5rem;" id="quiz-intro-title">
               Tự Đánh Giá Mức Độ Căng Thẳng & Lo Âu
             </h2>
@@ -329,32 +331,35 @@
             </p>
             <div style="margin-top: 14px;">
               <button class="btn-feature-guide" id="btn-guide-quiz" style="display:inline-flex;">
-                💡 Tìm Hiểu Về Ý Nghĩa Thang Đo
+                Tìm hiểu ý nghĩa thang đo
               </button>
             </div>
           </div>
-          <button class="btn-send" id="btn-start-quiz" style="width:100%; justify-content:center; padding:14px; font-size:1.05rem;">
-            Bắt Đầu Tự Đánh Giá 🚀
+          <button type="button" class="btn-send" id="btn-start-quiz" style="width:100%; justify-content:center; padding:14px; font-size:1.05rem;" disabled>
+            Đang tải bảng câu hỏi…
           </button>
         </div>
 
         <!-- Quiz Stepper View -->
         <div id="quiz-step-view" style="display:none;">
           <div class="quiz-stepper">
-            <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--text-muted);">
+              <div class="quiz-progress-labels" style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--text-muted);">
               <!-- A6: Khởi tạo 0% rõ ràng -->
               <span id="quiz-step-indicator">Chuẩn bị bắt đầu...</span>
               <span id="quiz-progress-percent">0%</span>
             </div>
-            <div class="quiz-progress-bar">
+            <div class="quiz-progress-bar" id="quiz-progress-bar" role="progressbar" aria-label="Tiến độ bài tự đánh giá" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%;"></div>
             </div>
           </div>
 
           <div class="quiz-question-box">
-            <h3 class="quiz-question-title" id="quiz-question-text">Đang tải câu hỏi...</h3>
+            <h3 class="quiz-question-title" id="quiz-question-text" aria-live="polite" tabindex="-1">Đang tải câu hỏi...</h3>
             <div class="quiz-options" id="quiz-options-list">
               <!-- Rendered by JS -->
+            </div>
+            <div class="quiz-step-actions">
+              <button type="button" class="btn-feature-guide" id="btn-prev-quiz" disabled>Quay lại câu trước</button>
             </div>
           </div>
         </div>
@@ -362,8 +367,8 @@
         <!-- Quiz Result View -->
         <div id="quiz-result-view" style="display: none;">
           <div class="quiz-result-header" style="margin-bottom: 16px;">
-            <h3 style="font-family:var(--font-heading); font-size:1.3rem; margin-bottom:4px;">📊 Kết Quả Tự Đánh Giá Chi Tiết</h3>
-            <p style="color:var(--text-muted); font-size:0.88rem;">Phân tích đa chiều dựa trên câu trả lời thực tế của bạn</p>
+            <h3 id="quiz-result-title" tabindex="-1" style="font-family:var(--font-heading); font-size:1.3rem; margin-bottom:4px;">Kết quả tự đánh giá</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem;">Tổng hợp câu trả lời của bạn trong khoảng thời gian được hỏi</p>
           </div>
 
           <div class="quiz-result-grid-layout">
@@ -379,13 +384,13 @@
               
               <div class="quiz-result-actions">
                 <button class="btn-send quiz-result-action" id="btn-discuss-result">
-                  💬 Trò Chuyện & Tháo Gỡ Với An Nhiên
+                  Trò chuyện cùng An Nhiên
                 </button>
                 <button class="btn-feature-guide quiz-result-action" id="btn-retake-quiz">
-                  🔄 Làm Lại Bài Tự Đánh Giá
+                  Làm lại bài tự đánh giá
                 </button>
                 <button class="btn-feature-guide quiz-result-action" id="btn-view-facilities">
-                  🏥 Nơi Khám Tâm Lý Uy Tín Tại Đồng Nai
+                  Cơ sở hỗ trợ tại Đồng Nai
                 </button>
               </div>
             </div>
@@ -393,11 +398,12 @@
             <!-- Right Card: Real Clinical Symptom Radar Chart -->
             <div class="quiz-radar-card">
               <div style="margin-bottom:8px; text-align:center;">
-                <h4 style="font-family:var(--font-heading); font-size:1.1rem; margin:0;">🕸️ Biểu Đồ Radar Triệu Chứng Thực Tế</h4></div>
+                <h4 style="font-family:var(--font-heading); font-size:1.1rem; margin:0;">Minh họa câu trả lời</h4></div>
               
               <div class="quiz-radar-svg-wrapper" id="quiz-radar-svg-wrapper">
                 <!-- Generated dynamically from real quiz answers by app.js -->
               </div>
+              <p class="quiz-chart-note">Biểu đồ chỉ minh họa cách các câu trả lời được nhóm trong ứng dụng; không phải thang đo riêng đã được kiểm định.</p>
 
               <div class="quiz-radar-dimension-chips" id="quiz-radar-dimension-chips">
                 <!-- Generated dynamically by app.js -->
@@ -418,8 +424,8 @@
         <!-- Breathing Exercise Card -->
         <div class="studio-card">
           <div class="studio-card-header">
-            <h3 style="font-family:var(--font-heading); font-size:1.25rem;">🌬️ Thở Chậm & Tĩnh Tâm</h3>
-            <button class="btn-feature-guide" id="btn-guide-studio">💡 Hướng Dẫn Bài Thở</button>
+            <h3 style="font-family:var(--font-heading); font-size:1.25rem;">Thở chậm và tĩnh tâm</h3>
+            <button class="btn-feature-guide" id="btn-guide-studio">Hướng dẫn bài thở</button>
           </div>
           <p class="studio-description">
             Chọn kiểu thở và thời lượng phù hợp, sau đó làm theo nhịp trong vòng tròn. Bạn có thể dừng bất cứ lúc nào.
@@ -427,40 +433,40 @@
 
           <!-- 1. Kiểu Thở (Breathing Modes) -->
           <div class="breathe-controls-row">
-            <span class="control-label">🌿 Kiểu thở:</span>
+            <span class="control-label">Kiểu thở:</span>
             <div class="chips-group">
-              <button class="chip-btn active" id="btn-mode-478">Thở 4-7-8 (Giảm Lo Âu & Ngủ Ngon)</button>
-              <button class="chip-btn" id="btn-mode-box">Thở Đều 4-4-4-4 (Box Breathing - Tĩnh Tâm)</button>
+              <button type="button" class="chip-btn active" id="btn-mode-478" aria-pressed="true">Thở 4-7-8</button>
+              <button type="button" class="chip-btn" id="btn-mode-box" aria-pressed="false">Thở đều 4 nhịp</button>
             </div>
           </div>
 
           <!-- 2. Mốc Thời Gian (Session Duration Presets) -->
           <div class="breathe-controls-row">
-            <span class="control-label">⏱️ Mốc thời gian phiên tập:</span>
+            <span class="control-label">Thời lượng:</span>
             <div class="chips-group" id="breathe-duration-presets">
-              <button class="chip-btn" data-duration="60">1 Phút</button>
-              <button class="chip-btn active" data-duration="180">3 Phút (Chuẩn)</button>
-              <button class="chip-btn" data-duration="300">5 Phút</button>
-              <button class="chip-btn" data-duration="600">10 Phút</button>
-              <button class="chip-btn" data-duration="0">♾️ Tự do</button>
+              <button type="button" class="chip-btn" data-duration="60" aria-pressed="false">1 phút</button>
+              <button type="button" class="chip-btn active" data-duration="180" aria-pressed="true">3 phút</button>
+              <button type="button" class="chip-btn" data-duration="300" aria-pressed="false">5 phút</button>
+              <button type="button" class="chip-btn" data-duration="600" aria-pressed="false">10 phút</button>
+              <button type="button" class="chip-btn" data-duration="0" aria-pressed="false">Tự do</button>
             </div>
           </div>
 
           <!-- 3. Chế Độ Âm Thanh (Audio & Voice Modes) -->
           <div class="breathe-controls-row">
-            <span class="control-label">🔊 Âm thanh hướng dẫn:</span>
+            <span class="control-label">Âm thanh hướng dẫn:</span>
             <div class="chips-group" id="breathe-sound-presets">
-              <button class="chip-btn active" data-sound="voice_bell">🎙️ Giọng nói + Chuông thiền</button>
-              <button class="chip-btn" data-sound="bell_only">🔔 Chỉ chuông thiền</button>
-              <button class="chip-btn" data-sound="mute">🔇 Tắt âm thanh</button>
+              <button type="button" class="chip-btn active" data-sound="voice_bell" aria-pressed="true">Giọng nói và chuông</button>
+              <button type="button" class="chip-btn" data-sound="bell_only" aria-pressed="false">Chỉ chuông</button>
+              <button type="button" class="chip-btn" data-sound="mute" aria-pressed="false">Tắt âm thanh</button>
             </div>
           </div>
 
           <!-- Session Progress Bar & Counter -->
           <div class="breathe-progress-wrapper" id="breathe-progress-wrapper" style="display: none;">
             <div class="breathe-progress-header">
-              <span id="breathe-session-time">⏳ Còn lại: 03:00</span>
-              <span id="breathe-cycle-count">🌿 Chu kỳ: 0</span>
+              <span id="breathe-session-time">Còn lại: 03:00</span>
+              <span id="breathe-cycle-count">Chu kỳ: 0</span>
             </div>
             <div class="breathe-progress-bar">
               <div class="breathe-progress-fill" id="breathe-progress-fill" style="width: 0%;"></div>
@@ -469,19 +475,19 @@
 
           <!-- Interactive Breathing Circle -->
           <div class="breathing-box">
-            <div class="circle-breathe" id="circle-breathe" title="Chạm để bắt đầu bài tập thở">
+            <div class="circle-breathe" id="circle-breathe" role="button" tabindex="0" aria-pressed="false" aria-label="Bắt đầu bài tập thở" title="Chạm hoặc nhấn Enter để bắt đầu bài tập thở">
               <span id="breathe-action-text" style="display: none;">Sẵn sàng</span>
               <span id="breathe-timer-text">BẮT ĐẦU</span>
             </div>
-            <button class="btn-send" id="btn-toggle-breathe" style="margin-top:24px; min-width: 190px; justify-content: center;">
-              ▶️ Bắt Đầu Bài Tập Thở
+            <button type="button" class="btn-send" id="btn-toggle-breathe" aria-pressed="false" style="margin-top:24px; min-width: 190px; justify-content: center;">
+              Bắt đầu bài tập thở
             </button>
           </div>
         </div>
 
         <div class="studio-card ambient-sounds-card" id="ambient-sounds-card" hidden>
           <div class="studio-card-header">
-            <h3 style="font-family:var(--font-heading); font-size:1.25rem;">🎵 Âm Thanh Thư Giãn</h3>
+            <h3 style="font-family:var(--font-heading); font-size:1.25rem;">Âm thanh thư giãn</h3>
           </div>
           <p class="studio-description">Chọn âm thanh nền đã được xác minh nguồn và giấy phép.</p>
           <div class="sound-list">
@@ -516,7 +522,7 @@
 
         <div class="studio-card grounding-studio-card">
           <div class="studio-card-header">
-            <h3 style="font-family:var(--font-heading); font-size:1.25rem;">🌿 Neo Cảm Xúc 5-4-3-2-1</h3>
+          <h3 style="font-family:var(--font-heading); font-size:1.25rem;">Neo cảm xúc 5-4-3-2-1</h3>
             <span class="grounding-tag">Thực hành tại chỗ</span>
           </div>
           <p class="studio-description">Dùng 5 giác quan để đưa sự chú ý trở lại hiện tại, từng bước một:</p>
@@ -527,7 +533,7 @@
             <li><span class="grounding-step-count">2</span><span><strong>Ngửi</strong><small>Tìm 2 mùi hương xung quanh.</small></span></li>
             <li><span class="grounding-step-count">1</span><span><strong>Nếm</strong><small>Chú ý 1 vị trong miệng.</small></span></li>
           </ol>
-          <button type="button" class="btn-feature-guide grounding-guide-button" id="btn-grounding-card">📖 Xem hướng dẫn chi tiết</button>
+          <button type="button" class="btn-feature-guide grounding-guide-button" id="btn-grounding-card">Xem hướng dẫn chi tiết</button>
         </div>
 
       </div>
@@ -539,22 +545,22 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
           <div>
             <div class="facility-heading-line">
-              <h2 style="margin:0;">🏥 Cơ Sở Khám & Hỗ Trợ Sức Khỏe Tâm Thần</h2>
-              <span class="facility-city-badge">📍 Đồng Nai — danh bạ đang xác minh</span>
+              <h2 style="margin:0;">Cơ sở khám và hỗ trợ sức khỏe tâm thần</h2>
+              <span class="facility-city-badge">Đồng Nai · Danh bạ đang xác minh</span>
             </div>
             <p style="color:var(--text-muted); font-size:0.92rem; margin-top:8px;">
               Danh bạ đang được rà soát. Lịch khám có thể thay đổi; vui lòng xác nhận trực tiếp với cơ sở trước khi đến.
             </p>
           </div>
           <button class="btn-feature-guide" id="btn-guide-facilities" title="Lời khuyên khi đi khám">
-            💡 Lời Khuyên Khi Đi Khám
+            Lời khuyên khi đi khám
           </button>
         </div>
       </div>
 
       <div class="facilities-header-row">
         <div class="facilities-header-copy">
-          <h3 style="font-family:var(--font-heading); font-size:1.25rem; margin:0 0 4px 0;">🏥 Danh Sách Cơ Sở Tại Đồng Nai</h3>
+          <h3 style="font-family:var(--font-heading); font-size:1.25rem; margin:0 0 4px 0;">Danh sách cơ sở tại Đồng Nai</h3>
           <p style="color:var(--text-muted); font-size:0.88rem; margin:0;">
             Chọn nhóm dịch vụ để lọc danh sách cơ sở phù hợp.
           </p>
@@ -562,15 +568,16 @@
         <div class="facility-filter-panel">
           <span class="facility-filter-label">Lọc nhanh</span>
           <div class="facility-filter-chips" id="facility-filter-chips" role="group" aria-label="Lọc cơ sở khám">
-            <button class="chip-btn active" data-filter="all">Tất cả (6)</button>
-            <button class="chip-btn" data-filter="tuyen_dau">Tuyến đầu ngành</button>
-            <button class="chip-btn" data-filter="ngoai_gio">Khám ngoài giờ</button>
-            <button class="chip-btn" data-filter="tre_em">Trẻ em & Học đường</button>
+            <button type="button" class="chip-btn active" data-filter="all" aria-pressed="true">Tất cả</button>
+            <button type="button" class="chip-btn" data-filter="tuyen_dau" aria-pressed="false">Tuyến đầu ngành</button>
+            <button type="button" class="chip-btn" data-filter="ngoai_gio" aria-pressed="false">Khám ngoài giờ</button>
+            <button type="button" class="chip-btn" data-filter="tre_em" aria-pressed="false">Trẻ em & Học đường</button>
           </div>
         </div>
       </div>
 
-      <div class="facility-grid" id="facility-grid">
+      <p id="facility-results-status" class="facility-results-status" role="status" aria-live="polite"></p>
+      <div class="facility-grid" id="facility-grid" aria-describedby="facility-results-status">
         <!-- Rendered dynamically by app.js with skeleton fallback -->
         <div class="distortion-card skeleton-card">
           <div class="skeleton-shimmer skeleton-badge"></div>
@@ -591,25 +598,25 @@
 
   <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
   <nav class="mobile-bottom-nav" aria-label="Điều hướng trên thiết bị di động">
-    <button type="button" class="mobile-nav-btn active" data-tab="tab-chat" aria-controls="tab-chat" aria-current="page">
-      <span class="nav-icon">💬</span>
-      <span class="nav-label">Trò Chuyện</span>
+    <button type="button" class="mobile-nav-btn active" data-tab="tab-chat" aria-controls="tab-chat" aria-current="page" aria-label="Trò chuyện">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></span>
+      <span class="nav-label"><span class="nav-label-full">Trò chuyện</span><span class="nav-label-short">Chat</span></span>
     </button>
-    <button type="button" class="mobile-nav-btn" data-tab="tab-edu" aria-controls="tab-edu">
-      <span class="nav-icon">📚</span>
-      <span class="nav-label">Cảm Xúc</span>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-edu" aria-controls="tab-edu" aria-label="Cảm xúc">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h7"/></svg></span>
+      <span class="nav-label"><span class="nav-label-full">Cảm xúc</span><span class="nav-label-short">Cảm xúc</span></span>
     </button>
-    <button type="button" class="mobile-nav-btn" data-tab="tab-quiz" aria-controls="tab-quiz">
-      <span class="nav-icon">📝</span>
-      <span class="nav-label">Đánh Giá</span>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-quiz" aria-controls="tab-quiz" aria-label="Tự đánh giá">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M9 3h6v4H9z"/><path d="m8 13 2 2 5-5M8 18h8"/></svg></span>
+      <span class="nav-label"><span class="nav-label-full">Đánh giá</span><span class="nav-label-short">Đánh giá</span></span>
     </button>
-    <button type="button" class="mobile-nav-btn" data-tab="tab-studio" aria-controls="tab-studio">
-      <span class="nav-icon">🧘</span>
-      <span class="nav-label">Tĩnh Tâm</span>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-studio" aria-controls="tab-studio" aria-label="Tĩnh tâm">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 6 4 6 9a6 6 0 0 1-12 0c0-2 1-4 3-6 0 3 1 4 3 5 1-3 1-5 0-8Z"/><path d="M9 15a3 3 0 0 0 6 0"/></svg></span>
+      <span class="nav-label"><span class="nav-label-full">Tĩnh tâm</span><span class="nav-label-short">Thở</span></span>
     </button>
-    <button type="button" class="mobile-nav-btn" data-tab="tab-facilities" aria-controls="tab-facilities">
-      <span class="nav-icon">🏥</span>
-      <span class="nav-label">Cơ Sở Khám</span>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-facilities" aria-controls="tab-facilities" aria-label="Cơ sở khám">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      <span class="nav-label"><span class="nav-label-full">Cơ sở khám</span><span class="nav-label-short">Cơ sở</span></span>
     </button>
   </nav>
 

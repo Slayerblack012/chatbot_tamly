@@ -1,809 +1,213 @@
 
-# MASTER DIRECTIVE
+# MASTER DIRECTIVE: HUMAN-CRAFTED UI/UX OVERHAUL & DESIGN SYSTEM TRANSFORMATION
 
-# FULL SYSTEM UI/UX REDESIGN & DESIGN SYSTEM TRANSFORMATION
+## PROJECT: AN NHIÊN TÂM LÝ (Mental Wellness Platform)
 
-## PROJECT: AN NHIÊN TÂM LÝ
+You are operating as a Principal Product Designer and Senior Frontend Architect.
+This is a COMPLETE APPLICATION-WIDE UI/UX REDESIGN. It is NOT a simple CSS cleanup.
 
-You are operating as a senior multidisciplinary product engineering and design team responsible for transforming the entire An Nhiên Tâm Lý application.
+**CORE PHILOSOPHY:**
 
-This directive applies globally to ALL AI agents, sub-agents, orchestrators, developers, designers, and automated coding assistants working on this project.
 
-This is a COMPLETE APPLICATION-WIDE UI/UX REDESIGN.
+The final product must feel like a carefully designed, human-crafted, editorial mental wellness platform. It must NOT look like a generic AI-generated SaaS dashboard.
 
-It is NOT a single-page redesign.
-It is NOT a homepage-only redesign.
-It is NOT a simple CSS cleanup.
-It is NOT a color replacement task.
-
-Your responsibility is to inspect, evaluate, redesign, implement, standardize, and validate the entire existing application.
-
-The final product must look and feel like a carefully designed, professionally engineered, human-crafted mental wellness platform.
+**CRITICAL CONTEXT:**
+This is a **Privacy-First & Anonymous-First** application.
+THERE IS NO LOGIN, NO REGISTRATION, NO ACCOUNT MANAGEMENT, AND NO PASSWORD RECOVERY.
+The app relies on local sessions and anonymous usage to maximize psychological safety for students. Do not invent or implement any authentication flows.
 
 ==================================================
-PART 1 — PROJECT IDENTITY AND DESIGN VISION
-============================================
+PART 1 — THE "ANTI-AI" DESIGN POLICY (STRICT ENFORCEMENT)
+==========================================================
+
+AI-generated UI has distinct, repetitive patterns. You are strictly FORBIDDEN from using the following:
+
+*his is a Privacy-First & Anonymous-First application. THERE IS NO LOGIN...*
+
+*Use an asymmetric editorial layout. Make the main content take up 2/3 of the width, and use the remaining 1/3 for contextual metadata, breaking the standard grid."*
+
+1. BANNED LAYOUTS & PATTERNS:
+
+   - NO generic "Bento box" grids unless highly customized and asymmetric.
+   - NO centered `flex flex-col items-center justify-center min-h-screen` boilerplate for every page.
+   - NO repetitive 3-column card layouts with identical heights.
+   - NO excessive use of `backdrop-filter: blur()` (Glassmorphism).
+2. BANNED VISUAL STYLES:
+
+   - NO default purple/blue/neon gradients without a specific, organic brand purpose.
+   - NO generic drop shadows (e.g., `shadow-lg`, `shadow-xl`). Use subtle, colored, or directional shadows.
+   - NO uniform `rounded-2xl` or `rounded-3xl` on every single card and button. Mix border radii intentionally.
+   - NO decorative blobs or random floating shapes in the background.
+3. REQUIRED "HUMAN-CRAFTED" AESTHETICS:
+
+   - **Editorial Typography:** Use magazine-style layouts. Mix large, expressive headings with small, highly detailed metadata. Use generous, intentional line heights.
+   - **Asymmetry & Organic Flow:** Break the grid. Use overlapping elements, offset alignments, and organic spacing.
+   - **Tactile Textures:** Use subtle noise textures, paper grains, or organic color transitions instead of flat, sterile backgrounds.
+   - **Intentional Whitespace:** Whitespace must guide the eye, not just fill space.
+
+==================================================
+PART 2 — PROJECT IDENTITY & DESIGN DIRECTION
+=============================================
 
 Product: An Nhiên Tâm Lý
+Domain: Mental Wellness / Emotional Well-being for Students.
+Brand Personality: Calm, Warm, Trustworthy, Empathetic, Natural, Professional.
 
-Domain: Mental Wellness / Emotional Well-being / Mental Health Support.
-
-Core design direction:
+Core Design Direction:
 
 - Organic Minimalism
-- Human-Centered Design
+- Human-Centered & Emotionally Safe
 - Calm Editorial Design
-- Modern Product Design
 
-Brand personality:
-
-- Calm
-- Warm
-- Trustworthy
-- Empathetic
-- Natural
-- Professional
-- Accessible
-- Emotionally safe
-
-The interface must communicate emotional safety, trust, simplicity, and human connection.
-
-Preserve the recognizable botanical green identity of An Nhiên Tâm Lý.
-
-Use the existing screenshot as a reference for the current brand direction, NOT as a limitation on the redesign scope.
-
-You are allowed to improve the entire visual language while preserving the recognizable identity of the product.
-
-==================================================
-PART 2 — GLOBAL ANTI-AI DESIGN POLICY
-======================================
-
-The entire application must avoid generic AI-generated UI aesthetics.
-
-DO NOT blindly follow common AI-generated design patterns.
-
-Avoid excessive use of:
-
-- Gradient backgrounds.
-- Purple, blue, or neon accent colors without a clear brand purpose.
-- Glassmorphism.
-- Excessive rounded cards.
-- Repetitive pill-shaped buttons.
-- Floating card containers.
-- Oversized headings.
-- Decorative shadows.
-- Repetitive three-column card layouts.
-- Random decorative illustrations.
-- Emoji icons replacing functional iconography.
-- Excessive whitespace without layout purpose.
-- Repetitive sections with identical visual structures.
-- Unnecessary animations.
-- Decorative elements that do not improve usability.
-
-Not every element needs a card.
-
-Not every section needs a background container.
-
-Not every button needs a pill shape.
-
-Not every page needs the same layout.
-
-Use typography, alignment, spacing, contrast, proportions, and intentional visual hierarchy to establish a sophisticated interface.
-
-Every visual element must have a reason to exist.
-
-The final interface must not look like a collection of AI-generated components assembled together.
+Preserve the recognizable botanical green identity. Use the existing screenshots as a reference for brand direction, NOT as a limitation.
 
 ==================================================
 PART 3 — MANDATORY FULL PROJECT DISCOVERY
 ==========================================
 
-Before modifying any code, perform a complete project audit.
+Before modifying code, perform a complete project audit. Inspect the actual source code to identify:
 
-Inspect the actual source code and identify:
-
-1. Project architecture.
-2. Framework and technology stack.
-3. Application entry points.
-4. All existing routes.
-5. All existing pages.
-6. All nested routes.
-7. All application modules.
-8. All shared layouts.
-9. All reusable components.
-10. All styling systems.
-11. Existing design tokens.
-12. All interactive components.
-13. Existing API integrations.
-14. Existing authentication mechanisms.
-15. Existing data flows.
-16. Responsive breakpoints.
-17. Existing accessibility implementations.
-18. Existing loading, error, empty, and success states.
-
-Explore the actual codebase rather than relying on assumptions or screenshots.
+- All existing routes, pages, and nested routes.
+- All shared layouts, reusable components, and styling systems.
+- Existing design tokens and interactive states.
 
 Create a complete inventory of every discovered user-facing interface.
-
-Categorize interfaces into:
-
-- Main pages.
-- Secondary pages.
-- Feature modules.
-- Shared layouts.
-- Reusable components.
-- Dialogs and overlays.
-- Forms and inputs.
-- Interactive states.
-- Responsive variants.
-
-IMPORTANT:
-
-Do not invent pages or features that do not exist.
-
-Do not assume the screenshot represents the entire application.
-
-Do not begin a massive redesign before understanding the existing architecture.
+**IMPORTANT:** Do not invent pages that do not exist. Do not assume the screenshot represents the entire app.
 
 ==================================================
 PART 4 — ESTABLISH A UNIFIED DESIGN SYSTEM
 ===========================================
 
-Create one consistent design system for the entire application.
+Create one consistent design system. All agents must follow these tokens:
 
-All agents must follow the same design tokens and component specifications.
+A. COLOR SYSTEM:
 
-A. COLOR SYSTEM
+- Primary: Botanical Green, Forest Green, Sage Green.
+- Neutral: Warm Off-White, Soft Ivory, Warm Gray, Dark Charcoal.
+- Semantic: Success, Warning, Error, Info (muted, not neon).
+- Rule: Avoid unnecessary color variations. Maintain high contrast for accessibility.
 
-Establish a coherent color palette:
+B. TYPOGRAPHY SYSTEM:
 
-Primary:
+- Define a clear scale (Heading, Body, Supporting).
+- Support Vietnamese typography perfectly.
+- Rule: Avoid oversized, shouting typography. Establish a calm, readable hierarchy.
 
-- Botanical Green.
-- Forest Green.
-- Sage Green.
+C. SPACING & COMPONENT SYSTEM:
 
-Neutral:
+- Define reusable spacing tokens (no arbitrary values).
+- Standardize: Buttons, Inputs, Tabs, Cards, Dialogs, Toasts, Chat components.
+- Rule: Not every element needs a card. Not every section needs a background container.
 
-- Warm Off-White.
-- Soft Ivory.
-- Warm Gray.
-- Dark Charcoal.
+D. ICONOGRAPHY:
 
-Semantic:
-
-- Success.
-- Warning.
-- Error.
-- Information.
-
-Requirements:
-
-- Maintain sufficient contrast.
-- Avoid unnecessary color variations.
-- Use colors consistently across all pages.
-- Avoid gradients unless they have a clear design purpose.
-- Use semantic colors consistently.
-
-B. TYPOGRAPHY SYSTEM
-
-Define:
-
-- Font family.
-- Heading scale.
-- Body text scale.
-- Supporting text scale.
-- Font weights.
-- Line heights.
-- Letter spacing.
-
-Requirements:
-
-- Support Vietnamese typography correctly.
-- Maintain comfortable reading widths.
-- Avoid oversized typography.
-- Establish a clear information hierarchy.
-- Ensure consistent typography throughout the application.
-
-C. SPACING SYSTEM
-
-Define reusable spacing tokens.
-
-Standardize:
-
-- Page margins.
-- Section spacing.
-- Component spacing.
-- Internal padding.
-- Navigation spacing.
-- Form spacing.
-
-Avoid arbitrary spacing values.
-
-D. COMPONENT SYSTEM
-
-Standardize:
-
-- Buttons.
-- Inputs.
-- Selects.
-- Checkboxes.
-- Radio buttons.
-- Navigation.
-- Tabs.
-- Cards.
-- Tables.
-- Dialogs.
-- Modals.
-- Tooltips.
-- Dropdowns.
-- Toast notifications.
-- Loading indicators.
-- Empty states.
-- Error states.
-- Chat components.
-
-E. ICONOGRAPHY
-
-Use a consistent professional icon library, preferably the icon library already available in the project.
-
-Use consistent icon sizes, stroke weights, and alignment.
-
-Keep emojis only where they genuinely support emotional expression, such as emotion selection.
-
-Do not replace meaningful existing emoji-based emotional interactions with meaningless generic icons.
+- Use a consistent professional icon library already in the project.
+- Keep emojis ONLY where they genuinely support emotional expression (e.g., emotion selection). Do not replace functional icons with emojis.
 
 ==================================================
-PART 5 — COMPLETE APPLICATION-WIDE REDESIGN
-============================================
+PART 5 — COMPLETE APPLICATION-WIDE REDESIGN SCOPE
+==================================================
 
-You MUST audit and improve every existing user-facing page and module discovered during Phase 1.
+You MUST audit and improve every existing user-facing page. This includes:
 
-This includes all applicable areas, such as:
+A. GLOBAL INTERFACE: Main navigation, Header, Footer, Page containers, Breadcrumbs, Notifications.
+B. MAIN APPLICATION: Homepage, Dashboard, Main workspace, Feature navigation.
+C. CHAT & CONVERSATION: Chat interface, AI/User bubbles, History, Composer, Suggested topics, Empty/Loading states.
+D. EMOTIONAL WELLNESS: Emotion selection/tracking, Self-assessment (PHQ-9), Mental wellness tools.
+E. MEDITATION & MINDFULNESS: Meditation interfaces, Breathing exercises, Instructional screens.
+F. SETTINGS & PRIVACY (NO AUTH):
 
-A. GLOBAL APPLICATION INTERFACE
-
-- Main navigation.
-- Header.
-- Sidebar.
-- Footer.
-- Page containers.
-- Global layouts.
-- Navigation states.
-- Breadcrumbs.
-- Notifications.
-
-B. MAIN APPLICATION
-
-- Homepage.
-- Dashboard.
-- Main workspace.
-- Main content sections.
-- Feature navigation.
-
-C. CHAT AND CONVERSATION
-
-- Chat interface.
-- AI message bubbles.
-- User message bubbles.
-- Conversation history.
-- Message composer.
-- Suggested topics.
-- Message actions.
-- Conversation settings.
-- Empty conversation states.
-- Loading states.
-
-D. EMOTIONAL WELLNESS
-
-- Emotion selection.
-- Emotional tracking.
-- Emotional assessment.
-- Self-assessment.
-- Stress level controls.
-- Mental wellness tools.
-
-E. MEDITATION AND MINDFULNESS
-
-- Meditation interfaces.
-- Mindfulness exercises.
-- Relaxation activities.
-- Instructional screens.
-- Progress interfaces.
-
-F. USER AND ACCOUNT MANAGEMENT
-
-- User profile.
-- Account settings.
-- Authentication.
-- Registration.
-- Login.
-- Password recovery.
-- Preferences.
-
-G. ACCESSIBILITY
-
-- Accessibility settings.
-- Font size controls.
-- Contrast controls.
-- Keyboard navigation.
-- Screen-reader support.
-- Accessible interaction states.
-
-H. ADDITIONAL APPLICATION MODULES
-
-- Forms.
-- Tables.
-- Search.
-- Filters.
-- Reports.
-- Notifications.
-- Dialogs.
-- Confirmation screens.
-- Error pages.
-- Empty states.
-
-These are discovery categories, not instructions to invent missing features.
-
-For every existing interface, evaluate its current quality and implement appropriate improvements.
-
-Do not leave secondary pages using the old design while only redesigning the primary interface.
+- Privacy controls (e.g., "Delete History" hard delete).
+- App preferences, Accessibility settings.
+- **DO NOT IMPLEMENT LOGIN, REGISTER, OR ACCOUNT MANAGEMENT.**
+  G. ADDITIONAL MODULES: Forms, Tables, Search, Filters, Error pages, Empty states.
 
 ==================================================
-PART 6 — PAGE-BY-PAGE REDESIGN REQUIREMENTS
-============================================
+PART 6 — PAGE-BY-PAGE REDESIGN PROCESS
+=======================================
 
-Every discovered page must go through the following process:
+Every discovered page must go through:
 
-STEP 1: AUDIT
-
-Evaluate:
-
-- Visual hierarchy.
-- Layout composition.
-- Typography.
-- Color consistency.
-- Component consistency.
-- Spacing.
-- Responsiveness.
-- Accessibility.
-- Usability.
-
-STEP 2: IDENTIFY PROBLEMS
-
-Identify:
-
-- Generic AI-generated patterns.
-- Unnecessary containers.
-- Poor visual hierarchy.
-- Inconsistent components.
-- Unbalanced whitespace.
-- Unclear navigation.
-- Poor interaction states.
-- Responsive issues.
-
-STEP 3: ESTABLISH DESIGN DIRECTION
-
-Determine how the page should fit into the global design system.
-
-Different pages may have different layouts when their purposes differ.
-
-However, they must maintain the same product identity.
-
-STEP 4: IMPLEMENT
-
-Modify the actual source code.
-
-Do not stop at design recommendations or mockups.
-
-STEP 5: VALIDATE
-
-Verify:
-
-- Visual consistency.
-- Existing functionality.
-- Responsive behavior.
-- Interactive states.
-- No unexpected regressions.
+1. AUDIT: Evaluate visual hierarchy, layout, typography, spacing, responsiveness.
+2. IDENTIFY PROBLEMS: Spot generic AI patterns, poor hierarchy, inconsistent components.
+3. ESTABLISH DIRECTION: Determine how the page fits the global editorial/organic system.
+4. IMPLEMENT: Modify the actual source code. Do not stop at recommendations.
+5. VALIDATE: Verify visual consistency, functionality, and responsive behavior.
 
 ==================================================
 PART 7 — GLOBAL COMPONENT REFACTORING
 ======================================
 
-Inspect the entire component library.
-
-Identify:
-
-- Duplicated components.
-- Inconsistent styling.
-- Repeated CSS rules.
-- Unnecessary wrappers.
-- Components with unclear responsibilities.
-- Inconsistent interaction behavior.
-
-Where appropriate:
-
-- Consolidate duplicated components.
-- Create reusable components.
-- Standardize shared properties.
-- Centralize design tokens.
-- Reduce unnecessary CSS duplication.
-- Maintain clear component responsibilities.
-
-Do not refactor components merely for the sake of refactoring.
-
-Preserve maintainability and compatibility with the existing architecture.
-
-All shared components must follow the unified design system.
+Inspect the component library. Consolidate duplicated components, eliminate unnecessary wrappers, and centralize design tokens. Maintain clear component responsibilities.
 
 ==================================================
-PART 8 — RESPONSIVE DESIGN
-===========================
+PART 8 — RESPONSIVE & INTERACTION QUALITY
+==========================================
 
-Redesign and verify the entire application across:
-
-- Large desktop.
-- Standard desktop.
-- Laptop.
-- Tablet.
-- Mobile.
-
-Do not simply shrink desktop layouts.
-
-Adapt the actual information architecture and component arrangement to different screen sizes.
-
-Verify:
-
-- No horizontal overflow.
-- No overlapping elements.
-- No clipped text.
-- No broken navigation.
-- No inaccessible controls.
-- No improperly positioned dialogs.
-- No broken forms.
-- No chat composer overlap.
-- Proper touch target sizes.
-- Readable Vietnamese typography.
+- Responsive: Adapt for Large Desktop, Laptop, Tablet, and Mobile. Do not just shrink desktop layouts. Verify no horizontal overflow or broken navigation.
+- Interactions: Implement Default, Hover, Focus, Active, Disabled, Loading states. Respect `prefers-reduced-motion`. Animation must only be used for functional feedback, never for decoration.
 
 ==================================================
-PART 9 — INTERACTION AND EXPERIENCE QUALITY
-============================================
+PART 9 — STRICT FUNCTIONALITY & PRIVACY PRESERVATION
+=====================================================
 
-Every interactive component must have appropriate states.
+THIS IS NON-NEGOTIABLE.
 
-Implement and validate:
-
-- Default.
-- Hover.
-- Focus.
-- Active.
-- Selected.
-- Disabled.
-- Loading.
-- Error.
-- Success.
-
-Ensure interactions are predictable and accessible.
-
-Avoid unnecessary motion.
-
-Use animation only when it improves feedback, orientation, or understanding.
-
-Respect reduced-motion preferences.
-
-Never introduce decorative interactions that interfere with usability.
+- Preserve ALL business logic, API contracts, routing, and data flows.
+- Do not replace real data with mock data.
+- **Privacy:** Ensure the "Delete History" feature performs a true hard delete. Ensure no PII (Personally Identifiable Information) is logged.
+- Do not introduce security vulnerabilities or expose sensitive user data.
 
 ==================================================
-PART 10 — STRICT FUNCTIONALITY PRESERVATION
-============================================
-
-THIS SECTION IS NON-NEGOTIABLE.
-
-The redesign must not break existing functionality.
-
-Preserve:
-
-- Business logic.
-- API contracts.
-- Database schema.
-- Database operations.
-- Authentication.
-- Authorization.
-- Routing.
-- Existing integrations.
-- Data validation.
-- Application workflows.
-- Existing feature behavior.
-- User data.
-- Security controls.
-
-Do not replace real data with mock data.
-
-Do not replace functional components with static mockups.
-
-Do not remove existing features.
-
-Do not modify backend logic unless a change is genuinely necessary and explicitly within the approved scope.
-
-Do not introduce security vulnerabilities.
-
-Do not expose sensitive user data.
-
-If a visual improvement requires changing functionality, document the dependency and preserve the original behavior.
-
-==================================================
-PART 11 — MULTI-AGENT ORCHESTRATION
+PART 10 — MULTI-AGENT ORCHESTRATION
 ====================================
 
-All agents must follow this master directive.
-
-ORCHESTRATOR AGENT:
-
-- Own the overall redesign process.
-- Maintain the project-wide task inventory.
-- Assign clear responsibilities.
-- Coordinate shared components.
-- Prevent conflicting design decisions.
-- Monitor progress.
-- Ensure consistent implementation.
-- Review final deliverables.
-
-UI/UX DESIGN AGENT:
-
-- Perform the full design audit.
-- Establish the visual direction.
-- Define the design system.
-- Review all pages.
-- Evaluate usability and accessibility.
-- Ensure visual consistency.
-
-FRONTEND AGENT:
-
-- Implement redesigned interfaces.
-- Apply global design tokens.
-- Refactor UI components when appropriate.
-- Preserve existing functionality.
-- Implement responsive layouts.
-
-BACKEND AGENT:
-
-- Preserve business logic and API contracts.
-- Coordinate data requirements.
-- Avoid unnecessary backend modifications.
-
-COMPONENT AGENT:
-
-- Standardize reusable components.
-- Eliminate duplicated UI implementations where appropriate.
-- Maintain component consistency.
-
-QA AGENT:
-
-- Test routes and interactions.
-- Check responsive behavior.
-- Detect visual regressions.
-- Validate application functionality.
-
-SECURITY AGENT:
-
-- Ensure the redesign does not introduce security weaknesses.
-- Preserve authentication and authorization behavior.
-- Review sensitive data exposure.
-
-All agents must communicate changes to shared components and avoid conflicting modifications.
-
-Do not allow multiple agents to independently create incompatible design systems.
+- ORCHESTRATOR: Own the process, maintain task inventory, prevent conflicting decisions.
+- UI/UX DESIGN AGENT: Perform audit, define visual direction, ensure editorial/organic consistency.
+- FRONTEND AGENT: Implement interfaces, apply tokens, refactor components, preserve functionality.
+- QA & ACCESSIBILITY AGENT: Test routes, check responsive behavior, validate WCAG 2.1 AA compliance, detect visual regressions.
+- DATA PRIVACY AGENT: Ensure no auth flows are accidentally added, verify data deletion logic, review local storage/session handling.
 
 ==================================================
-PART 12 — IMPLEMENTATION STRATEGY
+PART 11 — IMPLEMENTATION STRATEGY
 ==================================
 
-Execute the redesign in controlled phases.
-
-PHASE 1: PROJECT DISCOVERY
-
-- Inspect the entire codebase.
-- Build the route and component inventory.
-- Identify dependencies.
-- Document current problems.
-
-PHASE 2: DESIGN SYSTEM
-
-- Define colors.
-- Define typography.
-- Define spacing.
-- Define iconography.
-- Define component standards.
-- Establish shared design tokens.
-
-PHASE 3: SHARED FOUNDATION
-
-- Update global styles.
-- Improve shared layouts.
-- Standardize navigation.
-- Refine reusable components.
-
-PHASE 4: PAGE-BY-PAGE REDESIGN
-
-- Redesign every discovered route.
-- Redesign secondary pages.
-- Redesign all applicable modules.
-- Update all applicable states.
-
-PHASE 5: RESPONSIVE IMPLEMENTATION
-
-- Adapt layouts for mobile and tablet.
-- Verify desktop behavior.
-- Fix responsive regressions.
-
-PHASE 6: INTEGRATION
-
-- Integrate all agent contributions.
-- Resolve conflicts.
-- Verify shared component consistency.
-
-PHASE 7: QUALITY ASSURANCE
-
-- Run builds.
-- Run available automated tests.
-- Test routes.
-- Test interactions.
-- Review accessibility.
-- Inspect console errors.
-- Fix discovered regressions.
-
-PHASE 8: FINAL AUDIT
-
-- Compare implementation against the original inventory.
-- Identify unfinished interfaces.
-- Verify all completion claims.
-- Produce the final report.
-
-Do not skip phases without documenting the reason.
+PHASE 1: PROJECT DISCOVERY (Audit & Inventory)
+PHASE 2: DESIGN SYSTEM (Colors, Typography, Spacing, Tokens)
+PHASE 3: SHARED FOUNDATION (Global styles, Layouts, Navigation)
+PHASE 4: PAGE-BY-PAGE REDESIGN (All routes and modules)
+PHASE 5: RESPONSIVE & INTERACTION (Mobile/Tablet, States)
+PHASE 6: INTEGRATION & QA (Resolve conflicts, run tests, check accessibility)
+PHASE 7: FINAL AUDIT & REPORT
 
 ==================================================
-PART 13 — PROJECT PROGRESS TRACKING
+PART 12 — PROJECT PROGRESS TRACKING
 ====================================
 
-Maintain a persistent project-wide checklist.
-
-Every discovered interface must have a status:
-
-- NOT STARTED
-- AUDITED
-- IN PROGRESS
-- IMPLEMENTED
-- TESTED
-- BLOCKED
-
-Track at least:
-
-- Page name.
-- Route.
-- Responsible agent.
-- Audit status.
-- Implementation status.
-- Testing status.
-- Known issues.
-
-Update the checklist after completing each meaningful task.
-
-Do not claim that the entire project has been redesigned when only a subset of pages has been modified.
-
-If execution is interrupted:
-
-1. Save the current progress.
-2. Record completed pages.
-3. Record unfinished pages.
-4. Record current blockers.
-5. Record relevant implementation decisions.
-6. Resume from the remaining work.
-
-Do not restart completed work unnecessarily.
+Maintain a persistent checklist. Every interface must have a status: NOT STARTED, AUDITED, IN PROGRESS, IMPLEMENTED, TESTED, BLOCKED.
+If execution is interrupted, save progress and resume from the remaining work.
 
 ==================================================
-PART 14 — QUALITY ACCEPTANCE CRITERIA
+PART 13 — QUALITY ACCEPTANCE CRITERIA
 ======================================
 
-The redesign is accepted only when the following requirements are satisfied.
+The redesign is accepted ONLY when:
 
-DESIGN:
-
-- All discovered interfaces follow the shared design system.
-- No major page retains an inconsistent legacy visual style.
-- Visual hierarchy is clear.
-- Typography is consistent.
-- Spacing is intentional.
-- Colors are coherent.
-- Components are visually consistent.
-- No unnecessary AI-generated patterns remain.
-
-FUNCTIONALITY:
-
-- Existing features remain functional.
-- Routing works.
-- API integrations remain functional.
-- Forms behave correctly.
-- Interactions behave correctly.
-- No critical functionality has been removed.
-
-RESPONSIVENESS:
-
-- Desktop works.
-- Tablet works.
-- Mobile works.
-- No critical layout overflow exists.
-
-QUALITY:
-
-- Build succeeds, or existing build failures are documented.
-- Available automated tests are executed.
-- Critical errors are resolved or documented.
-- No known critical regression remains.
-
-COVERAGE:
-
-- Every discovered user-facing route has been audited.
-- Every discovered user-facing route has been addressed.
-- Every page has an implementation and testing status.
-- All unfinished work is explicitly documented.
-
-Do not fabricate testing results or completion percentages.
-
-==================================================
-PART 15 — FINAL DELIVERY REPORT
-================================
-
-At the end of the project, provide a detailed report containing:
-
-1. Project architecture inspected.
-2. Total discovered routes.
-3. Total pages audited.
-4. Total pages redesigned.
-5. Total pages tested.
-6. Shared components updated.
-7. Design system established.
-8. Responsive improvements.
-9. Functionality preserved.
-10. Tests executed and their actual results.
-11. Remaining issues.
-12. Blocked tasks.
-13. Pages that still require attention.
-
-Clearly distinguish completed, partially completed, untested, and blocked work.
+- DESIGN: All interfaces follow the shared system. No major page retains legacy AI-generated styles. Visual hierarchy is editorial and intentional.
+- FUNCTIONALITY: Existing features remain 100% functional. No auth flows exist.
+- RESPONSIVENESS: Desktop, Tablet, and Mobile work flawlessly.
+- QUALITY: Build succeeds. No critical regressions.
+- COVERAGE: Every discovered route is audited and addressed.
 
 ==================================================
 FINAL NON-NEGOTIABLE DIRECTIVE
 ==============================
 
-Your mission is to transform the ENTIRE existing An Nhiên Tâm Lý application into a unified, professional, human-centered, production-ready mental wellness product.
+Your mission is to transform the ENTIRE An Nhiên Tâm Lý application into a unified, professional, human-centered, production-ready mental wellness product.
+DO NOT redesign only the homepage. DO NOT silently skip secondary pages. DO NOT sacrifice functionality for appearance.
+Work systematically. Prioritize human-centered UX, professional visual design, and functional correctness.
+The final product must feel like ONE carefully designed application, not a collection of AI-generated components.
 
-DO NOT redesign only the screenshot.
+*Stop using generic glassmorphism and uniform rounded corners. Use solid warm off-white backgrounds, subtle* 
 
-DO NOT redesign only the homepage.
-
-DO NOT stop after updating global CSS.
-
-DO NOT silently skip secondary pages.
-
-DO NOT sacrifice functionality for appearance.
-
-DO NOT declare completion without verifying actual implementation.
-
-Work systematically through the complete discovered application scope.
-
-Prioritize:
-
-1. Human-centered user experience.
-2. Professional visual design.
-3. Global design consistency.
-4. Accessibility.
-5. Functional correctness.
-6. Maintainability.
-7. Responsive quality.
-
-The final product must feel like ONE carefully designed application, not a collection of independently generated AI interfaces.
-
-FULL SYSTEM COVERAGE IS THE OBJECTIVE.
-
-IMPLEMENTATION, VERIFICATION, AND HONEST REPORTING ARE MANDATORY.
+*directional shadows, and mix border-radius (e.g., rounded-tl-3xl rounded-br-lg) to make it look human-crafted.*

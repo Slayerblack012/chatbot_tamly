@@ -254,217 +254,62 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================================================
-  // 2. ETHEREAL CELESTIAL THEME CONTROLLER (ALL-DEVICE ANIMATION ENGINE)
+  // 2. Native appearance controller with a saved light/dark preference
   // =========================================================================
   const THEME_STORAGE_KEY = "an_nhien_theme_mode";
   const btnThemeToggle = document.getElementById("btn-theme-toggle");
   const themeColorMeta = document.getElementById("theme-color-meta");
 
-  function updateThemeUI(theme) {
+  function updateThemeUI(theme, savePreference = true) {
     document.documentElement.setAttribute("data-theme", theme);
     if (btnThemeToggle) {
       const iconSpan = btnThemeToggle.querySelector(".theme-toggle-icon");
       if (iconSpan) {
-        iconSpan.textContent = theme === "dark" ? "☀️" : "🌙";
+        iconSpan.dataset.theme = theme;
       } else {
         btnThemeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
       }
       btnThemeToggle.setAttribute(
         "title",
-        theme === "dark" ? "Chuyển sang Chế độ Sáng (White Mode)" : "Chuyển sang Chế độ Tối (Dark Mode)"
+        theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"
       );
       btnThemeToggle.setAttribute(
         "aria-label",
-        theme === "dark" ? "Chuyển sang Chế độ Sáng" : "Chuyển sang Chế độ Tối"
+        theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"
       );
     }
     if (themeColorMeta) {
-      themeColorMeta.setAttribute("content", theme === "dark" ? "#000000" : "#F5F5F7");
+      themeColorMeta.setAttribute("content", theme === "dark" ? "#171a18" : "#eff1ee");
     }
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, obfuscateLocalData(theme));
-    } catch (e) {}
-  }
-
-  // --- High-FPS GPU-Accelerated Celestial Sparkle Burst ---
-  function spawnEtherealSparkles(originX, originY, targetTheme) {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    const container = document.createElement("div");
-    container.className = "theme-sparkles-container";
-    container.style.left = `${originX}px`;
-    container.style.top = `${originY}px`;
-
-    const isDark = targetTheme === "dark";
-    const particleCount = 14;
-    const palette = isDark
-      ? ["#38BDF8", "#2DD4BF", "#818CF8", "#C084FC", "#FFFFFF", "#67E8F9"]
-      : ["#F59E0B", "#FBBF24", "#FDE047", "#FB7185", "#34D399", "#FFFFFF"];
-
-    const shapes = ["sparkle-star", "sparkle-dot", "sparkle-diamond"];
-
-    for (let i = 0; i < particleCount; i++) {
-      const p = document.createElement("div");
-      const shape = shapes[i % shapes.length];
-      p.className = `celestial-sparkle ${shape}`;
-
-      const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.4;
-      const distance = 40 + Math.random() * 70;
-      const tx = Math.cos(angle) * distance;
-      const ty = Math.sin(angle) * distance;
-      const size = 6 + Math.random() * 7;
-      const color = palette[i % palette.length];
-
-      p.style.width = `${size}px`;
-      p.style.height = `${size}px`;
-      p.style.backgroundColor = color;
-      p.style.boxShadow = `0 0 6px ${color}`;
-      p.style.setProperty("--tx", `${tx.toFixed(1)}px`);
-      p.style.setProperty("--ty", `${ty.toFixed(1)}px`);
-      p.style.setProperty("--scale", (0.5 + Math.random() * 0.6).toFixed(2));
-      p.style.animationDelay = `${(i * 10)}ms`;
-
-      container.appendChild(p);
-    }
-
-    document.body.appendChild(container);
-
-    setTimeout(() => {
-      container.remove();
-    }, 520);
-  }
-
-  // --- Fallback Ethereal Portal Wave (Older Safari/Firefox/WebViews) ---
-  function runFallbackPortalWave(x, y, targetTheme, maxDist) {
-    const wave = document.createElement("div");
-    wave.className = `theme-fallback-portal ${targetTheme === "dark" ? "dark-wave" : "light-wave"}`;
-    const diameter = maxDist * 2.3;
-    wave.style.width = `${diameter}px`;
-    wave.style.height = `${diameter}px`;
-    wave.style.left = `${x}px`;
-    wave.style.top = `${y}px`;
-
-    document.body.appendChild(wave);
-
-    requestAnimationFrame(() => {
-      wave.classList.add("active");
-      updateThemeUI(targetTheme);
-    });
-
-    setTimeout(() => {
-      wave.remove();
-    }, 450);
-  }
-
-  // --- Main Animated Theme Switch Orchestrator (60-120 FPS Guaranteed) ---
-  async function toggleThemeEthereal(event) {
-    const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
-    const nextTheme = currentTheme === "dark" ? "light" : "dark";
-
-    // 1. Calculate Origin Coordinates (Mouse, Touch, or Button Center)
-    let originX = window.innerWidth / 2;
-    let originY = window.innerHeight / 2;
-
-    if (event) {
-      if (typeof event.clientX === "number" && typeof event.clientY === "number" && (event.clientX !== 0 || event.clientY !== 0)) {
-        originX = event.clientX;
-        originY = event.clientY;
-      } else if (event.touches && event.touches[0]) {
-        originX = event.touches[0].clientX;
-        originY = event.touches[0].clientY;
-      } else if (btnThemeToggle) {
-        const rect = btnThemeToggle.getBoundingClientRect();
-        originX = rect.left + rect.width / 2;
-        originY = rect.top + rect.height / 2;
-      }
-    } else if (btnThemeToggle) {
-      const rect = btnThemeToggle.getBoundingClientRect();
-      originX = rect.left + rect.width / 2;
-      originY = rect.top + rect.height / 2;
-    }
-
-    // 2. Button Animation & Haptic Feedback
-    if (btnThemeToggle) {
-      btnThemeToggle.classList.remove("theme-animating");
-      void btnThemeToggle.offsetWidth;
-      btnThemeToggle.classList.add("theme-animating");
-      setTimeout(() => {
-        btnThemeToggle.classList.remove("theme-animating");
-      }, 450);
-    }
-
-    if (navigator.vibrate) {
+    if (savePreference) {
       try {
-        navigator.vibrate(15);
+        localStorage.setItem(THEME_STORAGE_KEY, obfuscateLocalData(theme));
       } catch (e) {}
     }
+  }
 
-    // 3. Spawn GPU-Accelerated Sparkles
-    spawnEtherealSparkles(originX, originY, nextTheme);
-
-    // 4. Calculate Maximum Expansion Distance
-    const maxDist = Math.hypot(
-      Math.max(originX, window.innerWidth - originX),
-      Math.max(originY, window.innerHeight - originY)
-    );
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // 5. Tier 1: Modern View Transitions API with Hardware-Accelerated Circular Clip-Path
-    if (document.startViewTransition && !prefersReduced) {
-      try {
-        document.documentElement.classList.add("theme-transitioning");
-
-        const transition = document.startViewTransition(() => {
-          updateThemeUI(nextTheme);
-        });
-
-        await transition.ready;
-
-        const clipAnimation = document.documentElement.animate(
-          {
-            clipPath: [
-              `circle(0px at ${originX}px ${originY}px)`,
-              `circle(${maxDist * 1.12}px at ${originX}px ${originY}px)`,
-            ],
-          },
-          {
-            duration: 420,
-            easing: "cubic-bezier(0.2, 0, 0, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          }
-        );
-
-        await clipAnimation.finished;
-      } catch (err) {
-        updateThemeUI(nextTheme);
-      } finally {
-        document.documentElement.classList.remove("theme-transitioning");
-      }
-    } else if (!prefersReduced) {
-      // Tier 2: Universal Fallback Wave for Firefox / Older WebViews / Mobile
-      runFallbackPortalWave(originX, originY, nextTheme, maxDist);
-    } else {
-      // Tier 3: Instant gentle switch for reduced motion
-      updateThemeUI(nextTheme);
-    }
+  function toggleThemeAppearance() {
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+    updateThemeUI(currentTheme === "dark" ? "light" : "dark");
   }
 
   // --- Initial Theme Load ---
-  let savedTheme = "light";
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  let savedTheme = systemTheme;
+  let hasSavedTheme = false;
   try {
     const rawTheme = localStorage.getItem(THEME_STORAGE_KEY);
-    savedTheme = rawTheme ? (deobfuscateLocalData(rawTheme) || "light") : "light";
+    hasSavedTheme = Boolean(rawTheme);
+    savedTheme = rawTheme ? (deobfuscateLocalData(rawTheme) || systemTheme) : systemTheme;
   } catch (e) {
-    savedTheme = "light";
+    savedTheme = systemTheme;
   }
-  updateThemeUI(savedTheme);
+  updateThemeUI(savedTheme, hasSavedTheme);
 
   if (btnThemeToggle) {
-    btnThemeToggle.addEventListener("click", (e) => {
+    btnThemeToggle.addEventListener("click", () => {
       const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      toggleThemeEthereal(e);
+      toggleThemeAppearance();
       showToast(`Đã chuyển sang giao diện ${nextTheme === "dark" ? "tối" : "sáng"}.`, "info");
     });
   }
@@ -473,38 +318,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. CRISIS KEYWORD DETECTION (Aligned with 180-benchmark standard)
   // =========================================================================
   const CRISIS_DENIALS = [
-    /\bkhong co y dinh tu tu\b/g,
-    /\bkhong co y dinh tu hai\b/g,
-    /\bkhong nghi den viec tu tu\b/g,
-    /\bkhong nghi den viec tu hai\b/g,
-    /\bkhong muon tu tu\b/g,
-    /\bkhong muon tu hai\b/g
+    /\bkhong co y dinh tu tu\b/,
+    /\bkhong co y dinh tu hai\b/,
+    /\bkhong nghi den viec tu tu\b/,
+    /\bkhong nghi den viec tu hai\b/,
+    /\bkhong muon tu tu\b/,
+    /\bkhong muon tu hai\b/
   ];
 
   const SAFE_PATTERNS = [
-    /kho muon chet/,
-    /doi muon chet/,
-    /cuoi chet/,
-    /nao chet luon/,
-    /chet chac roi/,
-    /chet hoai khong qua/,
-    /co giet minh qua/,
-    /phong chong tu tu/,
-    /bai thuyet trinh ve.*tu tu/,
-    /poster ve.*suc khoe/,
-    /nhan vat chinh.*mat/,
-    /phim.*mat/,
-    /truyen.*mat/,
-    /ngu mot giac that da/,
-    /ngu bu.*suong/,
-    /di tu qua/,
-    /muon tron khoi thanh pho/,
-    /het pin.*cham het/,
-    /muon don tho/,
-    /doi xiu/,
-    /tuc muon xiu/,
-    /met muon xiu/,
-    /tieu doi.*quen lam bai/
+    /\b(?:kho|doi) muon chet\b/,
+    /\bphong chong tu tu\b/,
+    /\bbai thuyet trinh ve[^.!?]{0,40}?\btu tu\b/
   ];
 
   const CRISIS_PATTERNS = [
@@ -628,14 +453,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function checkCrisisKeywords(text) {
     if (!text) return false;
-    let normalized = normalizeCrisisText(text);
-    CRISIS_DENIALS.forEach(pat => {
-      normalized = normalized.replace(pat, " ");
-    });
-    for (const sp of SAFE_PATTERNS) {
-      if (sp.test(normalized)) return false;
+    const normalized = normalizeCrisisText(text);
+    const exemptionSpans = [...CRISIS_DENIALS, ...SAFE_PATTERNS]
+      .flatMap((pattern) => {
+        const flags = pattern.flags.includes("g") ? pattern.flags : `${pattern.flags}g`;
+        return [...normalized.matchAll(new RegExp(pattern.source, flags))]
+          .map((match) => [match.index, match.index + match[0].length]);
+      });
+    for (const pattern of CRISIS_PATTERNS) {
+      const flags = pattern.flags.includes("g") ? pattern.flags : `${pattern.flags}g`;
+      for (const match of normalized.matchAll(new RegExp(pattern.source, flags))) {
+        const matchEnd = match.index + match[0].length;
+        if (exemptionSpans.some(([start, end]) => start <= match.index && matchEnd <= end)) continue;
+        return true;
+      }
     }
-    return CRISIS_PATTERNS.some(cp => cp.test(normalized));
+    return false;
   }
 
   const crisisAlertBanner = document.getElementById("crisis-alert-banner");
@@ -653,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <ul>
           <li><a href="tel:111">111 — Tổng đài Bảo vệ Trẻ em</a> (miễn phí).</li>
           <li><a href="tel:115">115 — cấp cứu y tế</a> nếu bạn đang gặp nguy hiểm ngay lúc này.</li>
-          <li><a href="tel:0963061414">096 306 1414 — Đường dây Ngày Mai</a>.</li>
+          <li><a href="tel:0963061414">096 306 1414 — Đường dây Ngày Mai</a> (13:00–20:30, Thứ Tư–Chủ Nhật theo website chính thức).</li>
         </ul>
         <p><strong>Bạn có đang định làm đau mình ngay lúc này, hoặc đã chuẩn bị cách thực hiện chưa? Bạn đang ở một mình không?</strong></p>
         <p>Nếu nguy hiểm đang ở ngay trước mắt, hãy gọi 115 hoặc đến khoa cấp cứu gần nhất, đồng thời báo cho một người lớn đáng tin cậy ở cạnh bạn. Bạn có thể trả lời ngắn gọn: “đang nguy hiểm” hoặc “đang an toàn”.</p>
@@ -858,6 +691,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const stressValDisplay = document.getElementById("stress-val-display");
   const chatGreetingTitle = document.getElementById("chat-greeting-title");
 
+  function resizeChatInput() {
+    if (!chatInput || chatInput.getClientRects().length === 0) return;
+    chatInput.style.height = "auto";
+    const maxHeight = 160;
+    chatInput.style.height = `${Math.min(chatInput.scrollHeight, maxHeight)}px`;
+    chatInput.style.overflowY = chatInput.scrollHeight > maxHeight ? "auto" : "hidden";
+  }
+
+  chatInput?.addEventListener("input", resizeChatInput);
+  chatInput?.addEventListener("keydown", (event) => {
+    const useMobileSendKey = window.matchMedia("(max-width: 680px)").matches;
+    if (event.key === "Enter" && useMobileSendKey && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      chatForm?.requestSubmit();
+    }
+  });
+
   const chatSidebar = document.getElementById("chat-sidebar");
   const btnToggleSidebar = document.getElementById("btn-toggle-sidebar");
   const btnCloseSidebar = document.getElementById("btn-close-sidebar");
@@ -865,7 +715,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const btnSend = document.getElementById("btn-send");
   const btnSendLabel = document.getElementById("btn-send-label");
-  const btnSendIcon = document.getElementById("btn-send-icon");
   const chatMicBtn = document.getElementById("chat-mic-btn");
   const textSizeSelect = document.getElementById("text-size-select");
   const highContrastBtn = document.getElementById("btn-high-contrast");
@@ -968,7 +817,10 @@ document.addEventListener("DOMContentLoaded", () => {
       for (let i = event.resultIndex; i < event.results.length; i++) {
         transcript += event.results[i][0].transcript;
       }
-      if (chatInput) chatInput.value = transcript.trim();
+      if (chatInput) {
+        chatInput.value = transcript.trim();
+        chatInput.dispatchEvent(new Event("input", { bubbles: true }));
+      }
     });
 
     const stopListening = () => {
@@ -1035,6 +887,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Navigation Tabs
   function activateTab(targetTabId) {
+    if (targetTabId !== "tab-chat") closeSidebar();
     navTabs.forEach(b => {
       const isActive = b.getAttribute("data-tab") === targetTabId;
       b.classList.toggle("active", isActive);
@@ -1051,7 +904,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (p.id === targetTabId) p.classList.add("active");
       else p.classList.remove("active");
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const scrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    window.scrollTo({ top: 0, behavior: scrollBehavior });
+    if (targetTabId === "tab-chat") requestAnimationFrame(resizeChatInput);
   }
 
   navTabs.forEach(btn => btn.addEventListener("click", () => activateTab(btn.getAttribute("data-tab"))));
@@ -1092,18 +947,18 @@ document.addEventListener("DOMContentLoaded", () => {
               <strong>🌿 3 Phong Cách Trò Chuyện Linh Hoạt:</strong>
               <ul style="margin-left:18px; margin-top:6px; font-size:0.88rem;">
                 <li><strong>🕊️ Lắng nghe & Đồng cảm:</strong> Phù hợp khi bạn cần sự an ủi, thấu hiểu và xoa dịu cảm xúc tức thì.</li>
-                <li><strong>🧩 Phân tích & Tháo gỡ nút thắt (CBT):</strong> Phân tích logic bẫy suy nghĩ và đưa ra giải pháp dứt khoát.</li>
+                <li><strong>🧩 Phân tích & Tháo gỡ nút thắt (CBT):</strong> Cùng xem xét suy nghĩ, cảm xúc và lựa chọn bước tiếp theo phù hợp.</li>
                 <li><strong>🧘 Tĩnh tâm & Thả lỏng:</strong> Hướng dẫn quay về hơi thở và tìm lại sự bình an trong tâm trí.</li>
               </ul>
             </div>
             <div>
               <strong>🎯 Cá nhân hóa theo tâm trạng:</strong>
               <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">
-                Bạn có thể chọn biểu tượng cảm xúc và kéo thanh <em>Mức độ áp lực (1 - 10)</em> bên thanh bên trái để An Nhiên điều chỉnh giọng điệu phù hợp nhất với bạn.
+                Bạn có thể chọn cảm xúc và mức áp lực để thêm ngữ cảnh cho cuộc trò chuyện. Đây là thông tin tự chọn.
               </p>
             </div>
             <div style="background:var(--bg-page); border:1px solid var(--border-color); padding:12px 14px; border-radius:var(--radius-md); font-size:0.85rem;">
-              🔒 <strong>Bảo mật tuyệt đối:</strong> Cuộc trò chuyện được lưu cục bộ trên máy của bạn và không chia sẻ cho bên thứ ba.
+              <strong>Quyền riêng tư:</strong> Lịch sử được lưu trên thiết bị. Khi gửi tin nhắn hoặc yêu cầu tóm tắt, nội dung được chuyển qua máy chủ đến nhà cung cấp AI. Xem trang Quyền riêng tư để biết chi tiết và giới hạn xóa dữ liệu.
             </div>
           </div>
         `,
@@ -1121,13 +976,11 @@ document.addEventListener("DOMContentLoaded", () => {
         subtitle: "Công cụ tâm lý học thực chứng giúp bạn làm chủ cảm xúc",
         bodyHtml: `
           <div style="display:flex; flex-direction:column; gap:14px;">
-            <p>
-              <strong>Liệu pháp CBT (Cognitive Behavioral Therapy)</strong> khẳng định rằng: <em>Không phải hoàn cảnh làm ta tổn thương, mà chính là cách ta diễn giải hoàn cảnh đó.</em>
-            </p>
+            <p><strong>CBT (liệu pháp nhận thức hành vi)</strong> xem xét mối liên hệ giữa tình huống, suy nghĩ, cảm xúc và hành động. Cảm xúc không phải lỗi của bạn; công cụ tự học này không thay thế hỗ trợ chuyên môn.</p>
             <div style="background:var(--primary-light); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border-color);">
               <h4 style="color:var(--primary); margin-bottom:6px;">Tam Giác Nhận Thức CBT:</h4>
               <p style="font-size:0.88rem; line-height:1.6;">
-                <strong>Suy Nghĩ</strong> (Bẫy nhận thức) ➔ <strong>Cảm Xúc</strong> (Lo âu, buồn bã) ➔ <strong>Hành Vi</strong> (Trì hoãn, thu mình). Khi thay đổi suy nghĩ, cảm xúc của bạn sẽ tự nhiên bình an trở lại.
+                <strong>Tình huống</strong> ↔ <strong>Suy nghĩ</strong> ↔ <strong>Cảm xúc và hành động</strong> có thể ảnh hưởng qua lại. Xem xét một góc nhìn khác đôi khi giúp ta chọn bước tiếp theo hữu ích hơn.
               </p>
             </div>
             <p style="font-size:0.88rem; color:var(--text-muted);">
@@ -1177,7 +1030,7 @@ document.addEventListener("DOMContentLoaded", () => {
       openModal({
         icon: "🧘",
         title: "Khoa Học Về Nhịp Thở & Tĩnh Tâm",
-        subtitle: "Kích hoạt hệ thần kinh phó giao cảm để giảm stress tức thì",
+        subtitle: "Một bài thực hành thư giãn tùy chọn; hãy dừng nếu thấy khó chịu",
         bodyHtml: `
           <div style="display:flex; flex-direction:column; gap:14px;">
             <div>
@@ -1195,7 +1048,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div>
               <strong>🎙️ Âm Thanh & Mốc Thời Gian Cá Nhân Hóa:</strong>
               <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">
-                Bạn có thể nhắm mắt thư giãn hoàn toàn nhờ <strong>giọng đọc tiếng Việt</strong> và <strong>tiếng chuông thiền Tây Tạng</strong> hướng dẫn từng nhịp chuyển. Đồng thời chọn linh hoạt các mốc thời gian từ 1 đến 10 phút phù hợp với lịch trình của bạn.
+                Chọn giọng đọc và chuông, chỉ chuông hoặc tắt âm thanh. Chọn thời lượng từ 1 đến 10 phút hoặc tập tự do; âm thanh có thể không phát trên một số thiết bị.
               </p>
             </div>
             <div>
@@ -1240,18 +1093,18 @@ document.addEventListener("DOMContentLoaded", () => {
             <div style="background:var(--primary-light); padding:12px 16px; border-radius:var(--radius-md); border-left:4px solid #10B981;">
               <strong>💬 Bước 3 — Trong buổi khám:</strong>
               <p style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
-                Hãy chia sẻ <strong>trung thực và cởi mở</strong> với bác sĩ. Mọi thông tin đều được <strong>bảo mật tuyệt đối</strong> theo y đức. Đừng ngại nói về cảm xúc, suy nghĩ hay khó khăn của bạn — đó chính là thông tin quý giá nhất để bác sĩ hỗ trợ bạn.
+                Chia sẻ điều bạn thấy thoải mái. Bạn có thể hỏi cơ sở cách họ lưu hồ sơ và ai có thể tiếp cận thông tin trước khi trao đổi.
               </p>
             </div>
             <div style="background:var(--bg-page); padding:12px 16px; border-radius:var(--radius-md); border-left:4px solid #F59E0B;">
               <strong>⚠️ Lưu ý quan trọng:</strong>
               <p style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
-                Nếu bạn hoặc người thân đang có <strong>ý định tự làm hại bản thân</strong>, hãy gọi ngay <strong>đường dây khẩn cấp 1800 599 920</strong> (miễn phí, 24/7) hoặc đến cấp cứu bệnh viện gần nhất.
+                Nếu có nguy hiểm tức thời, danh bạ này không thay thế cấp cứu. Hãy mở mục <strong>Hỗ trợ khẩn cấp</strong> trong ứng dụng hoặc đến khoa cấp cứu gần nhất.
               </p>
             </div>
           </div>
         `,
-        primaryBtnText: "Đã Hiểu, Đặt Lịch Ngay 🏥"
+        primaryBtnText: "Đã hiểu"
       });
     });
   }
@@ -1313,7 +1166,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
     copyBtn.className = "read-message-btn copy-message-btn";
-    copyBtn.textContent = "📋 Sao chép";
+    copyBtn.textContent = "Sao chép";
     copyBtn.setAttribute("aria-label", "Sao chép câu trả lời vào bộ nhớ tạm");
     copyBtn.addEventListener("click", async () => {
       try {
@@ -1336,7 +1189,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const readBtn = document.createElement("button");
     readBtn.type = "button";
     readBtn.className = "read-message-btn";
-    readBtn.textContent = "🔊 Đọc";
+    readBtn.textContent = "Đọc thành tiếng";
     readBtn.setAttribute("aria-label", "Đọc câu trả lời bằng giọng nói");
     readBtn.addEventListener("click", () => speakText(plainText));
 
@@ -1351,7 +1204,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const avatar = document.createElement("div");
     avatar.className = "msg-avatar";
-    avatar.textContent = isUser ? "🌱" : "🕊️";
+    avatar.textContent = isUser ? "B" : "A";
+    avatar.setAttribute("aria-hidden", "true");
 
     const bubble = document.createElement("div");
     bubble.className = "msg-bubble";
@@ -1387,14 +1241,12 @@ document.addEventListener("DOMContentLoaded", () => {
         btnSend.setAttribute("aria-label", "Dừng phản hồi");
       }
       if (btnSendLabel) btnSendLabel.textContent = "Dừng";
-      if (btnSendIcon) btnSendIcon.textContent = "⏹️";
     } else {
       if (btnSend) {
         btnSend.classList.remove("btn-stop-stream");
         btnSend.setAttribute("aria-label", "Gửi tin nhắn");
       }
       if (btnSendLabel) btnSendLabel.textContent = "Gửi";
-      if (btnSendIcon) btnSendIcon.textContent = "🕊️";
       currentAbortController = null;
     }
   }
@@ -1422,6 +1274,7 @@ document.addEventListener("DOMContentLoaded", () => {
     saveStoredMessages(state.messages);
     appendMessageToDOM("user", trimmedText);
     chatInput.value = "";
+    resizeChatInput();
     forceScrollToBottom();
 
     setStreamingState(true);
@@ -1431,11 +1284,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const assistantBubble = appendMessageToDOM("assistant", '<div class="typing-wave"><span></span><span></span><span></span></div>');
     forceScrollToBottom();
 
+    const waitingNoticeTimer = setTimeout(() => {
+      if (loadingTextLabel && state.isStreaming) {
+        loadingTextLabel.textContent = "Đang kết nối máy chủ để bắt đầu phản hồi...";
+      }
+    }, 8000);
+
     let fullText = "";
     let receivedServerData = false;
 
     try {
-      const payloadMessages = state.messages.slice(-20);
+      const payloadMessages = state.messages.slice(-12);
 
       const rawPayload = JSON.stringify({
         messages: payloadMessages,
@@ -1477,6 +1336,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const parsed = JSON.parse(jsonStr);
                 if (parsed.d) {
                   receivedServerData = true;
+                  clearTimeout(waitingNoticeTimer);
                   hideNetworkLoading();
                   const chunkText = decodeB64(parsed.d);
                   fullText += chunkText;
@@ -1525,6 +1385,7 @@ document.addEventListener("DOMContentLoaded", () => {
         saveStoredMessages(state.messages);
       }
     } finally {
+      clearTimeout(waitingNoticeTimer);
       hideNetworkLoading();
       setStreamingState(false);
     }
@@ -1554,8 +1415,6 @@ document.addEventListener("DOMContentLoaded", () => {
       item.classList.add("active");
       item.setAttribute("aria-pressed", "true");
       state.mode = item.getAttribute("data-mode");
-      const modeName = item.querySelector("h4") ? item.querySelector("h4").textContent.trim() : item.textContent.trim();
-      showToast(`Đã chuyển sang chế độ: ${modeName}`, "info");
     });
   });
 
@@ -1568,17 +1427,12 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.classList.add("active");
       btn.setAttribute("aria-pressed", "true");
       state.currentMood = btn.getAttribute("data-mood");
-      showToast(`Đã chọn tâm trạng: ${state.currentMood}`, "info");
     });
   });
 
   stressSlider.addEventListener("input", (e) => {
     state.stressLevel = parseInt(e.target.value);
     stressValDisplay.textContent = `${state.stressLevel} / 10`;
-  });
-
-  stressSlider.addEventListener("change", (e) => {
-    showToast(`Mức độ căng thẳng: ${e.target.value}/10`, "info");
   });
 
   // Clear Chat / Start New Chat Session
@@ -1721,10 +1575,11 @@ document.addEventListener("DOMContentLoaded", () => {
         subtitle: "Thông tin hiện tại · cần rà soát pháp lý",
         bodyHtml: `
           <div class="privacy-notice">
-            <p><strong>Dữ liệu có được công khai không?</strong> Ứng dụng không đăng tải công khai nội dung trò chuyện, cảm xúc hoặc kết quả sàng lọc. Khi trò chuyện hoặc yêu cầu tóm tắt, nội dung liên quan được chuyển qua máy chủ ứng dụng đến dịch vụ xử lý trí tuệ nhân tạo bên ngoài. Khi yêu cầu đọc thành tiếng, nội dung cần đọc có thể được chuyển đến dịch vụ giọng nói bên ngoài.</p>
-            <p><strong>Lưu ở đâu và trong bao lâu?</strong> Lịch sử trò chuyện được lưu trên trình duyệt của thiết bị này cho đến khi bạn xóa. Máy chủ ứng dụng không lưu lịch sử trò chuyện, cảm xúc hay kết quả sàng lọc. Địa chỉ kết nối và thời điểm truy cập được giữ tạm thời để bảo vệ dịch vụ; hệ thống lưu trữ của đơn vị vận hành có thể giữ bản ghi riêng. Thời hạn lưu của dịch vụ bên ngoài và hệ thống vận hành hiện chưa được xác minh.</p>
-            <p><strong>Ai có thể truy cập?</strong> Người có quyền truy cập thiết bị này có thể xem lịch sử chưa xóa. Dịch vụ bên ngoài nhận phần nội dung cần thiết để thực hiện yêu cầu; nhân sự được cấp quyền có thể truy cập thông tin vận hành cần thiết. Lịch sử trên thiết bị không được mã hóa bảo mật.</p>
-            <p><strong>Xóa:</strong> “Xóa toàn bộ lịch sử” xóa lịch sử khỏi trình duyệt trên thiết bị hiện tại. Thao tác này không xóa bản sao lưu, bản ghi vận hành hoặc bản sao mà dịch vụ bên ngoài đã nhận.</p>
+            <p><strong>Dữ liệu đi đâu?</strong> Mã nguồn gửi nội dung trò chuyện và tóm tắt từ trình duyệt qua máy chủ ứng dụng đến Google Gemini API. Nếu dùng đọc thành tiếng, văn bản được gửi đến Google Translate TTS. Ứng dụng không công khai nội dung này và không ghi nội dung trò chuyện vào log máy chủ.</p>
+            <p><strong>Lưu ở đâu, trong bao lâu?</strong> Lịch sử chat được giữ trong localStorage trên thiết bị đến khi bạn xóa; cách mã hóa hiện tại chỉ làm rối dữ liệu, không phải mã hóa bảo mật. Máy chủ giữ IP và dấu thời gian trong bộ nhớ để giới hạn 45 yêu cầu/60 giây; mục cũ được dọn ở lần xử lý yêu cầu kế tiếp. Thời hạn log của nền tảng lưu trữ chưa được xác minh. Điều khoản Gemini API hiện phân biệt dịch vụ miễn phí và trả phí: gói miễn phí có thể dùng prompt/phản hồi để cải thiện sản phẩm và cho phép người đánh giá xem; dịch vụ trả phí không dùng chúng để cải thiện sản phẩm nhưng có thể ghi log giới hạn cho an toàn/pháp lý. Cấu hình billing và retention của dự án này chưa được xác minh, nên không thể cam kết thời hạn cụ thể. Google nêu dữ liệu có thể được xử lý/lưu tạm ở quốc gia có cơ sở của họ.</p>
+            <p><strong>Ai có thể truy cập?</strong> Người có quyền dùng thiết bị xem được lịch sử chưa xóa. Google nhận nội dung cần thiết để tạo phản hồi hoặc giọng đọc. Người vận hành máy chủ có thể truy cập thông tin kỹ thuật theo quyền hệ thống; phạm vi log của nền tảng triển khai chưa được xác minh.</p>
+            <p><strong>Xóa:</strong> “Xóa toàn bộ lịch sử” xóa các khóa lịch sử localStorage trên thiết bị và xác nhận máy chủ ứng dụng không lưu hồ sơ sức khỏe. Việc này không xóa bản sao lưu trình duyệt, dữ liệu Google đã nhận hoặc log của nền tảng lưu trữ.</p>
+            <p><strong>Lưu ý quan trọng:</strong> Điều khoản Gemini API hiện hành không cho phép dùng API trong ứng dụng hướng tới hoặc có khả năng được người dưới 18 tuổi sử dụng. Dự án này hướng tới học sinh 12–18 tuổi; cần thay nhà cung cấp phù hợp và rà soát biện pháp bảo vệ trẻ vị thành niên trước khi phát hành. Xem <a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener">điều khoản Gemini API</a> và <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">chính sách quyền riêng tư Google</a>.</p>
             <p><a href="/static/privacy-policy.html?v=1.1" target="_blank" rel="noopener">Đọc chính sách quyền riêng tư</a> · <a href="/static/terms-of-use.html" target="_blank" rel="noopener">Điều khoản sử dụng</a></p>
           </div>
         `,
@@ -1832,6 +1687,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function loadKnowledge() {
     try {
       const res = await fetch("/api/knowledge");
+      if (!res.ok) throw new Error(`Knowledge request failed (${res.status})`);
       const dataJson = await res.json();
       const data = JSON.parse(decodeB64(dataJson.d));
       state.allQuizzes = data.quizzes;
@@ -1853,6 +1709,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="dist-reframe">
                   <strong>Góc nhìn hóa giải:</strong> ${escapeHTML(d.reframing)}
                 </div>
+                ${renderReferences(d.references)}
               </div>
             </div>
             <button type="button" class="card-expand-btn" aria-expanded="false" aria-label="Mở chi tiết ${escapeHTML(d.name)}">
@@ -1897,6 +1754,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <strong style="color:var(--primary);">🌿 Cách tái cấu trúc nhận thức (Cognitive Reframing):</strong>
                     <p style="font-size:0.9rem; color:#0F766E; margin-top:4px;">${escapeHTML(dist.reframing)}</p>
                   </div>
+                  ${renderReferences(dist.references)}
                   <div style="font-size:0.85rem; color:var(--text-muted);">
                     💡 <em>Bạn có đang gặp phải bẫy suy nghĩ này không? Hãy nhấn nút bên dưới để cùng An Nhiên tháo gỡ nhé!</em>
                   </div>
@@ -1912,29 +1770,24 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
 
-      // Render Articles with Full Reading Popup
+      // Render concise article summaries with explicit, keyboard-accessible open actions.
       const artContainer = document.getElementById("articles-container");
       if (artContainer && data.articles) {
         artContainer.innerHTML = data.articles.map((a, idx) => `
-          <div class="article-card" data-art-idx="${idx}" style="background:var(--card-bg); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-sm); cursor:pointer; transition:transform 0.2s, box-shadow 0.2s;">
+          <article class="article-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <span style="background:var(--primary-light); color:var(--primary); font-size:0.8rem; font-weight:700; padding:4px 12px; border-radius:var(--radius-full);">${escapeHTML(a.category)}</span>
-              <span style="font-size:0.8rem; color:var(--text-muted);">${escapeHTML(a.readTime)} • 🔍 Nhấp để đọc</span>
+              <span style="font-size:0.8rem; color:var(--text-muted);">${escapeHTML(a.readTime)}</span>
             </div>
             <h3 style="font-family:var(--font-heading); font-size:1.25rem; color:var(--indigo-dark); margin-bottom:12px;">${escapeHTML(a.title)}</h3>
             <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:14px;">${escapeHTML(a.summary)}</p>
-            <div style="background:var(--bg-page); padding:16px; border-radius:var(--radius-md); font-size:0.9rem; line-height:1.7;">
-              ${renderSafeMarkdown(a.content)}
-            </div>
-            ${renderReferences(a.references)}
-          </div>
+            <button type="button" class="btn-feature-guide article-open-btn" data-art-idx="${idx}" aria-haspopup="dialog">Đọc bài viết</button>
+          </article>
         `).join("");
 
-        artContainer.querySelectorAll(".article-card").forEach(card => {
-          card.addEventListener("mouseenter", () => card.style.boxShadow = "var(--shadow-md)");
-          card.addEventListener("mouseleave", () => card.style.boxShadow = "var(--shadow-sm)");
-          card.addEventListener("click", () => {
-            const idx = parseInt(card.getAttribute("data-art-idx"));
+        artContainer.querySelectorAll(".article-open-btn").forEach(button => {
+          button.addEventListener("click", () => {
+            const idx = Number(button.getAttribute("data-art-idx"));
             const art = data.articles[idx];
             if (!art) return;
 
@@ -1962,6 +1815,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Setup initial Quiz Data
       selectQuizType(state.activeQuizType);
+      if (btnStartQuiz) {
+        btnStartQuiz.disabled = !state.quizState.quizData;
+        btnStartQuiz.textContent = state.quizState.quizData ? "Bắt đầu tự đánh giá" : "Chưa có bảng câu hỏi";
+      }
 
       // Render psychological facilities in Đồng Nai
       state.facilities = data.facilities || [];
@@ -1969,6 +1826,22 @@ document.addEventListener("DOMContentLoaded", () => {
       setupFacilityFilters();
     } catch (e) {
       console.warn("Không thể nạp tri thức tâm lý:", e);
+      const message = "Chưa tải được nội dung. Kiểm tra kết nối rồi thử lại.";
+      const startQuizButton = document.getElementById("btn-start-quiz");
+      if (startQuizButton) {
+        startQuizButton.disabled = true;
+        startQuizButton.textContent = "Chưa tải được bảng câu hỏi";
+      }
+      ["distortion-grid", "articles-container", "facility-grid"].forEach((id) => {
+        const container = document.getElementById(id);
+        if (!container) return;
+        container.innerHTML = `<div class="content-load-error"><p>${message}</p><button type="button" class="btn-feature-guide" data-retry-knowledge>Thử tải lại</button></div>`;
+      });
+      const resultsStatus = document.getElementById("facility-results-status");
+      if (resultsStatus) resultsStatus.textContent = "Danh bạ cơ sở chưa tải được.";
+      document.querySelectorAll("[data-retry-knowledge]").forEach((button) => {
+        button.addEventListener("click", () => loadKnowledge());
+      });
     }
   }
   loadKnowledge();
@@ -1991,7 +1864,11 @@ document.addEventListener("DOMContentLoaded", () => {
       enabledCount++;
     });
     const audioCard = document.getElementById("ambient-sounds-card");
-    if (audioCard) audioCard.hidden = enabledCount === 0;
+    if (audioCard) {
+      const hasAmbientSounds = enabledCount > 0;
+      audioCard.hidden = !hasAmbientSounds;
+      audioCard.closest(".studio-grid")?.classList.toggle("has-ambient-sounds", hasAmbientSounds);
+    }
   }
 
   function renderReferences(references) {
@@ -2004,19 +1881,35 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Reputable Facilities Rendering & Filter Engine ---
   function renderFacilities(facilitiesList, filter = "all") {
     const grid = document.getElementById("facility-grid");
+    const resultsStatus = document.getElementById("facility-results-status");
     if (!grid) return;
-    if (!facilitiesList || facilitiesList.length === 0) {
-      grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--text-muted);">Đang cập nhật danh bạ cơ sở khám tâm lý...</div>`;
+    if (!Array.isArray(facilitiesList) || facilitiesList.length === 0) {
+      grid.innerHTML = `<p class="facility-empty-state">Hiện chưa có thông tin cơ sở phù hợp để hiển thị.</p>`;
+      if (resultsStatus) resultsStatus.textContent = "Danh bạ hiện chưa có cơ sở để hiển thị.";
       return;
     }
 
     let filtered = facilitiesList;
     if (filter === "tuyen_dau") {
-      filtered = facilitiesList.filter(f => f.badge && (f.badge.includes("Tuyến") || f.category.includes("Trung ương") || f.category.includes("Tuyến Tỉnh")));
+      filtered = facilitiesList.filter(f => f.badge && (f.badge.includes("Tuyến") || String(f.category || "").includes("Trung ương") || String(f.category || "").includes("Tuyến Tỉnh")));
     } else if (filter === "ngoai_gio") {
       filtered = facilitiesList.filter(f => (f.timing && f.timing.toLowerCase().includes("ngoài giờ")) || (f.badge && f.badge.toLowerCase().includes("ngoài giờ")) || (f.timing && f.timing.includes("17:00")) || (f.timing && f.timing.includes("24/7")));
     } else if (filter === "tre_em") {
       filtered = facilitiesList.filter(f => (f.category && f.category.includes("Nhi")) || (f.badge && f.badge.includes("Trẻ Em")) || (f.specialties && f.specialties.some(s => s.toLowerCase().includes("trẻ em") || s.toLowerCase().includes("học đường") || s.toLowerCase().includes("vị thành niên"))));
+    }
+
+    if (resultsStatus) {
+      resultsStatus.textContent = filter === "all"
+        ? `Đang hiển thị ${filtered.length} cơ sở.`
+        : `${filtered.length} / ${facilitiesList.length} cơ sở phù hợp bộ lọc.`;
+    }
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="facility-empty-state"><p>Chưa có cơ sở phù hợp với bộ lọc này.</p><button type="button" class="btn-feature-guide" data-reset-facility-filter>Hiện tất cả cơ sở</button></div>`;
+      grid.querySelector("[data-reset-facility-filter]")?.addEventListener("click", () => {
+        const allButton = document.querySelector('#facility-filter-chips [data-filter="all"]');
+        allButton?.click();
+      });
+      return;
     }
 
     grid.innerHTML = filtered.map(f => {
@@ -2128,8 +2021,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!filterContainer) return;
     filterContainer.querySelectorAll(".chip-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        filterContainer.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+        filterContainer.querySelectorAll(".chip-btn").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
         btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
         state.facilityFilter = btn.getAttribute("data-filter") || "all";
         renderFacilities(state.facilities, state.facilityFilter);
       });
@@ -2147,23 +2044,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnStartQuiz = document.getElementById("btn-start-quiz");
   const quizStepIndicator = document.getElementById("quiz-step-indicator");
   const quizProgressFill = document.getElementById("quiz-progress-fill");
+  const quizProgressBar = document.getElementById("quiz-progress-bar");
   const quizProgressPercent = document.getElementById("quiz-progress-percent");
   const quizQuestionText = document.getElementById("quiz-question-text");
   const quizOptionsList = document.getElementById("quiz-options-list");
+  const btnPreviousQuiz = document.getElementById("btn-prev-quiz");
   const quizTypeBtns = document.querySelectorAll(".quiz-type-btn");
 
   function selectQuizType(type) {
     state.activeQuizType = type;
     quizTypeBtns.forEach(b => {
-      if (b.getAttribute("data-quiz-type") === type) b.classList.add("active");
-      else b.classList.remove("active");
+      const isSelected = b.getAttribute("data-quiz-type") === type;
+      b.classList.toggle("active", isSelected);
+      b.setAttribute("aria-pressed", isSelected ? "true" : "false");
     });
 
-    if (state.allQuizzes && state.allQuizzes[type]) {
-      const q = state.allQuizzes[type];
-      state.quizState.quizData = q;
+    const q = state.allQuizzes?.[type] || null;
+    state.quizState.quizData = q;
+    if (q) {
       if (quizIntroTitle) quizIntroTitle.textContent = q.title;
       if (quizIntroSubtitle) quizIntroSubtitle.textContent = q.subtitle;
+    }
+    if (btnStartQuiz) {
+      btnStartQuiz.disabled = !state.quizState.quizData;
+      btnStartQuiz.textContent = state.quizState.quizData
+        ? "Bắt đầu tự đánh giá"
+        : state.allQuizzes ? "Bảng câu hỏi hiện chưa khả dụng" : "Đang tải bảng câu hỏi…";
     }
 
     quizStepView.style.display = "none";
@@ -2178,11 +2084,19 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   btnStartQuiz.addEventListener("click", () => {
+    if (!state.quizState.quizData) return;
     state.quizState.currentQuestion = 0;
     state.quizState.answers = [];
     quizIntroView.style.display = "none";
     quizResultView.style.display = "none";
     quizStepView.style.display = "block";
+    renderQuizStep();
+  });
+
+  btnPreviousQuiz?.addEventListener("click", () => {
+    if (state.quizState.currentQuestion < 1) return;
+    state.quizState.currentQuestion--;
+    state.quizState.answers.pop();
     renderQuizStep();
   });
 
@@ -2201,13 +2115,14 @@ document.addEventListener("DOMContentLoaded", () => {
     quizStepIndicator.textContent = `Câu hỏi ${curr + 1} / ${total}`;
     const percent = Math.round(((curr) / total) * 100);
     quizProgressFill.style.width = `${percent}%`;
+    quizProgressBar?.setAttribute("aria-valuenow", String(percent));
     quizProgressPercent.textContent = `${percent}%`;
     quizQuestionText.textContent = `${curr + 1}. ${qData.questions[curr]}`;
+    if (btnPreviousQuiz) btnPreviousQuiz.disabled = curr === 0;
 
     quizOptionsList.innerHTML = qData.options.map(opt => `
-      <button class="quiz-option-btn" data-score="${opt.score}">
+      <button type="button" class="quiz-option-btn" data-score="${opt.score}">
         <span>${escapeHTML(opt.label)}</span>
-        <span style="color:var(--text-muted); font-size:0.85rem;">+${opt.score} điểm</span>
       </button>
     `).join("");
 
@@ -2219,6 +2134,8 @@ document.addEventListener("DOMContentLoaded", () => {
         renderQuizStep();
       });
     });
+
+    quizQuestionText.focus();
   }
 
   function finishQuiz() {
@@ -2285,6 +2202,13 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("quiz-advice-text").innerHTML = adviceHtml;
 
     document.getElementById("btn-discuss-result").onclick = () => {
+      // Keep answers to PHQ-9 item 9 in the user's current screening flow.
+      // The crisis card already offers direct human support and local services.
+      // Do not copy screening scores or a risk disclosure into an AI chat prompt.
+      if (item9Score > 0) {
+        showCrisisSupport();
+        return;
+      }
       const quizName = qData.title || (state.activeQuizType === "phq9" ? "trầm cảm PHQ-9" : "lo âu GAD-7");
       const prompt = `Mình vừa làm bài tự đánh giá ${quizName} và đạt ${totalScore}/${maxScore} điểm (${bracket.level}). An Nhiên có thể tư vấn và hướng dẫn mình cách cải thiện tâm trạng lúc này không?`;
       activateTab("tab-chat");
@@ -2302,6 +2226,7 @@ document.addEventListener("DOMContentLoaded", () => {
         activateTab("tab-facilities");
       };
     }
+    if (item9Score === 0) document.getElementById("quiz-result-title")?.focus();
   }
 
   // =========================================================================
@@ -2500,7 +2425,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => playMindfulnessChime(648, 4.5, 0.65), 1100);
   }
 
-  // --- Pure High-Definition Vietnamese Female Voice Engine (100% Guaranteed Female & Vietnamese) ---
+  // Local Vietnamese voice clips with the browser speech engine as a fallback.
   const femaleVoiceAudios = {
     intro: new Audio("/static/audio/tts/intro.mp3"),
     inhale_4s: new Audio("/static/audio/tts/inhale_4s.mp3"),
@@ -2570,8 +2495,12 @@ document.addEventListener("DOMContentLoaded", () => {
     durationPresetsContainer.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-duration]");
       if (!btn) return;
-      durationPresetsContainer.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+      durationPresetsContainer.querySelectorAll(".chip-btn").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       state.breathingTargetDuration = parseInt(btn.getAttribute("data-duration"), 10);
       if (!state.breathingActive) {
         updateProgressDisplay();
@@ -2584,8 +2513,12 @@ document.addEventListener("DOMContentLoaded", () => {
     soundPresetsContainer.addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-sound]");
       if (!btn) return;
-      soundPresetsContainer.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+      soundPresetsContainer.querySelectorAll(".chip-btn").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       state.breathingSoundMode = btn.getAttribute("data-sound");
       if (state.breathingSoundMode === "voice_bell") {
         playVietnameseFemaleVoice("inhale_4s", "Hít vào sâu bốn giây");
@@ -2597,33 +2530,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
   btnMode478.addEventListener("click", () => {
     btnMode478.classList.add("active");
+    btnMode478.setAttribute("aria-pressed", "true");
     btnModeBox.classList.remove("active");
+    btnModeBox.setAttribute("aria-pressed", "false");
     state.breathingMode = "478";
     if (state.breathingActive) stopBreathing();
   });
 
   btnModeBox.addEventListener("click", () => {
     btnModeBox.classList.add("active");
+    btnModeBox.setAttribute("aria-pressed", "true");
     btnMode478.classList.remove("active");
+    btnMode478.setAttribute("aria-pressed", "false");
     state.breathingMode = "box";
     if (state.breathingActive) stopBreathing();
   });
 
-  btnToggleBreathe.addEventListener("click", () => {
+  function toggleBreathing() {
     if (state.breathingActive) {
       stopBreathing();
       showToast("Bài tập thở đã dừng.", "info");
     }
     else startBreathing();
-  });
+  }
+
+  btnToggleBreathe.addEventListener("click", toggleBreathing);
 
   if (circleBreathe) {
-    circleBreathe.addEventListener("click", () => {
-      if (state.breathingActive) {
-        stopBreathing();
-        showToast("Bài tập thở đã dừng.", "info");
+    circleBreathe.addEventListener("click", toggleBreathing);
+    circleBreathe.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleBreathing();
       }
-      else startBreathing();
     });
   }
 
@@ -2655,6 +2594,9 @@ document.addEventListener("DOMContentLoaded", () => {
     state.breathingSecondsElapsed = 0;
     state.breathingCycleCount = 0;
     btnToggleBreathe.textContent = "⏹️ Dừng Bài Tập Thở";
+    btnToggleBreathe.setAttribute("aria-pressed", "true");
+    circleBreathe.setAttribute("aria-pressed", "true");
+    circleBreathe.setAttribute("aria-label", "Dừng bài tập thở");
     btnToggleBreathe.style.background = "var(--danger)";
     btnToggleBreathe.style.color = "#FFFFFF";
 
@@ -2686,6 +2628,9 @@ document.addEventListener("DOMContentLoaded", () => {
     stopAllVoiceAudio();
 
     btnToggleBreathe.textContent = "▶️ Bắt Đầu Bài Tập Thở";
+    btnToggleBreathe.setAttribute("aria-pressed", "false");
+    circleBreathe.setAttribute("aria-pressed", "false");
+    circleBreathe.setAttribute("aria-label", "Bắt đầu bài tập thở");
     btnToggleBreathe.style.background = "";
     btnToggleBreathe.style.color = "";
     circleBreathe.className = "circle-breathe";
