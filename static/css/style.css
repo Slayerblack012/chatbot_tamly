@@ -1604,6 +1604,19 @@ input[type=range] {
   transform: scale(0.95);
 }
 
+/* ── Dark mode: action buttons under assistant messages ── */
+[data-theme="dark"] .read-message-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #E5E5EA;
+}
+
+[data-theme="dark"] .read-message-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+}
+
 html.a11y-text-large {
   font-size: 112.5%;
 }

@@ -1,8 +1,9 @@
-const CACHE_NAME = "an-nhien-static-v1";
+const CACHE_NAME = "an-nhien-static-v2";
 const APP_SHELL = [
   "/",
   "/static/index.html",
   "/static/css/style.css",
+  "/static/css/refined-ui.css",
   "/static/js/app.js",
   "/static/favicon.svg",
   "/static/manifest.webmanifest"
