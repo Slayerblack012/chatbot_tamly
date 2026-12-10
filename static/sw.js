@@ -1,15 +1,15 @@
-const CACHE_NAME = "an-nhien-static-v14";
+const CACHE_NAME = "an-nhien-static-v18";
 const APP_SHELL = [
   "/",
   "/static/index.html",
-  "/static/css/style.css?v=2.8.7",
-  "/static/css/refined-ui.css?v=2.0.6",
-  "/static/css/macos-ui.css?v=3.1.6",
-  "/static/js/app.js?v=3.0.6",
+  "/static/css/style.css?v=2.8.11",
+  "/static/css/refined-ui.css?v=2.0.9",
+  "/static/css/macos-ui.css?v=3.1.10",
+  "/static/js/app.js?v=3.0.7",
   "/static/js/vendor/marked.min.js?v=2.6.0",
   "/static/js/vendor/purify.min.js?v=2.6.0",
-  "/static/css/legal.css?v=2.0.4",
-  "/static/css/legal-macos.css?v=1.0.0",
+  "/static/css/legal.css?v=2.0.5",
+  "/static/css/legal-macos.css?v=1.0.1",
   "/static/js/legal.js?v=1.0.2",
   "/static/privacy-policy.html",
   "/static/terms-of-use.html",

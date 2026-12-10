@@ -162,25 +162,25 @@ ASSESSMENT_QUIZZES = {
             {
                 "range": [0, 4],
                 "level": "Mức độ Lo âu Tối thiểu (Bình thường)",
-                "color": "#10B981",
+                "color": "#047857",
                 "advice": "Tâm lý của bạn đang ở trạng thái ổn định và cân bằng. Hãy tiếp tục duy trì lối sống lành mạnh, ăn ngủ điều độ và dành thời gian cho sở thích cá nhân."
             },
             {
                 "range": [5, 9],
                 "level": "Mức độ Lo âu Nhẹ",
-                "color": "#F59E0B",
+                "color": "#b45309",
                 "advice": "Bạn đang có một chút áp lực và bồn chồn. Hãy thử áp dụng bài tập thở chậm 4-7-8, giảm bớt caffeine và chia sẻ cùng An Nhiên hoặc bạn bè."
             },
             {
                 "range": [10, 14],
                 "level": "Mức độ Lo âu Trung bình",
-                "color": "#F97316",
+                "color": "#c2410c",
                 "advice": "Mức độ căng thẳng đang ảnh hưởng rõ rệt đến chất lượng cuộc sống. Hãy dành nhiều thời gian hơn để nghỉ ngơi, thực hành chánh niệm và cùng An Nhiên tháo gỡ từng vấn đề."
             },
             {
                 "range": [15, 21],
                 "level": "Mức độ Lo âu Đáng Chú Ý (Cao)",
-                "color": "#EF4444",
+                "color": "#b91c1c",
                 "advice": "Bạn đang phải chịu đựng áp lực rất lớn khiến tâm trí luôn căng thẳng. Hãy tạm gác lại những âu lo chưa giải quyết được ngay, thực hành bài tập thở 4-7-8, uống một ngụm nước ấm và chia sẻ cùng An Nhiên hoặc người thân để tìm lại sự bình yên."
             }
         ]
@@ -223,31 +223,31 @@ ASSESSMENT_QUIZZES = {
             {
                 "range": [0, 4],
                 "level": "Không có / Tối thiểu (Bình thường)",
-                "color": "#10B981",
+                "color": "#047857",
                 "advice": "Điểm sàng lọc thấp không khẳng định bạn không gặp khó khăn. Hãy chú ý cảm nhận của mình và tìm người đáng tin cậy để trao đổi nếu cần."
             },
             {
                 "range": [5, 9],
                 "level": "Mức độ Trầm cảm Nhẹ",
-                "color": "#F59E0B",
+                "color": "#b45309",
                 "advice": "Bạn đang trải qua giai đoạn trầm lắng nhẹ. Hãy vận động nhẹ nhàng ngoài trời, viết nhật ký giải tỏa cảm xúc và trò chuyện cùng An Nhiên."
             },
             {
                 "range": [10, 14],
                 "level": "Mức độ Trầm cảm Vừa",
-                "color": "#F97316",
+                "color": "#c2410c",
                 "advice": "Tâm trạng chùng xuống đang tác động đến sinh hoạt và học tập. Hãy thiết lập thói quen ngủ điều độ, chia nhỏ công việc và tìm sự hỗ trợ từ người thân hoặc chuyên viên tâm lý."
             },
             {
                 "range": [15, 19],
                 "level": "Mức độ Trầm cảm Nặng Vừa",
-                "color": "#EA580C",
+                "color": "#b91c1c",
                 "advice": "Nỗi buồn và cảm giác kiệt sức đang ảnh hưởng rõ rệt đến bạn. Hãy ưu tiên chăm sóc giấc ngủ, ăn uống đủ chất, ra ngoài hít thở không khí trong lành và tâm sự cùng người thân hoặc An Nhiên để giải tỏa bớt gánh nặng tâm trí."
             },
             {
                 "range": [20, 27],
                 "level": "Mức độ Trầm cảm Nặng (Nghiêm trọng)",
-                "color": "#EF4444",
+                "color": "#b91c1c",
                 "advice": "Bạn đang trải qua khoảng thời gian vô cùng mệt mỏi và kiệt sức. Lúc này, điều quan trọng nhất là bạn hãy cho phép bản thân được nghỉ ngơi, đừng ôm đồm thêm áp lực. Hãy thở chậm lại, chia sẻ nỗi lòng với người bạn tin cậy hoặc cùng An Nhiên tháo gỡ từng nút thắt cảm xúc nhé."
             }
         ]
@@ -401,45 +401,6 @@ PSYCHOLOGICAL_FACILITIES = [
             "last_verified_at": "2026-11-27",
             "sources": [
                 {"label": "Trang chính thức của phòng khám", "url": "https://bacsicau.vn/"}
-            ],
-            "compliance_flag": "partial"
-        }
-    },
-    {
-        "id": "pk_tamly_minhtri",
-        "name": "Trung tâm Chăm sóc Sức khỏe tinh thần Minh Trí",
-        "category": "Trung tâm chăm sóc sức khỏe tinh thần",
-        "location": "bien_hoa",
-        "province": "Đồng Nai",
-        "city": "Biên Hòa",
-        "address": "Lô BN2-LK24, đường N1, Khu dân cư D2D, KP7, phường Thống Nhất, TP. Biên Hòa, Đồng Nai",
-        "phone": "0251 3685 676",
-        "hotline": None,
-        "email": "minhtricare@gmail.com",
-        "phone_label": "Điện thoại",
-        "website": "https://mentalhealthcare.vn/",
-        "timing": None,
-        "specialties": [
-            "Khám chuyên khoa tâm thần",
-            "Đánh giá tâm lý trẻ em",
-            "Tham vấn và trị liệu tâm lý",
-            "Trị liệu ngôn ngữ cho trẻ em"
-        ],
-        "advice": "Giờ làm việc chưa được xác nhận; vui lòng liên hệ trước khi đến.",
-        "badge": "Một phần đã đối chiếu",
-        "verification": {
-            "status": "partially_verified",
-            "address_verified": True,
-            "phone_verified": True,
-            "hotline_verified": False,
-            "email_verified": True,
-            "hours_verified": False,
-            "specialties_verified": True,
-            "website_verified": True,
-            "last_verified_at": "2026-11-27",
-            "sources": [
-                {"label": "Giới thiệu và thông tin liên hệ", "url": "https://mentalhealthcare.vn/gioi-thieu/"},
-                {"label": "Trang chính thức của Minh Trí", "url": "https://mentalhealthcare.vn/"}
             ],
             "compliance_flag": "partial"
         }

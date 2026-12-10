@@ -942,7 +942,7 @@ document.addEventListener("DOMContentLoaded", () => {
         subtitle: "Không gian lắng nghe thấu cảm & tư vấn tâm lý cá nhân hóa",
         bodyHtml: `
           <div style="display:flex; flex-direction:column; gap:14px;">
-            <div style="background:var(--primary-light); padding:12px 14px; border-radius:var(--radius-md); border-left:3px solid var(--primary);">
+            <div style="background:var(--primary-light); padding:12px 14px; border-radius:var(--radius-control);">
               <strong>🌿 3 Phong Cách Trò Chuyện Linh Hoạt:</strong>
               <ul style="margin-left:18px; margin-top:6px; font-size:0.88rem;">
                 <li><strong>🕊️ Lắng nghe & Đồng cảm:</strong> Phù hợp khi bạn cần sự an ủi, thấu hiểu và xoa dịu cảm xúc tức thì.</li>
@@ -976,8 +976,8 @@ document.addEventListener("DOMContentLoaded", () => {
         bodyHtml: `
           <div style="display:flex; flex-direction:column; gap:14px;">
             <p><strong>CBT (liệu pháp nhận thức hành vi)</strong> xem xét mối liên hệ giữa tình huống, suy nghĩ, cảm xúc và hành động. Cảm xúc không phải lỗi của bạn; công cụ tự học này không thay thế hỗ trợ chuyên môn.</p>
-            <div style="background:var(--primary-light); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border-color);">
-              <h4 style="color:var(--primary); margin-bottom:6px;">Tam Giác Nhận Thức CBT:</h4>
+            <div style="background:var(--primary-light); padding:14px; border-radius:var(--radius-control);">
+              <h3 style="color:var(--primary); margin-bottom:6px;">Tam Giác Nhận Thức CBT:</h3>
               <p style="font-size:0.88rem; line-height:1.6;">
                 <strong>Tình huống</strong> ↔ <strong>Suy nghĩ</strong> ↔ <strong>Cảm xúc và hành động</strong> có thể ảnh hưởng qua lại. Xem xét một góc nhìn khác đôi khi giúp ta chọn bước tiếp theo hữu ích hơn.
               </p>
@@ -1073,31 +1073,31 @@ document.addEventListener("DOMContentLoaded", () => {
         title: "Hướng Dẫn Chọn Cơ Sở Khám Tâm Lý",
         subtitle: "Những điều cần biết trước khi đặt lịch khám",
         bodyHtml: `
-          <div style="display:flex; flex-direction:column; gap:14px; font-size:0.9rem;">
-            <div style="background:var(--primary-light); padding:12px 16px; border-radius:var(--radius-md); border-left:4px solid var(--primary);">
+          <div style="display:flex; flex-direction:column; gap:14px; font-size:0.9375rem;">
+            <div style="background:var(--primary-light); padding:12px 16px; border-radius:var(--radius-control);">
               <strong>🔍 Bước 1 — Xác định nhu cầu:</strong>
-              <p style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
+              <p style="font-size:0.875rem; color:var(--text-muted); margin-top:6px;">
                 Nếu bạn chỉ cần <strong>tư vấn tâm lý</strong> (lo âu, căng thẳng, mối quan hệ), hãy chọn <strong>phòng khám tư nhân hoặc chuyên khoa tâm lý</strong>. Nếu có triệu chứng nghiêm trọng (mất ngủ kéo dài, hoang tưởng, trầm cảm nặng), hãy đến <strong>bệnh viện có chuyên khoa tâm thần</strong>.
               </p>
             </div>
-            <div style="background:var(--bg-page); padding:12px 16px; border-radius:var(--radius-md); border-left:4px solid #38BDF8;">
+            <div style="background:var(--bg-page); padding:12px 16px; border-radius:var(--radius-control);">
               <strong>📋 Bước 2 — Chuẩn bị trước khi đến:</strong>
-              <ul style="font-size:0.85rem; color:var(--text-muted); margin-top:6px; padding-left:16px; line-height:1.7;">
+              <ul style="font-size:0.875rem; color:var(--text-muted); margin-top:6px; padding-left:16px; line-height:1.7;">
                 <li>Ghi chú triệu chứng bạn gặp phải (thời điểm, tần suất, mức độ)</li>
                 <li>Mang theo giấy tờ tùy thân và thẻ BHYT (nếu có)</li>
                 <li>Chuẩn bị câu hỏi muốn hỏi bác sĩ trước</li>
                 <li>Nếu lo lắng, hãy nhờ người thân đi cùng</li>
               </ul>
             </div>
-            <div style="background:var(--primary-light); padding:12px 16px; border-radius:var(--radius-md); border-left:4px solid #10B981;">
+            <div style="background:var(--primary-light); padding:12px 16px; border-radius:var(--radius-control);">
               <strong>💬 Bước 3 — Trong buổi khám:</strong>
-              <p style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
+              <p style="font-size:0.875rem; color:var(--text-muted); margin-top:6px;">
                 Chia sẻ điều bạn thấy thoải mái. Bạn có thể hỏi cơ sở cách họ lưu hồ sơ và ai có thể tiếp cận thông tin trước khi trao đổi.
               </p>
             </div>
-            <div style="background:var(--bg-page); padding:12px 16px; border-radius:var(--radius-md); border-left:4px solid #F59E0B;">
+            <div style="background:var(--bg-page); padding:12px 16px; border-radius:var(--radius-control);">
               <strong>⚠️ Lưu ý quan trọng:</strong>
-              <p style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
+              <p style="font-size:0.875rem; color:var(--text-muted); margin-top:6px;">
                 Nếu có nguy hiểm tức thời, danh bạ này không thay thế cấp cứu. Hãy mở mục <strong>Hỗ trợ khẩn cấp</strong> trong ứng dụng hoặc đến khoa cấp cứu gần nhất.
               </p>
             </div>
@@ -1116,21 +1116,21 @@ document.addEventListener("DOMContentLoaded", () => {
         title: "Kỹ Thuật Neo Cảm Xúc 5-4-3-2-1",
         subtitle: "Cắt đứt cơn hoảng loạn và suy nghĩ miên man bằng 5 giác quan",
         bodyHtml: `
-          <div style="display:flex; flex-direction:column; gap:12px; font-size:0.9rem;">
+          <div style="display:flex; flex-direction:column; gap:12px; font-size:0.9375rem;">
             <p>Khi cảm xúc dâng trào hoặc tâm trí bị cuốn vào lo âu, hãy nhìn xung quanh và lần lượt thực hiện:</p>
-            <div style="background:var(--primary-light); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid var(--primary);">
+            <div style="background:var(--primary-light); padding:10px 14px; border-radius:var(--radius-control);">
               <strong>👀 5 ĐIỀU BẠN NHÌN THẤY:</strong> Một chiếc lá, vệt nắng, cây bút, bức tường...
             </div>
-            <div style="background:var(--bg-page); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid #38BDF8;">
+            <div style="background:var(--bg-page); padding:10px 14px; border-radius:var(--radius-control);">
               <strong>🖐️ 4 ĐIỀU BẠN CẢM NHẬN ĐƯỢC:</strong> Độ mịn của áo, sự vững chắc của mặt sàn dưới chân...
             </div>
-            <div style="background:var(--primary-light); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid #10B981;">
+            <div style="background:var(--primary-light); padding:10px 14px; border-radius:var(--radius-control);">
               <strong>👂 3 ÂM THANH BẠN NGHE THẤY:</strong> Tiếng quạt, tiếng xe ngoài phố, tiếng thở của chính bạn...
             </div>
-            <div style="background:var(--bg-page); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid #F59E0B;">
+            <div style="background:var(--bg-page); padding:10px 14px; border-radius:var(--radius-control);">
               <strong>👃 2 MÙI HƯƠNG BẠN NGỬI THẤY:</strong> Mùi cà phê, mùi không khí trong phòng...
             </div>
-            <div style="background:var(--primary-light); padding:10px 14px; border-radius:var(--radius-md); border-left:3px solid #6366F1;">
+            <div style="background:var(--primary-light); padding:10px 14px; border-radius:var(--radius-control);">
               <strong>👅 1 VỊ BẠN NẾM ĐƯỢC:</strong> Vị nước mát trong miệng, hay một ngụm trà ấm...
             </div>
           </div>
@@ -1521,8 +1521,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const totalMsgs = Array.isArray(sess.messages) ? sess.messages.length - 1 : 0;
         const dateStr = sess.updatedAt ? new Date(sess.updatedAt).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" }) : "";
         const badge = isCurrent 
-          ? `<span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; background: rgba(13, 148, 136, 0.2); color: #0D9488; font-weight: 600;">🟢 Đang mở</span>`
-          : `<span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; background: var(--border-color); color: var(--text-muted);">💬 Đã lưu</span>`;
+          ? `<span style="font-size: 0.8125rem; padding: 2px 8px; border-radius: 12px; background: var(--primary-light); color: var(--primary); font-weight: 600;">🟢 Đang mở</span>`
+          : `<span style="font-size: 0.8125rem; padding: 2px 8px; border-radius: 12px; background: var(--border-color); color: var(--text-muted);">💬 Đã lưu</span>`;
 
         return `
           <div class="session-card-item" style="padding: 12px 14px; border-radius: 12px; background: var(--bg-page); border: 1px solid var(--border-color); margin-bottom: 10px;">
@@ -1530,13 +1530,13 @@ document.addEventListener("DOMContentLoaded", () => {
               <strong style="font-size: 0.95rem; color: var(--text-dark); max-width: 65%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${sess.title || "Cuộc trò chuyện"}</strong>
               ${badge}
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 10px;">
               <span>🕒 ${dateStr}</span>
               <span>💬 ${totalMsgs} tin nhắn</span>
             </div>
             <div style="display: flex; gap: 8px; justify-content: flex-end;">
-              ${!isCurrent ? `<button class="btn-switch-session" data-id="${sess.id}" style="padding: 5px 12px; font-size: 0.8rem; border-radius: 6px; background: #0D9488; color: #fff; border: none; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; gap: 4px;">👁️ Mở lại</button>` : ''}
-              <button class="btn-delete-session" data-id="${sess.id}" style="padding: 5px 10px; font-size: 0.8rem; border-radius: 6px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #EF4444; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">🗑️ Xóa</button>
+              ${!isCurrent ? `<button class="btn-switch-session" data-id="${sess.id}" style="padding: 6px 12px; font-size: 0.8125rem; border-radius: 6px; background: var(--primary); color: #fff; border: none; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">👁️ Mở lại</button>` : ''}
+              <button class="btn-delete-session" data-id="${sess.id}" style="padding: 6px 10px; font-size: 0.8125rem; border-radius: 6px; background: var(--danger-light); border: 1px solid var(--danger-border); color: var(--danger); cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">🗑️ Xóa</button>
             </div>
           </div>
         `;
@@ -1545,8 +1545,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const modalBodyHtml = `
       <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
-        <span style="font-size: 0.85rem; color: var(--text-muted);">Cuộc hội thoại đã lưu (${sessions.length})</span>
-        <button id="btn-modal-new-chat" style="padding: 6px 14px; font-size: 0.82rem; border-radius: 8px; background: #0D9488; color: #fff; border: none; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">➕ Cuộc Trò Chuyện Mới</button>
+        <span style="font-size: 0.875rem; color: var(--text-muted);">Cuộc hội thoại đã lưu (${sessions.length})</span>
+        <button id="btn-modal-new-chat" style="padding: 6px 14px; font-size: 0.8125rem; border-radius: 8px; background: var(--primary); color: #fff; border: none; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">➕ Cuộc Trò Chuyện Mới</button>
       </div>
       <div style="max-height: 360px; overflow-y: auto; padding-right: 4px;">
         ${listHtml}
@@ -1789,13 +1789,13 @@ document.addEventListener("DOMContentLoaded", () => {
                   <div style="font-size:0.95rem; line-height:1.6;">
                     ${escapeHTML(dist.description)}
                   </div>
-                  <div style="background:#FFFBEB; border:1px solid #FDE68A; padding:14px; border-radius:var(--radius-md);">
-                    <strong style="color:#92400E;">🔍 Biểu hiện thường gặp trong cuộc sống:</strong>
-                    <p style="font-size:0.9rem; color:#78350F; margin-top:4px;">"${escapeHTML(dist.example)}"</p>
+                  <div style="background:var(--bg-page); padding:14px; border-radius:var(--radius-control);">
+                    <strong style="color:var(--warning);">🔍 Biểu hiện thường gặp trong cuộc sống:</strong>
+                    <p style="font-size:0.9375rem; color:var(--text-dark); margin-top:4px;">"${escapeHTML(dist.example)}"</p>
                   </div>
-                  <div style="background:var(--primary-light); border:1px solid rgba(13,148,136,0.3); padding:14px; border-radius:var(--radius-md);">
+                  <div style="background:var(--primary-light); padding:14px; border-radius:var(--radius-control);">
                     <strong style="color:var(--primary);">🌿 Cách tái cấu trúc nhận thức (Cognitive Reframing):</strong>
-                    <p style="font-size:0.9rem; color:#0F766E; margin-top:4px;">${escapeHTML(dist.reframing)}</p>
+                    <p style="font-size:0.9375rem; color:var(--text-dark); margin-top:4px;">${escapeHTML(dist.reframing)}</p>
                   </div>
                   ${renderReferences(dist.references)}
                   <div style="font-size:0.85rem; color:var(--text-muted);">
@@ -1819,10 +1819,10 @@ document.addEventListener("DOMContentLoaded", () => {
         artContainer.innerHTML = data.articles.map((a, idx) => `
           <article class="article-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <span style="background:var(--primary-light); color:var(--primary); font-size:0.8rem; font-weight:700; padding:4px 12px; border-radius:var(--radius-full);">${escapeHTML(a.category)}</span>
-              <span style="font-size:0.8rem; color:var(--text-muted);">${escapeHTML(a.readTime)}</span>
+              <span style="background:var(--primary-light); color:var(--primary); font-size:0.8125rem; font-weight:700; padding:4px 12px; border-radius:var(--radius-full);">${escapeHTML(a.category)}</span>
+              <span style="font-size:0.8125rem; color:var(--text-muted);">${escapeHTML(a.readTime)}</span>
             </div>
-            <h3 style="font-family:var(--font-heading); font-size:1.25rem; color:var(--indigo-dark); margin-bottom:12px;">${escapeHTML(a.title)}</h3>
+            <h4 style="color:var(--indigo-dark); margin-bottom:12px;">${escapeHTML(a.title)}</h4>
             <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:14px;">${escapeHTML(a.summary)}</p>
             <button type="button" class="btn-feature-guide article-open-btn" data-art-idx="${idx}" aria-haspopup="dialog">Đọc bài viết</button>
           </article>
@@ -2210,10 +2210,13 @@ document.addEventListener("DOMContentLoaded", () => {
     badge.textContent = totalScore;
     const maxValEl = document.getElementById("quiz-score-max-val");
     if (maxValEl) maxValEl.textContent = maxScore;
-    badge.style.color = item9Score > 0 && bracket.color === "#10B981" ? "#EA580C" : bracket.color;
+    const bracketColor = (bracket.range && bracket.range[0] === 0)
+      ? "var(--success)"
+      : (totalScore >= maxScore * 0.65 ? "var(--danger)" : "var(--warning)");
+    badge.style.color = item9Score > 0 ? "var(--danger)" : bracketColor;
 
     document.getElementById("quiz-level-text").textContent = item9Score > 0 ? "Cần hỗ trợ ngay" : bracket.level;
-    document.getElementById("quiz-level-text").style.color = item9Score > 0 ? "#EA580C" : bracket.color;
+    document.getElementById("quiz-level-text").style.color = item9Score > 0 ? "var(--danger)" : bracketColor;
 
     // Render Real Clinical Symptom Radar Chart
     try {
@@ -2223,16 +2226,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let adviceHtml = item9Score > 0
-      ? `<section role="alert" class="phq9-crisis-result"><h4>Câu trả lời này cần được quan tâm ngay</h4>${crisisSupportMarkup()}</section>`
+      ? `<section role="alert" class="phq9-crisis-result"><h3>Câu trả lời này cần được quan tâm ngay</h3>${crisisSupportMarkup()}</section>`
       : `
         <div style="margin-bottom: 10px;">
           <strong style="color:var(--primary); font-size:1.05rem;">Gợi ý tham khảo:</strong>
-          <p style="margin-top:6px; line-height:1.7; color:var(--text-color);">${escapeHTML(bracket.advice)}</p>
+          <p style="margin-top:6px; line-height:1.7; color:var(--text-dark);">${escapeHTML(bracket.advice)}</p>
         </div>
       `;
     if (item9Score === 0 && totalScore >= (maxScore * 0.65)) {
       adviceHtml += `
-        <div style="margin-top:12px; padding:10px 14px; background:rgba(0,0,0,0.02); border-left:3px solid var(--primary); border-radius:4px; font-size:0.84rem; color:var(--text-muted); line-height:1.6;">
+        <div style="margin-top:12px; padding:10px 14px; background:var(--primary-light); border-radius:8px; font-size:0.875rem; color:var(--text-dark); line-height:1.6;">
           Nếu bạn cần hỗ trợ trực tiếp, hãy nói với người lớn đáng tin cậy hoặc liên hệ một cơ sở y tế.
         </div>
       `;
@@ -2325,7 +2328,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }).join(" ");
       gridSvg += `<polygon points="${pts}" fill="none" stroke="rgba(148, 163, 184, 0.28)" stroke-width="1" />`;
       const topY = (cy - maxR * lvl + 3).toFixed(1);
-      gridSvg += `<text x="${cx + 4}" y="${topY}" font-size="8" fill="var(--text-muted)" opacity="0.6">${Math.round(lvl * 100)}</text>`;
+      gridSvg += `<text x="${cx + 4}" y="${topY}" font-size="10" fill="var(--text-muted)" opacity="0.75">${Math.round(lvl * 100)}</text>`;
     });
 
     let spokesSvg = "";
@@ -2338,7 +2341,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const xLabel = (cx + (maxR + 26) * Math.cos(angle)).toFixed(1);
       const yLabel = (cy + (maxR + 26) * Math.sin(angle) + 4).toFixed(1);
-      labelsSvg += `<text x="${xLabel}" y="${yLabel}" text-anchor="middle" font-size="10" fill="var(--text-color)" font-weight="600">${dim.emoji} ${dim.label}</text>`;
+      labelsSvg += `<text x="${xLabel}" y="${yLabel}" text-anchor="middle" font-size="11.5" fill="var(--text-dark)" font-weight="600">${dim.emoji} ${dim.label}</text>`;
     });
 
     const dataPoints = dimensions.map((dim, i) => {
@@ -2369,9 +2372,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (chipsContainer) {
       chipsContainer.innerHTML = dimensions.map(d => {
-        let badgeColor = "#10B981";
-        if (d.val >= 66) badgeColor = "#EF4444";
-        else if (d.val >= 33) badgeColor = "#F59E0B";
+        let badgeColor = "var(--success)";
+        if (d.val >= 66) badgeColor = "var(--danger)";
+        else if (d.val >= 33) badgeColor = "var(--warning)";
 
         return `
           <div class="quiz-dim-chip">

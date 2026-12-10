@@ -7,9 +7,9 @@
   --legal-bg: #F5F5F7;
   --legal-surface: #FFFFFF;
   --legal-text: #1D1D1F;
-  --legal-muted: #68686E;
+  --legal-muted: #4b5563;
   --legal-accent: #047857;
-  --legal-accent-hover: #046C50;
+  --legal-accent-hover: #065f46;
   --legal-accent-soft: rgba(16, 185, 129, 0.1);
   --legal-border: rgba(0, 0, 0, 0.08);
   --legal-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
@@ -40,7 +40,7 @@ body {
     radial-gradient(ellipse at 50% -20%, rgba(5, 150, 105, 0.06), transparent 58%),
     var(--legal-bg);
   color: var(--legal-text);
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -110,9 +110,9 @@ a:hover {
   display: block;
   margin-top: 3px;
   color: var(--legal-muted);
-  font-size: 0.58rem;
-  font-weight: 650;
-  letter-spacing: 0.12em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 .legal-status {
@@ -120,9 +120,9 @@ a:hover {
   align-items: center;
   gap: 8px;
   color: var(--legal-muted);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
 }
 
 .legal-status span {
@@ -138,9 +138,9 @@ a:hover {
   --legal-bg: #F5F5F7;
   --legal-surface: #FFFFFF;
   --legal-text: #1D1D1F;
-  --legal-muted: #68686E;
-  --legal-accent: #059669;
-  --legal-accent-hover: #047857;
+  --legal-muted: #4b5563;
+  --legal-accent: #047857;
+  --legal-accent-hover: #065f46;
   --legal-accent-soft: rgba(16, 185, 129, 0.1);
   --legal-border: rgba(0, 0, 0, 0.08);
   --legal-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
@@ -180,9 +180,9 @@ html[data-theme="dark"] {
   gap: 10px;
   margin: 0 0 14px;
   color: var(--legal-accent);
-  font-size: 0.68rem;
-  font-weight: 750;
-  letter-spacing: 0.14em;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .legal-kicker span,
@@ -196,7 +196,7 @@ html[data-theme="dark"] {
   border-radius: 7px;
   background: color-mix(in srgb, var(--legal-accent) 8%, var(--legal-surface));
   color: var(--legal-accent);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
 }
 
@@ -225,17 +225,15 @@ html[data-theme="dark"] {
   gap: 12px;
   margin: 0 0 20px;
   padding: 14px 16px;
-  border: 1px solid rgba(180, 119, 35, 0.3);
-  border-left: 3px solid #B47723;
-  border-radius: 11px;
-  background: rgba(245, 158, 11, 0.08);
+  border: 0;
+  border-radius: 10px;
+  background: rgba(180, 83, 9, 0.08);
   color: #76521F;
 }
 
 html[data-theme="dark"] .legal-alert {
-  border-color: #785B2F;
-  border-left-color: #E8B75D;
-  background: rgba(245, 158, 11, 0.1);
+  border: 0;
+  background: rgba(245, 158, 11, 0.12);
   color: #E8D2A8;
 }
 
@@ -244,14 +242,14 @@ html[data-theme="dark"] .legal-alert {
 }
 
 .legal-alert-icon {
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
   display: grid;
   place-items: center;
   border: 1px solid currentColor;
   border-radius: 50%;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 800;
 }
 
@@ -328,9 +326,9 @@ html[data-theme="dark"] .legal-alert {
 
 .legal-footer span {
   color: var(--legal-muted);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.06em;
 }
 
 .legal-footer a {
@@ -340,7 +338,7 @@ html[data-theme="dark"] .legal-alert {
 .legal-disclaimer {
   margin: 14px 0 0;
   color: var(--legal-muted);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
 }
 
 @media (max-width: 520px) {
@@ -350,8 +348,8 @@ html[data-theme="dark"] .legal-alert {
   }
 
   .legal-status {
-    font-size: 0.55rem;
-    letter-spacing: 0.08em;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
   }
 
   .legal-shell {

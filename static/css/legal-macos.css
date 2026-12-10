@@ -3,9 +3,9 @@
   --legal-bg: #eff1ee;
   --legal-surface: #fff;
   --legal-text: #202722;
-  --legal-muted: #66716a;
-  --legal-accent: #47795a;
-  --legal-accent-hover: #356448;
+  --legal-muted: #4b5563;
+  --legal-accent: #047857;
+  --legal-accent-hover: #065f46;
   --legal-accent-soft: #e8f0e8;
   --legal-border: rgba(37, 49, 40, 0.12);
   --legal-shadow: 0 1px 2px rgba(22, 34, 25, 0.06), 0 8px 24px rgba(22, 34, 25, 0.035);
@@ -55,10 +55,9 @@ body.legal-page {
 .legal-shell h1 span { color: var(--legal-accent); }
 .legal-lead { color: var(--legal-muted); }
 .legal-alert {
-  border: 1px solid var(--legal-border);
-  border-left: 3px solid #b47b2c;
+  border: 0;
   border-radius: 9px;
-  background: var(--legal-surface);
+  background: rgba(180, 83, 9, 0.08);
   box-shadow: none;
 }
 .legal-alert-icon { box-shadow: none; }

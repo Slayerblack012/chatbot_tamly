@@ -173,15 +173,15 @@ def test_facilities_endpoint():
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "success"
-    assert data["count"] == 6
-    assert len(data["data"]) == 6
+    assert data["count"] == 5
+    assert len(data["data"]) == 5
 
     # Filter by bien_hoa location
     res_bh = client.get("/api/facilities?location=bien_hoa")
     assert res_bh.status_code == 200
     data_bh = res_bh.json()
     assert data_bh["status"] == "success"
-    assert data_bh["count"] == 6
+    assert data_bh["count"] == 5
     for item in data_bh["data"]:
         assert item["location"] == "bien_hoa"
         verification = item["verification"]
@@ -193,10 +193,6 @@ def test_facilities_endpoint():
             assert item["phone"] is not None
         else:
             assert item["phone"] is None
-
-    minh_tri = next(item for item in data_bh["data"] if item["id"] == "pk_tamly_minhtri")
-    assert minh_tri["phone"] == "0251 3685 676"
-    assert minh_tri["email"] == "minhtricare@gmail.com"
 
     central_hospital = next(item for item in data_bh["data"] if item["id"] == "bv_tamthan_tw2")
     assert central_hospital["address"].startswith("Số 1310")

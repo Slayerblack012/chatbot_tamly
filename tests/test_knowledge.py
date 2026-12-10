@@ -75,7 +75,6 @@ def test_psychological_facilities_structure():
         "bvdsk_dongnai_thankinh",
         "bv_nhidong_dongnai_tamly",
         "pk_bs_nguyen_van_cau",
-        "pk_tamly_minhtri",
         "vien_phapy_tamthan_bienhoa",
     }
     assert {facility["id"] for facility in PSYCHOLOGICAL_FACILITIES} == expected_ids
@@ -114,11 +113,6 @@ def test_psychological_facilities_structure():
     assert central_hospital["phone"] == "0251 3822 965"
     assert central_hospital["timing"] is None
     assert central_hospital["reported_timing"] == "Khám ngoại trú theo lịch bác sĩ, thứ Hai - thứ Sáu"
-
-    minh_tri = next(f for f in PSYCHOLOGICAL_FACILITIES if f["id"] == "pk_tamly_minhtri")
-    assert minh_tri["phone"] == "0251 3685 676"
-    assert minh_tri["address"].startswith("Lô BN2-LK24")
-
 
 def test_audio_assets_are_blocked_until_license_evidence_exists():
     from core.knowledge_base import AUDIO_TRACKS, BREATHING_REFERENCES

@@ -21,14 +21,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="/static/css/style.css?v=2.8.7">
-  <link rel="stylesheet" href="/static/css/refined-ui.css?v=2.0.6">
-  <link rel="stylesheet" href="/static/css/macos-ui.css?v=3.1.6">
+  <link rel="stylesheet" href="/static/css/style.css?v=2.8.11">
+  <link rel="stylesheet" href="/static/css/refined-ui.css?v=2.0.9">
+  <link rel="stylesheet" href="/static/css/macos-ui.css?v=3.1.10">
   
   <!-- Local Self-hosted Markdown & XSS Sanitizer (Hoạt động 100% Offline) -->
   <script defer src="/static/js/vendor/marked.min.js?v=2.6.0"></script>
   <script defer src="/static/js/vendor/purify.min.js?v=2.6.0"></script>
-  <script defer src="/static/js/app.js?v=3.0.6"></script>
+  <script defer src="/static/js/app.js?v=3.0.7"></script>
 </head>
 <body>
   <a class="skip-link" href="#tab-chat">Bỏ qua và đến trò chuyện</a>
@@ -82,7 +82,7 @@
     <div id="crisis-alert-banner" class="crisis-banner" style="display: none;" role="alert" aria-live="assertive">
       <div class="crisis-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v9"/><circle cx="12" cy="17.5" r=".8"/></svg></div>
       <div class="crisis-content">
-        <h4 class="crisis-title">Bạn Đang Cần Người Ở Cạnh Hỗ Trợ Khẩn Cấp?</h4>
+        <h2 class="crisis-title">Bạn Đang Cần Người Ở Cạnh Hỗ Trợ Khẩn Cấp?</h2>
         <p class="crisis-text">
           Ứng dụng không xử lý cấp cứu. Nếu bạn hoặc ai đó đang gặp nguy hiểm, hãy tìm hỗ trợ trực tiếp qua các kênh dưới đây:
         </p>
@@ -112,13 +112,13 @@
         <aside class="chat-sidebar" id="chat-sidebar">
           
           <div class="sidebar-header-mobile">
-            <h3>Cảm xúc của bạn</h3>
-            <button class="btn-close-drawer" id="btn-close-sidebar">✕</button>
+            <h2>Cảm xúc của bạn</h2>
+            <button class="btn-close-drawer" id="btn-close-sidebar" aria-label="Đóng bảng tùy chọn">✕</button>
           </div>
 
           <!-- Mode Selector -->
           <div>
-            <div class="sidebar-section-title">Cách trò chuyện</div>
+            <h3 class="sidebar-section-title">Cách trò chuyện</h3>
             <div class="mode-selector-list">
               <button type="button" class="mode-item active" data-mode="empathy" aria-pressed="true">
                 <span class="mode-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 10h8M8 13h5"/></svg></span>
@@ -146,7 +146,7 @@
 
           <!-- Mood Selector -->
           <div>
-            <div class="sidebar-section-title">Cảm xúc lúc này</div>
+            <h3 class="sidebar-section-title">Cảm xúc lúc này</h3>
             <div class="mood-grid">
               <button class="mood-btn active" data-mood="🌸 Bình yên" title="Bình yên" aria-label="Cảm xúc: Bình yên" aria-pressed="true">🌸</button>
               <button class="mood-btn" data-mood="😊 Vui vẻ" title="Vui vẻ" aria-label="Cảm xúc: Vui vẻ" aria-pressed="false">😊</button>
@@ -170,7 +170,7 @@
           <!-- Session Actions -->
           <div class="sidebar-actions-box">
             <section class="accessibility-options" aria-labelledby="accessibility-title">
-              <h4 class="sidebar-section-title" id="accessibility-title">Trợ năng</h4>
+              <h3 class="sidebar-section-title" id="accessibility-title">Trợ năng</h3>
               <label for="text-size-select">Cỡ chữ</label>
               <select id="text-size-select" class="a11y-select" aria-label="Cỡ chữ giao diện">
                 <option value="normal">Bình thường</option>
@@ -184,14 +184,14 @@
             </section>
 
             <section class="sidebar-action-group" aria-labelledby="conversation-tools-title">
-              <h4 class="sidebar-action-group-title" id="conversation-tools-title">Công cụ trò chuyện</h4>
+              <h3 class="sidebar-action-group-title" id="conversation-tools-title">Công cụ trò chuyện</h3>
               <button type="button" class="sidebar-action-btn" id="btn-summarize"><span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 4.5h8l3 3v12h-11z"/><path d="M14.5 4.5v3h3M9 11h6M9 14h6M9 17h4"/></svg></span><span>Đúc kết cuộc trò chuyện</span></button>
               <button type="button" class="sidebar-action-btn" id="btn-export-chat"><span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2M5.8 5.8 4 4"/></svg></span><span>Lịch sử trò chuyện</span></button>
               <button type="button" class="sidebar-action-btn sidebar-action-btn--new" id="btn-clear-chat"><span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14v11H10l-5 3z"/><path d="M12 8.5v5M9.5 11h5"/></svg></span><span>Cuộc trò chuyện mới</span></button>
             </section>
 
             <section class="sidebar-action-group" aria-labelledby="privacy-tools-title">
-              <h4 class="sidebar-action-group-title" id="privacy-tools-title">Quyền riêng tư</h4>
+              <h3 class="sidebar-action-group-title" id="privacy-tools-title">Quyền riêng tư</h3>
               <button type="button" class="sidebar-action-btn" id="btn-privacy-info"><span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-2.8 7.4-7 9-4.2-1.6-7-4.7-7-9V6z"/><path d="m9.2 11.8 1.8 1.8 3.8-4"/></svg></span><span>Quyền riêng tư và dữ liệu</span></button>
               <button type="button" class="sidebar-action-btn sidebar-action-btn--danger" id="btn-hard-delete-history">
                 <span class="sidebar-action-heading"><span class="sidebar-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9 7V4.5h6V7m-8 0 .8 13h8.4L17 7M10 10.5v6m4-6v6"/></svg></span><span class="sidebar-action-label">Xóa toàn bộ lịch sử</span></span>
@@ -207,7 +207,7 @@
           
           <div class="chat-header">
             <div class="chat-header-info">
-            <h3 id="chat-greeting-title">Chào bạn</h3>
+              <h2 id="chat-greeting-title">Chào bạn</h2>
               <p>Chia sẻ chân thành; xem rõ cách dữ liệu được xử lý trong Quyền riêng tư</p>
             </div>
             <!-- Guide Button on Chat -->
@@ -273,8 +273,8 @@
 
       <!-- 8 CBT Cognitive Distortions Section -->
       <div class="edu-section-heading">
-        <h3 style="font-family:var(--font-heading); font-size:1.3rem;">8 bẫy suy nghĩ thường gặp</h3>
-        <span style="font-size:0.8rem; color:var(--primary); font-weight:600;">Nhấn vào thẻ để xem phân tích chi tiết</span>
+        <h3>8 bẫy suy nghĩ thường gặp</h3>
+        <span style="font-size:0.8125rem; color:var(--primary); font-weight:600;">Nhấn vào thẻ để xem phân tích chi tiết</span>
       </div>
       <div class="distortion-grid" id="distortion-grid">
         <!-- B5: Skeleton Loading State -->
@@ -299,7 +299,7 @@
       </div>
 
       <!-- Articles Section -->
-      <h3 style="font-family:var(--font-heading); margin-bottom:16px; font-size:1.3rem;">Góc nhìn tâm lý ứng dụng</h3>
+      <h3 style="margin-bottom:16px;">Góc nhìn tâm lý ứng dụng</h3>
       <div id="articles-container" style="display:flex; flex-direction:column; gap:20px;">
         <div class="skeleton-card" style="background:var(--card-bg); padding:24px; border-radius:var(--radius-lg); border:1px solid var(--border-color);">
           <div class="skeleton-shimmer skeleton-badge" style="width:120px;"></div>
@@ -325,11 +325,13 @@
 
         <div id="quiz-intro-view">
           <div style="text-align:center; margin-bottom:24px;">
-            <div class="quiz-intro-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M18 18h12M18 25h12M18 32h7"/><path d="m17 7 2-3h10l2 3"/></svg></div>
-            <h2 style="font-family:var(--font-heading); color:var(--indigo-dark); font-size:1.5rem;" id="quiz-intro-title">
-              Tự Đánh Giá Mức Độ Căng Thẳng & Lo Âu
-            </h2>
-            <p style="color:var(--text-muted); font-size:0.92rem; margin-top:8px;" id="quiz-intro-subtitle">
+            <div class="quiz-intro-heading-row">
+              <span class="quiz-intro-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M18 18h12M18 25h12M18 32h7"/><path d="m17 7 2-3h10l2 3"/></svg></span>
+              <h2 style="color:var(--indigo-dark);" id="quiz-intro-title">
+                Tự Đánh Giá Mức Độ Căng Thẳng & Lo Âu
+              </h2>
+            </div>
+            <p style="color:var(--text-muted); font-size:0.9375rem; margin-top:8px;" id="quiz-intro-subtitle">
               Bảng tự phản tư chuẩn hóa giúp bạn nhìn nhận rõ mức độ áp lực bạn đang trải qua trong 2 tuần gần nhất.
             </p>
             <div style="margin-top: 14px;">
@@ -357,7 +359,7 @@
           </div>
 
           <div class="quiz-question-box">
-            <h3 class="quiz-question-title" id="quiz-question-text" aria-live="polite" tabindex="-1">Đang tải câu hỏi...</h3>
+            <h2 class="quiz-question-title" id="quiz-question-text" aria-live="polite" tabindex="-1">Đang tải câu hỏi...</h2>
             <div class="quiz-options" id="quiz-options-list">
               <!-- Rendered by JS -->
             </div>
@@ -370,7 +372,7 @@
         <!-- Quiz Result View -->
         <div id="quiz-result-view" style="display: none;">
           <div class="quiz-result-header" style="margin-bottom: 16px;">
-            <h3 id="quiz-result-title" tabindex="-1" style="font-family:var(--font-heading); font-size:1.3rem; margin-bottom:4px;">Kết quả tự đánh giá</h3>
+            <h2 id="quiz-result-title" tabindex="-1" style="margin-bottom:4px;">Kết quả tự đánh giá</h2>
             <p style="color:var(--text-muted); font-size:0.88rem;">Tổng hợp câu trả lời của bạn trong khoảng thời gian được hỏi</p>
           </div>
 
@@ -401,7 +403,7 @@
             <!-- Right Card: Real Clinical Symptom Radar Chart -->
             <div class="quiz-radar-card">
               <div style="margin-bottom:8px; text-align:center;">
-                <h4 style="font-family:var(--font-heading); font-size:1.1rem; margin:0;">Minh họa câu trả lời</h4></div>
+                <h3 style="margin:0;">Minh họa câu trả lời</h3></div>
               
               <div class="quiz-radar-svg-wrapper" id="quiz-radar-svg-wrapper">
                 <!-- Generated dynamically from real quiz answers by app.js -->
@@ -427,7 +429,7 @@
         <!-- Breathing Exercise Card -->
         <div class="studio-card">
           <div class="studio-card-header">
-            <h3 style="font-family:var(--font-heading); font-size:1.25rem;">Thở chậm và tĩnh tâm</h3>
+            <h2>Thở chậm và tĩnh tâm</h2>
             <button class="btn-feature-guide" id="btn-guide-studio">Hướng dẫn bài thở</button>
           </div>
           <p class="studio-description">
@@ -490,14 +492,14 @@
 
         <div class="studio-card ambient-sounds-card" id="ambient-sounds-card" hidden>
           <div class="studio-card-header">
-            <h3 style="font-family:var(--font-heading); font-size:1.25rem;">Âm thanh thư giãn</h3>
+            <h2>Âm thanh thư giãn</h2>
           </div>
           <p class="studio-description">Chọn âm thanh nền đã được xác minh nguồn và giấy phép.</p>
           <div class="sound-list">
             <div class="sound-item" id="sound-item-rain" hidden>
               <div>
                 <strong>🌧️ Tiếng Mưa Rơi Êm Dịu</strong>
-                <div style="font-size:0.75rem; color:var(--text-muted);">Âm thanh êm dịu giúp dễ ngủ</div>
+                <div style="font-size:0.8125rem; color:var(--text-muted);">Âm thanh êm dịu giúp dễ ngủ</div>
                 <small id="audio-attribution-rain" hidden></small>
               </div>
               <audio id="audio-rain" preload="none" style="height:32px; max-width:160px;" hidden></audio>
@@ -506,7 +508,7 @@
             <div class="sound-item" id="sound-item-forest_birds" hidden>
               <div>
                 <strong>🌲 Tiếng Suối Rừng & Chim Hót</strong>
-                <div style="font-size:0.75rem; color:var(--text-muted);">Thanh lọc tâm trí và giảm áp lực</div>
+                <div style="font-size:0.8125rem; color:var(--text-muted);">Thanh lọc tâm trí và giảm áp lực</div>
                 <small id="audio-attribution-forest_birds" hidden></small>
               </div>
               <audio id="audio-forest_birds" preload="none" style="height:32px; max-width:160px;" hidden></audio>
@@ -515,7 +517,7 @@
             <div class="sound-item" id="sound-item-ocean_waves" hidden>
               <div>
                 <strong>🌊 Tiếng Sóng Biển Rì Rào</strong>
-                <div style="font-size:0.75rem; color:var(--text-muted);">Giai điệu vỗ về từng hơi thở</div>
+                <div style="font-size:0.8125rem; color:var(--text-muted);">Giai điệu vỗ về từng hơi thở</div>
                 <small id="audio-attribution-ocean_waves" hidden></small>
               </div>
               <audio id="audio-ocean_waves" preload="none" style="height:32px; max-width:160px;" hidden></audio>
@@ -525,7 +527,7 @@
 
         <div class="studio-card grounding-studio-card">
           <div class="studio-card-header">
-          <h3 style="font-family:var(--font-heading); font-size:1.25rem;">Neo cảm xúc 5-4-3-2-1</h3>
+          <h2>Neo cảm xúc 5-4-3-2-1</h2>
             <span class="grounding-tag">Thực hành tại chỗ</span>
           </div>
           <p class="studio-description">Dùng 5 giác quan để đưa sự chú ý trở lại hiện tại, từng bước một:</p>
@@ -563,7 +565,7 @@
 
       <div class="facilities-header-row">
         <div class="facilities-header-copy">
-          <h3 style="font-family:var(--font-heading); font-size:1.25rem; margin:0 0 4px 0;">Danh sách cơ sở tại Đồng Nai</h3>
+          <h3 style="margin:0 0 4px 0;">Danh sách cơ sở tại Đồng Nai</h3>
           <p style="color:var(--text-muted); font-size:0.88rem; margin:0;">
             Chọn nhóm dịch vụ để lọc danh sách cơ sở phù hợp.
           </p>
@@ -630,7 +632,7 @@
         <div class="modal-header-left">
           <div class="modal-icon" id="modal-icon">🌿</div>
           <div>
-            <h3 class="modal-title" id="modal-title">Tiêu Đề</h3>
+            <h2 class="modal-title" id="modal-title">Tiêu Đề</h2>
             <div class="modal-subtitle" id="modal-subtitle">Phụ đề</div>
           </div>
         </div>
