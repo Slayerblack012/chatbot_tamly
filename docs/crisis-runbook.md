@@ -9,7 +9,7 @@ The client shows an urgent support dialog for configured Vietnamese/English phra
 - Check `GET /api/health` and the deployment's external uptime monitor.
 - Run `pytest` after changes to `core/crisis.py`, `server.py`, or the client crisis flow.
 - Periodically have a trained Vietnamese-speaking reviewer test direct and indirect examples, negations, misspellings, and ordinary non-crisis chat. Do not use real user transcripts in test fixtures.
-- Confirm 111, 115, and the Ngày Mai contact details with their official operators before each production release. The application cannot verify telephone availability itself.
+- Confirm 111, PSFA (190636446), the mental-health counseling line (0784604598), and the Ngày Mai contact details with their official operators before each production release. The application cannot verify telephone availability itself.
 - Confirm the crisis response renders the phone links and direct safety questions on narrow mobile screens and with keyboard/screen-reader navigation.
 
 ## Incident response

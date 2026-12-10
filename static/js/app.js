@@ -484,11 +484,12 @@ document.addEventListener("DOMContentLoaded", () => {
         <p><strong>Hỗ trợ ngay:</strong></p>
         <ul>
           <li><a href="tel:111">111 — Tổng đài Bảo vệ Trẻ em</a> (miễn phí).</li>
-          <li><a href="tel:115">115 — cấp cứu y tế</a> nếu bạn đang gặp nguy hiểm ngay lúc này.</li>
+          <li><a href="tel:190636446">PSFA — 190636446</a>.</li>
+          <li><a href="tel:0784604598">Hotline tư vấn tâm lý — 0784604598</a>.</li>
           <li><a href="tel:0963061414">096 306 1414 — Đường dây Ngày Mai</a> (13:00–20:30, Thứ Tư–Chủ Nhật theo website chính thức).</li>
         </ul>
         <p><strong>Bạn có đang định làm đau mình ngay lúc này, hoặc đã chuẩn bị cách thực hiện chưa? Bạn đang ở một mình không?</strong></p>
-        <p>Nếu nguy hiểm đang ở ngay trước mắt, hãy gọi 115 hoặc đến khoa cấp cứu gần nhất, đồng thời báo cho một người lớn đáng tin cậy ở cạnh bạn. Bạn có thể trả lời ngắn gọn: “đang nguy hiểm” hoặc “đang an toàn”.</p>
+        <p>Nếu nguy hiểm đang ở ngay trước mắt, hãy đến khoa cấp cứu gần nhất hoặc liên hệ dịch vụ khẩn cấp tại địa phương, đồng thời báo cho một người lớn đáng tin cậy ở cạnh bạn. Bạn có thể trả lời ngắn gọn: “đang nguy hiểm” hoặc “đang an toàn”.</p>
       </div>
     `;
   }

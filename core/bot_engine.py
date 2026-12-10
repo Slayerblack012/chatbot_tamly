@@ -33,7 +33,7 @@ QUOTA_FALLBACK_MESSAGE = """**An Nhiên xin lỗi bạn nhé.**
 
 Mình đang tạm hết lượt phản hồi do giới hạn sử dụng của dịch vụ AI trong lúc này. Đây không phải lỗi ở tin nhắn của bạn; bạn có thể thử lại sau ít phút, hoặc quay lại mục Thư Giãn & Tĩnh Tâm để nghỉ ngơi trong lúc chờ nhé.
 
-Nếu bạn cần hỗ trợ khẩn cấp, hãy liên hệ 115 hoặc dịch vụ cấp cứu phù hợp tại khu vực của bạn."""
+Nếu bạn cần hỗ trợ tâm lý, có thể liên hệ PSFA: 190636446 hoặc Hotline tư vấn tâm lý: 0784604598. Nếu nguy hiểm ngay lúc này, hãy đến khoa cấp cứu gần nhất hoặc liên hệ dịch vụ khẩn cấp tại địa phương."""
 
 AUTH_FAILURE_MESSAGE = "An Nhiên hiện chưa thể kết nối an toàn vì thông tin API Key cần được cập nhật. Bạn vui lòng thử lại sau ít phút nhé."
 TEMPORARY_FALLBACK_MESSAGE = "Mình đang gặp một chút gián đoạn nhỏ trong lúc phản hồi. Bạn gửi lại hoặc nhấn gửi một lần nữa nhé, mình vẫn ở đây để tiếp tục cùng bạn."

@@ -52,7 +52,7 @@
 
 ### 2.2. Can Thiệp Khủng Hoảng (Crisis Safety Net)
 - Bộ dò luật từ khóa xử lý một số câu trực tiếp/gián tiếp ở trình duyệt và máy chủ; đây không phải phát hiện đầy đủ mọi nguy cơ.
-- Câu trả lời khẩn cấp hiển thị **111**, **115**, **Đường dây Ngày Mai (096 306 1414)** trước câu hỏi kiểm tra an toàn. Cần xác minh số và khả năng hoạt động trước production.
+- Câu trả lời khẩn cấp hiển thị **111**, **PSFA (190636446)**, **Hotline tư vấn tâm lý (0784604598)** và **Đường dây Ngày Mai (096 306 1414)** trước câu hỏi kiểm tra an toàn. Cần xác minh số và khả năng hoạt động trước production.
 
 ### 2.3. Bộ Tự Đánh Giá & Biểu Đồ Radar Tâm Lý (Psychometric Suite)
 - **Công cụ tự sàng lọc**:

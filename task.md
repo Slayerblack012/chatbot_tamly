@@ -50,7 +50,7 @@ Ví dụ trigger phrases:
 ──────────────────────────────────────────────────────────────
 Yêu cầu: Khi phát hiện nguy cơ:
 
-- Đưa số điện thoại 111 / 115 / Đường dây Ngày Mai lên ĐẦU câu trả lời
+- Đưa số điện thoại 111 / PSFA (190636446) / Hotline tư vấn tâm lý (0784604598) / Đường dây Ngày Mai lên ĐẦU câu trả lời
 - Hỏi THẲNG về sự an toàn của học sinh (direct safety check)
 - Không vòng vo, không đưa lời khuyên chung chung
   Output: Template response ưu tiên hotline + câu hỏi an toàn.

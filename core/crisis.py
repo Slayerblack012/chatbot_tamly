@@ -139,11 +139,11 @@ CRISIS_PATTERNS = (
     r"\bsuicid",
 )
 
-CRISIS_RESPONSE = """**Hỗ trợ ngay:** gọi **111** để được hỗ trợ bảo vệ trẻ em; gọi **115** nếu bạn đang gặp nguy hiểm hoặc cần cấp cứu. Bạn cũng có thể liên hệ **Đường dây Ngày Mai: 096 306 1414**.
+CRISIS_RESPONSE = """**Hỗ trợ ngay:** gọi **111** để được hỗ trợ bảo vệ trẻ em; liên hệ **PSFA: 190636446** hoặc **Hotline tư vấn tâm lý: 0784604598**. Bạn cũng có thể liên hệ **Đường dây Ngày Mai: 096 306 1414**.
 
 **Bạn có đang định làm đau mình ngay lúc này, hoặc đã chuẩn bị cách thực hiện chưa? Bạn đang ở một mình không?**
 
-Nếu nguy hiểm đang ở ngay trước mắt, hãy gọi 115 hoặc đến khoa cấp cứu gần nhất, và báo ngay cho một người lớn đáng tin cậy ở cạnh bạn. Bạn có thể trả lời ngắn gọn: “đang nguy hiểm” hoặc “đang an toàn”. Mình sẽ tiếp tục ở đây cùng bạn."""
+Nếu nguy hiểm đang ở ngay trước mắt, hãy đến khoa cấp cứu gần nhất hoặc liên hệ dịch vụ khẩn cấp tại địa phương, đồng thời báo ngay cho một người lớn đáng tin cậy ở cạnh bạn. Bạn có thể trả lời ngắn gọn: “đang nguy hiểm” hoặc “đang an toàn”. Mình sẽ tiếp tục ở đây cùng bạn."""
 
 
 def normalize_crisis_text(text: str) -> str:

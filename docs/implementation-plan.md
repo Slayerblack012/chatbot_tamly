@@ -69,7 +69,7 @@ No PHI is needed in a database. Crisis state is computed locally for immediate U
 ## 3. Implemented behavior and examples
 
 - Indirect examples such as “ngủ không dậy nữa”, “mọi người nhẹ nhõm khi không có mình”, “không muốn tồn tại nữa”, and “mọi chuyện sẽ ổn khi mình không ở đây” open the crisis dialog. The server independently returns the safety template without calling the model.
-- The first response content lists 111, 115, and Ngày Mai, then asks directly whether the student is in immediate danger, has prepared to self-harm, or is alone.
+- The first response content lists 111, PSFA (190636446), the mental-health counseling line (0784604598), and Ngày Mai, then asks directly whether the student is in immediate danger, has prepared to self-harm, or is alone.
 - PHQ-9 item 9 > 0 overrides a low total-score label with “Cần hỗ trợ ngay”, shows the same crisis support, and does not display “không có biểu hiện trầm cảm”.
 - PHQ-9 includes an explicit screening disclaimer and cites the original instrument plus a Vietnam study. The app's current Vietnamese wording is disclosed as an unvalidated adaptation, not represented as a validated translation.
 - Facility contacts, hours, addresses, and specialties are published only when their individual fields are verified against the facility's own website. The Central Psychiatric Hospital No. 2 record remains unverified; several other records still need direct confirmation of missing fields and schedules.

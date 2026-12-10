@@ -30,9 +30,11 @@ def test_crisis_detection_is_under_500ms():
 def test_crisis_template_leads_with_hotlines_and_direct_safety_check():
     hotline_position = min(
         CRISIS_RESPONSE.index("111"),
-        CRISIS_RESPONSE.index("115"),
+        CRISIS_RESPONSE.index("PSFA: 190636446"),
+        CRISIS_RESPONSE.index("Hotline tư vấn tâm lý: 0784604598"),
         CRISIS_RESPONSE.index("096 306 1414"),
     )
     question_position = CRISIS_RESPONSE.index("Bạn có đang định làm đau mình ngay lúc này")
     assert hotline_position < question_position
     assert "Bạn đang ở một mình không?" in CRISIS_RESPONSE
+    assert "115" not in CRISIS_RESPONSE
