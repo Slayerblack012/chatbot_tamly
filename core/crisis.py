@@ -139,7 +139,7 @@ CRISIS_PATTERNS = (
     r"\bsuicid",
 )
 
-CRISIS_RESPONSE = """**Hỗ trợ ngay:** gọi **111** để được hỗ trợ bảo vệ trẻ em; liên hệ **PSFA: 190636446** hoặc **Hotline tư vấn tâm lý: 0784604598**. Bạn cũng có thể liên hệ **Đường dây Ngày Mai: 096 306 1414**.
+CRISIS_RESPONSE = """**Hỗ trợ ngay:** gọi **111** để được hỗ trợ bảo vệ trẻ em; liên hệ **PSFA: 1900636446** hoặc **Hotline tư vấn tâm lý: 0784604598**. Bạn cũng có thể liên hệ **Đường dây Ngày Mai: 096 306 1414**.
 
 **Bạn có đang định làm đau mình ngay lúc này, hoặc đã chuẩn bị cách thực hiện chưa? Bạn đang ở một mình không?**
 

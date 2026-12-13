@@ -30,7 +30,7 @@ def test_crisis_detection_is_under_500ms():
 def test_crisis_template_leads_with_hotlines_and_direct_safety_check():
     hotline_position = min(
         CRISIS_RESPONSE.index("111"),
-        CRISIS_RESPONSE.index("PSFA: 190636446"),
+        CRISIS_RESPONSE.index("PSFA: 1900636446"),
         CRISIS_RESPONSE.index("Hotline tư vấn tâm lý: 0784604598"),
         CRISIS_RESPONSE.index("096 306 1414"),
     )
