@@ -70,7 +70,7 @@
 - **Không gian âm thanh**: các tệp nhạc đang bị chặn khỏi giao diện/API vì repo chưa có bằng chứng nguồn và giấy phép.
 - **Kỹ thuật neo cảm xúc 5-4-3-2-1**: Bài tập tự nguyện đưa sự chú ý về giác quan; không thay thế hỗ trợ chuyên môn.
 
-### 2.5. Giao Diện & Chuyển Động GPU 120 FPS (Celestial Theme)
+### 2.5. Giao Diện S (Celestial Theme)
 - **Chuyển đổi Dark/Light Mode 3D**: Vòng tròn tỏa sáng góc nhấp chuột kết hợp **View Transitions API** và bụi sao phát sáng chuyển động 100% trên GPU compositor thread.
 - **Bảng màu thương hiệu bất biến**: Mọi giao diện phải giữ bảng màu An Nhiên; chỉ được chuyển giữa các bộ màu sáng/tối đã duyệt. Xem [quy tắc design system](docs/design-system.md).
 - **Hệ thống Font chữ chuẩn mực**:
